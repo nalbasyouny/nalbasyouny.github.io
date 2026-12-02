@@ -2132,7 +2132,7 @@ var FL = {
   function G(list) { return list.map(function (x) { return { src: IMG + x[0] + ".webp", wide: !!x[1] }; }); }
   var projects = [
     {
-      slug: "from-pain-to-hope", hero: IMG + "alam-banner.webp", heroRatio: "1640 / 624", t: "From Pain to Hope", k: "Marketing", k2: "UXUI", m: "Awareness campaign, SheLeads winner", feat: true, cover: IMG + "alam-cover.webp",
+      slug: "from-pain-to-hope", hero: IMG + "alam-banner.webp", heroRatio: "1640 / 624", t: "From Pain to Hope", k: "Marketing", k2: "UXUI Identity", m: "Awareness campaign, SheLeads winner", feat: true, cover: IMG + "alam-cover.webp",
       grad: "linear-gradient(150deg,#3a1a0c,#d9692e)",
       live: "https://min-alalam-ila-alamal.netlify.app/",
       short: "A digital campaign on women’s mental health as part of Gaza’s recovery. Winner of the SheLeads hackathon.",
@@ -2463,7 +2463,7 @@ var FL = {
         '<a class="pbtn solid pdf-dl" href="' + f.f + '" download="' + nm + '">' + tr("d.pdf") + ' <span aria-hidden="true">\u2193</span></a></div>';
     }).join("") + "</div>";
   }
-  function catLabel(p) { return tr("f." + p.k) + (p.k2 ? " \u00b7 " + tr("f." + p.k2) : ""); }
+  function catLabel(p) { return [p.k].concat(p.k2 ? p.k2.split(" ") : []).map(function (k) { return tr("f." + k); }).join(" \u00b7 "); }
   function liveHTML(p) {
     if (!p.live) return "";
     return '<div class="d-files"><div class="d-file"><span class="d-file-n">' + tr("d.liveN") + '</span>' +
