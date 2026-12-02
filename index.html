@@ -1734,10 +1734,10 @@ var ORCHID_SRC="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCA
       "m1": "Marketing strategy", "m2": "Content and campaign planning", "m3": "Meta Ads campaigns", "m4": "SEO-friendly UX/UI",
       "chip.cal": "Content calendars", "chip.seo": "On-page SEO",
       "f1": "<b>Mentor</b>: UX/UI, UCAS", "f2": "<b>Diploma</b>: Digital Marketing", "f3": "<b>Languages</b>: Arabic, English",
-      "work.kicker": "Selected work", "work.h2": "Twelve projects, three disciplines",
+      "work.kicker": "Selected work", "work.h2": "Thirteen projects, three disciplines",
       "work.p": "Brand identities, apps and landing pages on the design side. Content plans and strategy on the marketing side. Open any card for the full story.",
       "f.all": "All", "f.UXUI": "UX/UI", "f.Identity": "Visual Identity", "f.Marketing": "Marketing", "view": "View project",
-      "d.back": "All work", "d.pdf": "Download PDF", "d.viewPdf": "Open PDF", "d.parts": "Project parts", "d.overview": "Overview", "d.deliver": "What I delivered", "d.discipline": "Discipline", "d.type": "Type", "d.role": "My role",
+      "d.live": "Visit the campaign site", "d.liveN": "Live website", "d.back": "All work", "d.pdf": "Download PDF", "d.viewPdf": "Open PDF", "d.parts": "Project parts", "d.overview": "Overview", "d.deliver": "What I delivered", "d.discipline": "Discipline", "d.type": "Type", "d.role": "My role",
       "d.prev": "Previous", "d.next": "Next", "d.more": "More projects",
       "c.kicker": "Contact", "c.h2": "Let’s <em>connect</em>",
       "c.lead": "Have a brand, an app or a content plan in mind? Send me a few lines about it and I will get back to you.",
@@ -1776,10 +1776,10 @@ var ORCHID_SRC="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCA
       "m1": "استراتيجية التسويق", "m2": "تخطيط المحتوى والحملات", "m3": "حملات إعلانات ميتا", "m4": "تصميم UX/UI صديق لمحركات البحث",
       "chip.cal": "تقاويم المحتوى", "chip.seo": "SEO داخل الصفحة",
       "f1": "<b>مدرّبة</b>: UX/UI، UCAS", "f2": "<b>دبلوم</b>: التسويق الرقمي", "f3": "<b>اللغات</b>: العربية، الإنجليزية",
-      "work.kicker": "أعمال مختارة", "work.h2": "اثنا عشر مشروعاً في ثلاثة مجالات",
+      "work.kicker": "أعمال مختارة", "work.h2": "ثلاثة عشر مشروعاً في ثلاثة مجالات",
       "work.p": "هويات بصرية وتطبيقات وصفحات هبوط في مجال التصميم، وخطط محتوى واستراتيجيات في مجال التسويق. افتح أي بطاقة لترى التفاصيل كاملة.",
       "f.all": "الكل", "f.UXUI": "تصميم UX/UI", "f.Identity": "هوية بصرية", "f.Marketing": "تسويق", "view": "عرض المشروع",
-      "d.back": "كل الأعمال", "d.pdf": "تحميل PDF", "d.viewPdf": "فتح PDF", "d.parts": "أجزاء المشروع", "d.overview": "نظرة عامة", "d.deliver": "ما سلّمته", "d.discipline": "المجال", "d.type": "النوع", "d.role": "دوري",
+      "d.live": "زيارة موقع الحملة", "d.liveN": "الموقع المباشر", "d.back": "كل الأعمال", "d.pdf": "تحميل PDF", "d.viewPdf": "فتح PDF", "d.parts": "أجزاء المشروع", "d.overview": "نظرة عامة", "d.deliver": "ما سلّمته", "d.discipline": "المجال", "d.type": "النوع", "d.role": "دوري",
       "d.prev": "السابق", "d.next": "التالي", "d.more": "مشاريع أخرى",
       "c.kicker": "تواصل", "c.h2": "هيا <em>نتواصل</em>",
       "c.lead": "عندك علامة تجارية أو تطبيق أو خطة محتوى؟ اكتب لي بضع سطور عنها وسأرد عليك.",
@@ -2132,6 +2132,34 @@ var FL = {
   function G(list) { return list.map(function (x) { return { src: IMG + x[0] + ".webp", wide: !!x[1] }; }); }
   var projects = [
     {
+      slug: "from-pain-to-hope", hero: IMG + "alam-hero.webp", t: "From Pain to Hope", k: "Marketing", m: "Awareness campaign, SheLeads winner", feat: true, cover: IMG + "alam-cover.webp",
+      grad: "linear-gradient(150deg,#3a1a0c,#d9692e)",
+      live: "https://min-alalam-ila-alamal.netlify.app/",
+      short: "A digital campaign on women’s mental health as part of Gaza’s recovery. It won the SheLeads hackathon.",
+      hover: "Strategy, identity, 19 pieces of content and a campaign website, made by a team of five.",
+      overview: "From Pain to Hope (من الألم إلى الأمل) is a 15-day digital campaign, 1 to 15 December 2026, that my team Athar built for the SheLeads hackathon. It won. After the war, recovery plans talk about rebuilding homes and rarely about women’s mental health, even though one in four households in Gaza is now supported by a woman. The campaign line is “When she recovers, Gaza recovers.” We set three goals we could measure: reach 20,000 people, collect 300 contributions from women, and take a recovery appeal to five organisations. The content moves in three phases: naming the pain, opening space to talk, then asking for change. It is fully digital and light enough to load on a weak connection. The team also built a campaign website with daily articles, a list of verified support services and Sanad, a chatbot that points women to help without diagnosing them.",
+      role: "Campaign strategist and content planner, in a team of five", toolsLabel: "Platforms", tools: ["Facebook", "Instagram", "TikTok", "LinkedIn"],
+      deliver: ["Goals, SWOT and SMART analysis", "Three audiences with personas", "A 15-day publishing plan with times and KPIs", "Visual identity guide", "19 pieces: banners, posts, a carousel, stories and reels", "The goals, audience and publishing plan in the final pitch"],
+      sections: [
+        { id: "strategy", t: "Strategy", d: "The 22-page strategy behind the campaign. It covers the issue and its numbers, three goals, a SWOT and SMART analysis, three audiences with personas, the key message with four supporting lines, and how success is measured. Every number is sourced on the last page. The campaign runs for only 15 days, which we listed as a risk and then used on purpose: short enough that tired people don’t switch off, with a new phase every five days.", pdf: "pdf/Alam-Campaign-Strategy.pdf", gallery: G([["alam-st1", 1], ["alam-st2", 1], ["alam-st3", 1], ["alam-st4", 1], ["alam-swot", 0], ["alam-smart", 0]]) },
+        { id: "identity", t: "Visual identity", d: "The logo is a woman built from bricks with a plant growing out of her. She is the base of the rebuilding, and the plant is recovery, which comes slowly. The palette goes from deep brown to sunrise orange, with gold for hope and red kept for calls to action only. The guide covers the logo and its misuse, the colours, the type, and the identity on posts and stories.", pdf: "pdf/Alam-Brand-Identity.pdf", gallery: G([["alam-id1", 1], ["alam-id4", 1], ["alam-id2", 1], ["alam-id3", 1], ["alam-id5", 1], ["alam-b1", 1]]) },
+        { id: "content", t: "Content and publishing", d: "Nineteen pieces over fifteen days. Posts go out at 7:00 PM, reels at 8:00 PM and stories at 9:00 PM, after most women have finished their day. Each audience has its channel: Facebook for women, reels and TikTok for families and young people, LinkedIn for organisations. Two dates anchor the plan: Human Rights Day on 10 December carries the carousel “You have the right to recover”, and 13 December carries “She’s the one who rebuilds”, two days before the final appeal.", pdf: "pdf/Alam-Content-Plan.pdf", gallery: G([["alam-pl1", 1], ["alam-pl2", 1], ["alam-p1", 0], ["alam-p3", 0], ["alam-p7", 0], ["alam-p5", 0], ["alam-p4", 0], ["alam-p1e", 0], ["alam-s1", 0], ["alam-s5", 0], ["alam-s8", 0]]), cols: 3 }
+      ],
+      ar: {
+        t: "من الألم إلى الأمل", m: "حملة توعوية، فائزة في SheLeads",
+        short: "حملة رقمية عن الصحة النفسية للنساء كجزء من تعافي غزة، فازت في هاكثون SheLeads.",
+        hover: "استراتيجية وهوية و19 مادة محتوى وموقع للحملة، من عمل فريق من خمس.",
+        overview: "«من الألم إلى الأمل» حملة رقمية مدتها 15 يوماً، من 1 إلى 15 ديسمبر 2026، بناها فريقي «أثر» لهاكثون SheLeads، وفازت. بعد الحرب تتحدث خطط التعافي عن إعمار البيوت، ونادراً ما تذكر الصحة النفسية للنساء، مع أن أسرة من كل أربع في غزة صارت تعيلها امرأة. شعار الحملة «لمّا تتعافى هيّ… بتتعافى غزة». وضعنا ثلاثة أهداف قابلة للقياس: الوصول إلى 20,000 شخص، وجمع 300 مشاركة من النساء، وإيصال «نداء التعافي» إلى خمس مؤسسات. ويمشي المحتوى في ثلاث مراحل: نسمّي الوجع، ثم نفتح باب الكلام، ثم نطالب بالتغيير. الحملة رقمية بالكامل وخفيفة لتعمل على إنترنت ضعيف. وبنى الفريق أيضاً موقعاً للحملة فيه مقالات يومية، وقائمة بخدمات دعم موثّقة، و«سَنَد»، شات بوت يوجّه النساء إلى الدعم دون أن يشخّص.",
+        sections: [
+          { t: "الاستراتيجية", d: "الاستراتيجية التي بُنيت عليها الحملة في 22 صفحة: القضية وأرقامها، وثلاثة أهداف، وتحليل SWOT وأهداف SMART، وثلاث فئات جمهور مع شخصياتها، والرسالة الرئيسية وأربع رسائل داعمة، وطريقة قياس النجاح. ولكل رقم مصدره في الصفحة الأخيرة. مدة الحملة 15 يوماً فقط، وقد سجّلناها كتحدٍّ ثم استخدمناها عن قصد: قصيرة بما يكفي كي لا يملّ الناس المتعبون، ومع مرحلة جديدة كل خمسة أيام." },
+          { t: "الهوية البصرية", d: "الشعار امرأة مبنية من الطوب تنبت منها نبتة. هي أساس الإعمار، والنبتة هي التعافي الذي يأتي ببطء. تتدرج الألوان من البني الداكن إلى برتقالي الشروق، مع الذهبي للأمل، والأحمر لأزرار الدعوة فقط. ويشرح الدليل الشعار وأخطاء استخدامه، والألوان، والخط، والهوية على البوستات والستوري." },
+          { t: "المحتوى والنشر", d: "تسع عشرة مادة على خمسة عشر يوماً. تُنشر البوستات 7:00 PM، والريلز 8:00 PM، والستوري 9:00 PM، بعد أن تنهي معظم النساء يومهن. ولكل جمهور منصته: فيسبوك للنساء، والريلز وتيك توك للعائلة والشباب، ولينكدإن للمؤسسات. وفي الخطة محطتان: يوم حقوق الإنسان في 10 ديسمبر مع كاروسيل «حقك تتعافي»، و13 ديسمبر مع «هيّ اللي بتعمّر» قبل النداء الأخير بيومين." }
+        ],
+        role: "مخططة استراتيجية ومحتوى، ضمن فريق من خمس", toolsLabel: "المنصات", tools: ["Facebook", "Instagram", "TikTok", "LinkedIn"],
+        deliver: ["الأهداف وتحليل SWOT وأهداف SMART", "ثلاث فئات جمهور مع شخصياتها", "خطة نشر لـ15 يوماً بمواعيد ومؤشرات أداء", "دليل الهوية البصرية", "19 مادة: بنرات وبوستات وكاروسيل وستوري وريلز", "عرض الأهداف والجمهور وخطة النشر أمام لجنة التحكيم"]
+      }
+    },
+    {
       slug: "doki-brand", hero: IMG + "doki-hero.webp", t: "Doki", k: "Identity", m: "Brand identity, kids clothing", feat: true, cover: IMG + "doki-cover.webp",
       grad: "linear-gradient(150deg,#f486aa,#f2472f)",
       short: "A playful brand identity for a kids’ clothing store, built around a curious rabbit.",
@@ -2433,6 +2461,11 @@ var FL = {
         '<a class="pbtn solid pdf-dl" href="' + f.f + '" download="' + nm + '">' + tr("d.pdf") + ' <span aria-hidden="true">\u2193</span></a></div>';
     }).join("") + "</div>";
   }
+  function liveHTML(p) {
+    if (!p.live) return "";
+    return '<div class="d-files"><div class="d-file"><span class="d-file-n">' + tr("d.liveN") + '</span>' +
+      '<a class="pbtn solid" href="' + p.live + '" target="_blank" rel="noopener">' + tr("d.live") + ' <span aria-hidden="true">\u2197</span></a></div></div>';
+  }
   function secsOf(i) {
     var base = projects[i], t = L(base);
     return (base.sections || []).map(function (sc, k) { return Object.assign({}, sc, (t.sections && t.sections[k]) || {}); });
@@ -2459,7 +2492,7 @@ var FL = {
       '<a class="back" href="#work">' + tr("d.back") + "</a>" +
       '<header class="d-head enter"><span class="kicker">' + p.m + "</span><h1>" + p.t + "</h1><p>" + p.short + "</p></header>" +
       '<div class="d-cat">' + catHTML("peek", "", "detail") + "</div>" +
-      '<div class="d-cover enter">' + coverHTML(p, i, true) + "</div>" + files +
+      '<div class="d-cover enter">' + coverHTML(p, i, true) + "</div>" + liveHTML(p) + files +
       '<div class="d-body"><div>' +
         '<div class="block"><h2>' + tr("d.overview") + "</h2><p>" + p.overview + "</p></div>" +
         '<div class="block"><h2>' + tr("d.deliver") + '</h2><ul class="dl">' + p.deliver.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" +
