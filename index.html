@@ -1349,32 +1349,38 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (max-width: 700px) { .bf-about { top: -64px; } .bf-about .a { width: 92px; } .bf-work { display: none; } }
 /* ---------- Iris: the site chat sprout ---------- */
 .iris, .iris * { box-sizing: border-box; }
-.iris { position: fixed; z-index: 130; right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(6px, env(safe-area-inset-bottom, 0px)); font-family: var(--f-body); direction: ltr; text-align: left; }
+.iris { font-family: var(--f-body); direction: ltr; text-align: left; }
 .iris-spr { position: relative; display: block; }
 .iris-spr img { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; translate: -50% 0; opacity: 0; pointer-events: none; user-select: none; -webkit-user-drag: none; transition: opacity .14s ease; filter: drop-shadow(0 7px 8px rgba(43, 28, 71, .26)); }
 .iris-spr img.on { opacity: 1; }
 .iris-spr.pop { animation: irisPop .26s var(--ease-out); }
 @keyframes irisPop { 0% { transform: scale(.94) translateY(3px); } 60% { transform: scale(1.04); } 100% { transform: none; } }
 
-.iris-fab { display: block; width: 92px; height: 122px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 28px; -webkit-tap-highlight-color: transparent; }
+.iris-pet { position: fixed; z-index: 130; right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(6px, env(safe-area-inset-bottom, 0px)); width: 92px; height: 122px; }
+.iris.open .iris-pet { display: none; }
+.iris-fab { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: grab; border-radius: 28px; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.iris-pet.drag .iris-fab { cursor: grabbing; }
+.iris-tilt { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .25s ease; }
 .iris-fab .iris-spr { width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .2s var(--ease-out); }
 .iris-fab:hover .iris-spr { transform: translateY(-4px); }
-.iris-fab:focus-visible, .iris-x:focus-visible, .iris-chip:focus-visible, .iris-row:focus-visible, .iris-tile:focus-visible, .iris-send:focus-visible, .iris-in:focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 2px; }
-.iris.open .iris-fab, .iris.open .iris-tip { display: none; }
+.iris-pet.drag .iris-spr { transform: translateY(-8px) scale(1.05); }
+.iris-fab:focus-visible, .iris-x:focus-visible, .iris-chip:focus-visible, .iris-row:focus-visible, .iris-tile:focus-visible, .iris-send:focus-visible, .iris-in:focus-visible, .iris-stk-btn:focus-visible, .iris-st:focus-visible, .iris-poke:focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 2px; }
 .iris-tip { position: absolute; right: 8px; bottom: 128px; width: max-content; max-width: min(220px, calc(100vw - 40px)); padding: 9px 30px 9px 14px; border-radius: 16px 16px 4px 16px; background: var(--white); color: var(--plum); font: 700 14px/1.35 var(--f-body); box-shadow: 0 8px 24px rgba(43, 28, 71, .18); border: 1px solid var(--line); opacity: 0; translate: 0 8px; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
 .iris-tip.show { opacity: 1; translate: 0 0; pointer-events: auto; cursor: pointer; }
+.iris-pet.pet-low .iris-tip { bottom: auto; top: 128px; border-radius: 4px 16px 16px 16px; }
+.iris-pet.pet-left .iris-tip { right: auto; left: 8px; }
 .iris-tip button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--plum-soft); font-size: 16px; line-height: 1; cursor: pointer; }
 .iris-tip button:hover { background: var(--line); }
 
-.iris-panel { display: none; position: relative; width: 376px; margin-top: 64px; }
+.iris-panel { display: none; position: fixed; z-index: 130; right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(6px, env(safe-area-inset-bottom, 0px)); width: 376px; }
 .iris.open .iris-panel { display: block; animation: irisIn .22s var(--ease-out); }
 @keyframes irisIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.iris-mascot { position: absolute; left: 12px; top: -64px; width: 90px; height: 128px; z-index: 2; pointer-events: none; }
-.iris-box { display: flex; flex-direction: column; height: min(600px, calc(100dvh - 118px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, var(--off) 0%, color-mix(in srgb, var(--lav) 14%, var(--off)) 100%); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .30); }
+.iris-poke { position: absolute; left: 12px; top: -64px; width: 90px; height: 128px; z-index: 2; padding: 0; border: 0; border-radius: 30px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.iris-poke .iris-mascot { width: 100%; height: 100%; }
+.iris-box { position: relative; display: flex; flex-direction: column; height: min(600px, calc(100dvh - 118px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, var(--off) 0%, color-mix(in srgb, var(--lav) 14%, var(--off)) 100%); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .30); }
 
 .iris-head { flex: none; display: flex; align-items: center; gap: 10px; height: 72px; padding: 0 14px 0 114px; background: linear-gradient(135deg, #cdbdf5 0%, #a995e8 100%); color: #2b1c47; }
 .iris-head strong { font: 800 22px/1 var(--f-display); letter-spacing: -.01em; }
-.iris-tag { padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .6); font: 700 11.5px/1 var(--f-body); }
 .iris-x { margin-left: auto; flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .55); color: #2b1c47; font-size: 22px; line-height: 1; cursor: pointer; transition: background .15s; }
 .iris-x:hover { background: rgba(255, 255, 255, .9); }
 
@@ -1386,6 +1392,10 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .iris-m.you, :root:not([data-theme="light"]) .iris-send { color: #1a1030; } }
 .iris-m a { color: var(--lav-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .iris-m b { font-weight: 800; }
+.iris-stk { flex: none; height: 112px; width: auto; max-width: 70%; object-fit: contain; animation: irisStk .32s var(--ease-out); }
+.iris-stk.bot { align-self: flex-start; transform-origin: 0 100%; }
+.iris-stk.you { align-self: flex-end; transform-origin: 100% 100%; }
+@keyframes irisStk { 0% { opacity: 0; transform: scale(.6) rotate(-6deg); } 70% { transform: scale(1.06) rotate(1deg); } 100% { opacity: 1; transform: none; } }
 
 .iris-tiles, .iris-rows { flex: none; align-self: stretch; display: grid; gap: 8px; }
 .iris-tiles { grid-template-columns: 1fr 1fr; }
@@ -1414,7 +1424,16 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-chips::-webkit-scrollbar { display: none; }
 .iris-chip { flex: none; min-height: 34px; padding: 6px 13px; border: 1.5px solid color-mix(in srgb, var(--lav-deep) 45%, transparent); border-radius: 999px; background: transparent; color: var(--lav-deep); font: 700 13px/1.2 var(--f-body); cursor: pointer; transition: background .15s, color .15s; }
 .iris-chip:hover { background: var(--lav-deep); color: var(--white); border-color: var(--lav-deep); }
+
+.iris-tray { position: absolute; left: 10px; right: 10px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 10px; max-height: 232px; overflow-y: auto; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 40px rgba(43, 28, 71, .22); animation: irisIn .18s var(--ease-out); }
+.iris-tray[hidden] { display: none; }
+.iris-st { min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 4px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; transition: background .15s, transform .15s var(--ease-out); }
+.iris-st:hover { background: color-mix(in srgb, var(--lav) 22%, var(--white)); transform: scale(1.05); }
+.iris-st img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
 .iris-form { flex: none; display: flex; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid var(--line); }
+.iris-stk-btn { flex: none; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--off); color: var(--lav-deep); cursor: pointer; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.iris-stk-btn:hover, .iris-stk-btn[aria-expanded="true"] { border-color: var(--lav-deep); background: color-mix(in srgb, var(--lav) 22%, var(--off)); }
+.iris-stk-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iris-in { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--off); color: var(--plum); font: 500 16px var(--f-body); }
 .iris-in::placeholder { color: var(--plum-soft); opacity: .8; }
 .iris-in:focus { border-color: var(--lav-deep); outline: none; }
@@ -1423,18 +1442,17 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 560px) {
-  .iris { right: 0; left: 0; bottom: 0; pointer-events: none; }
-  .iris > * { pointer-events: auto; }
-  .iris-fab { position: fixed; right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(4px, env(safe-area-inset-bottom, 0px)); width: 76px; height: 100px; }
-  .iris-tip { position: fixed; right: max(10px, env(safe-area-inset-right, 0px)); bottom: calc(max(4px, env(safe-area-inset-bottom, 0px)) + 106px); }
-  .iris-panel { width: 100%; }
+  .iris-pet { right: max(8px, env(safe-area-inset-right, 0px)); bottom: max(4px, env(safe-area-inset-bottom, 0px)); width: 76px; height: 100px; }
+  .iris-tip { bottom: 106px; }
+  .iris-pet.pet-low .iris-tip { top: 106px; }
+  .iris-panel { left: 0; right: 0; bottom: 0; width: 100%; }
   .iris-box { height: min(82dvh, 680px); border-radius: 28px 28px 0 0; border-bottom: 0; }
   .iris-m { max-width: 92%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iris.open .iris-panel, .iris-spr.pop { animation: none; }
-  .iris-spr img, .iris-tip { transition: none; }
-  .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-tile:hover { transform: none; transition: none; }
+  .iris.open .iris-panel, .iris-spr.pop, .iris-stk, .iris-tray { animation: none; }
+  .iris-spr img, .iris-tip, .iris-tilt { transition: none; }
+  .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-tile:hover, .iris-st:hover, .iris-pet.drag .iris-spr { transform: none; transition: none; }
   .iris-typing i { animation: none; opacity: .7; }
   .iris-log { scroll-behavior: auto; }
 }
@@ -3416,24 +3434,42 @@ var NB = (function () {
   };
   var TILES = [["Her work", "work"], ["Services", "svc"], ["Contact", "mail"], ["Message Nada", "chat"], ["A secret", "smile"], ["CV", "cv"]];
 
+  /* ----- stickers: img/stickers/stickers.json lists them (defaults below work without it) ----- */
+  var STK = [
+    { id: "hi", file: "hi.webp", label: "Hi", pose: "hello", say: "Hi!", keys: "hi|hello|hey|hiya|salam|marhaba" },
+    { id: "love", file: "love.webp", label: "Love", pose: "happy", say: "Aww.", keys: "love|thank|thanks|thx|cute|adorable|sweet" },
+    { id: "yay", file: "yay.webp", label: "Yay", pose: "happy", say: "Yay!", keys: "yay|great|awesome|amazing|congrats" },
+    { id: "hmm", file: "hmm.webp", label: "Hmm", pose: "think", say: "Hmm?", keys: "hmm|why|really|confused" },
+    { id: "wow", file: "wow.webp", label: "Wow", pose: "wow", say: "Whoa!", keys: "wow|omg|whoa" },
+    { id: "look", file: "look.webp", label: "Look", pose: "point", say: "Look here.", keys: "" },
+    { id: "zzz", file: "zzz.webp", label: "Sleepy", pose: "sleepy", say: "Shh, napping.", keys: "sleep|tired|night|nap" },
+    { id: "oops", file: "oops.webp", label: "Oops", pose: "sad", say: "Oops.", keys: "sorry|oops|my bad" },
+    { id: "bye", file: "bye.webp", label: "Bye", pose: "hello", say: "Bye!", keys: "bye|goodbye|see you|cya|later" }
+  ];
+  function stk(id) { for (var i = 0; i < STK.length; i++) if (STK[i].id === id) return STK[i]; }
+  function stkSrc(s) { return "img/stickers/" + s.file; }
+
   /* ----- markup ----- */
   var root = document.createElement("div");
   root.className = "iris"; root.id = "iris"; root.lang = "en"; root.dir = "ltr";
   root.innerHTML =
-    '<button class="iris-fab" type="button" aria-label="Chat with Iris" aria-expanded="false" aria-controls="irisPanel"><span class="iris-spr" aria-hidden="true"></span></button>' +
-    '<div class="iris-tip" role="status"><span></span><button type="button" aria-label="Dismiss">&times;</button></div>' +
+    '<div class="iris-pet"><div class="iris-tip" role="status"><span></span><button type="button" aria-label="Dismiss">&times;</button></div>' +
+    '<button class="iris-fab" type="button" aria-label="Chat with Iris (drag to move her)" aria-expanded="false" aria-controls="irisPanel"><span class="iris-tilt"><span class="iris-spr" aria-hidden="true"></span></span></button></div>' +
     '<section class="iris-panel" id="irisPanel" role="dialog" aria-label="Chat with Iris">' +
-    '<span class="iris-spr iris-mascot" aria-hidden="true"></span>' +
-    '<div class="iris-box"><div class="iris-head"><strong>Iris</strong><span class="iris-tag">bot · English</span>' +
+    '<button class="iris-poke" type="button" aria-label="Tickle Iris"><span class="iris-spr iris-mascot" aria-hidden="true"></span></button>' +
+    '<div class="iris-box"><div class="iris-head"><strong>Iris</strong>' +
     '<button class="iris-x" type="button" aria-label="Close chat">&times;</button></div>' +
     '<div class="iris-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
     '<div class="iris-chips" role="group" aria-label="Suggestions"></div>' +
-    '<form class="iris-form" autocomplete="off"><input class="iris-in" type="text" maxlength="500" placeholder="Type here…" aria-label="Your message" enterkeyhint="send">' +
+    '<div class="iris-tray" id="irisTray" role="group" aria-label="Stickers" hidden></div>' +
+    '<form class="iris-form" autocomplete="off"><button class="iris-stk-btn" type="button" aria-label="Stickers" aria-expanded="false" aria-controls="irisTray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v9l-6 6H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M20 14h-5a1 1 0 0 0-1 1v5M8.5 9.5h.01M15.5 9.5h.01M8.5 14c1 1 2.2 1.4 3.5 1.2"/></svg></button>' +
+    '<input class="iris-in" type="text" maxlength="500" placeholder="Type here…" aria-label="Your message" enterkeyhint="send">' +
     '<button class="iris-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form></div></section>';
   document.body.appendChild(root);
-  var fab = root.querySelector(".iris-fab"), tip = root.querySelector(".iris-tip");
+  var pet = root.querySelector(".iris-pet"), fab = root.querySelector(".iris-fab"), tip = root.querySelector(".iris-tip"), tilt = root.querySelector(".iris-tilt");
   var sprites = [root.querySelector(".iris-fab .iris-spr"), root.querySelector(".iris-mascot")];
   var log = root.querySelector(".iris-log"), chipsEl = root.querySelector(".iris-chips"), form = root.querySelector(".iris-form"), inp = root.querySelector(".iris-in");
+  var tray = root.querySelector(".iris-tray"), stkBtn = root.querySelector(".iris-stk-btn"), poke = root.querySelector(".iris-poke");
   var imgs = sprites.map(function (sp, k) {
     var o = {};
     POSES.forEach(function (p) { var i = document.createElement("img"); i.alt = ""; i.width = 43; i.height = 68; i.decoding = "async"; if (k === 0 && p === "idle") i.src = "img/iris-idle.webp"; else i.dataset.src = "img/iris-" + p + ".webp"; sp.appendChild(i); o[p] = i; });
@@ -3445,8 +3481,9 @@ var NB = (function () {
     imgs.forEach(function (o) { POSES.forEach(function (p) { if (!o[p].src) o[p].src = o[p].dataset.src; }); });
   }
 
-  /* ----- pose engine: Iris reacts on the page, sleeps, wakes ----- */
-  var cur = "", base = "idle", asleep = false, revertT, lastAct = Date.now(), opened = false, busy = false, queue = [], fails = 0, sentOnce = false, flow = null, tipT, tipHide, lastSec = 0;
+  /* ----- pose engine ----- */
+  var cur = "", base = "idle", asleep = false, revertT, typeT, lastAct = Date.now(), opened = false, busy = false, queue = [], fails = 0, sentOnce = false, flow = null;
+  var tipT, tipHide, lastSec = 0, lastQuip = 0, quipNo = 0, quipDismissed = 0, pokes = 0, stkLoaded = false;
   function show(p) {
     if (p === "worried") p = "sad";
     if (!imgs[0][p]) p = "idle";
@@ -3454,21 +3491,74 @@ var NB = (function () {
     imgs.forEach(function (o) { POSES.forEach(function (k) { o[k].classList.toggle("on", k === p); }); });
     if (!reduce) sprites.forEach(function (sp) { sp.classList.remove("pop"); void sp.offsetWidth; sp.classList.add("pop"); });
   }
-  function hold(p, ms) {
-    clearTimeout(revertT); show(p);
-    if (ms) revertT = setTimeout(function () { show(base); }, ms);
+  function hold(p, ms) { clearTimeout(revertT); show(p); if (ms) revertT = setTimeout(function () { show(base); }, ms); }
+  function isOpen() { return root.classList.contains("open"); }
+
+  /* a short speech bubble over the pet */
+  function speak(text, ms, p) {
+    if (isOpen()) return;
+    tip.querySelector("span").textContent = text; tip.classList.add("show"); if (p) hold(p, ms || 4500);
+    clearTimeout(tipHide); tipHide = setTimeout(function () { tip.classList.remove("show"); }, ms || 4500);
+  }
+  function quip(text, p, force) {
+    var n = Date.now();
+    if (isOpen() || (!force && (asleep || quipDismissed >= 2 || n - lastQuip < 20000))) return;
+    lastQuip = n; speak(text, 4800, p);
   }
   function activity() {
     lastAct = Date.now();
-    if (asleep) { asleep = false; base = "idle"; loadSprites(); hold("wow", 900); setTimeout(function () { if (!asleep) hold("hello", 1800); }, 900); }
+    if (asleep) {
+      asleep = false; base = "idle"; loadSprites(); tilt.style.transform = "";
+      hold("wow", 900); setTimeout(function () { if (!asleep) hold("hello", 1800); }, 900);
+      if (!isOpen()) setTimeout(function () { quip("Zzz… oh, hi!", null, true); }, 300);
+    }
   }
   setInterval(function () {
-    var limit = root.classList.contains("open") ? 70000 : 22000;
-    if (!asleep && !busy && Date.now() - lastAct > limit) { asleep = true; base = "sleepy"; hold("sleepy"); }
+    var limit = isOpen() ? 70000 : 22000;
+    if (!asleep && !busy && Date.now() - lastAct > limit) { asleep = true; base = "sleepy"; hold("sleepy"); tilt.style.transform = ""; }
   }, 2000);
-  var mv = 0;
-  window.addEventListener("pointermove", function () { var n = Date.now(); if (n - mv > 400) { mv = n; activity(); } }, { passive: true });
+
+  /* she looks toward your cursor */
+  var mv = 0, tiltRaf = 0, cx = 0;
+  function aim() {
+    tiltRaf = 0; if (asleep || isOpen() || reduce || pet.classList.contains("drag")) return;
+    var r = pet.getBoundingClientRect(), mid = r.left + r.width / 2, dx = cx - mid, d = Math.max(-1, Math.min(1, dx / (window.innerWidth * 0.45)));
+    tilt.style.transform = "rotate(" + (d * 7).toFixed(1) + "deg)";
+  }
+  window.addEventListener("pointermove", function (e) { var n = Date.now(); cx = e.clientX; if (!tiltRaf) tiltRaf = requestAnimationFrame(aim); if (n - mv > 400) { mv = n; activity(); } }, { passive: true });
   ["keydown", "touchstart", "scroll", "click"].forEach(function (e) { window.addEventListener(e, activity, { passive: true, capture: true }); });
+
+  /* ----- drag her anywhere ----- */
+  function orient() {
+    var r = pet.getBoundingClientRect();
+    pet.classList.toggle("pet-low", r.top < 150);
+    pet.classList.toggle("pet-left", r.left + r.width / 2 < 170);
+  }
+  function placePet(l, t, save) {
+    var w = pet.offsetWidth, h = pet.offsetHeight;
+    l = Math.max(6, Math.min(window.innerWidth - w - 6, l)); t = Math.max(6, Math.min(window.innerHeight - h - 6, t));
+    pet.style.left = l + "px"; pet.style.top = t + "px"; pet.style.right = "auto"; pet.style.bottom = "auto"; orient();
+    if (save) { try { localStorage.setItem("irisPos", JSON.stringify({ x: l / window.innerWidth, y: t / window.innerHeight })); } catch (e) {} }
+  }
+  function restorePet() {
+    try { var p = JSON.parse(localStorage.getItem("irisPos") || "null"); if (p && isFinite(p.x) && isFinite(p.y)) placePet(p.x * window.innerWidth, p.y * window.innerHeight); else orient(); } catch (e) { orient(); }
+  }
+  var dg = null, wasDrag = false;
+  fab.addEventListener("pointerdown", function (e) {
+    if (e.button > 0) return; var r = pet.getBoundingClientRect(); dg = { id: e.pointerId, x: e.clientX, y: e.clientY, l: r.left, t: r.top, on: false };
+  });
+  fab.addEventListener("pointermove", function (e) {
+    if (!dg || e.pointerId !== dg.id) return;
+    var dx = e.clientX - dg.x, dy = e.clientY - dg.y;
+    if (!dg.on) { if (Math.hypot(dx, dy) < 8) return; dg.on = true; try { fab.setPointerCapture(e.pointerId); } catch (x) {} pet.classList.add("drag"); tip.classList.remove("show"); tilt.style.transform = ""; hold("wow"); }
+    placePet(dg.l + dx, dg.t + dy);
+  });
+  function endDrag() {
+    if (!dg) return; var was = dg.on; dg = null; pet.classList.remove("drag");
+    if (was) { wasDrag = true; setTimeout(function () { wasDrag = false; }, 80); placePet(parseFloat(pet.style.left), parseFloat(pet.style.top), true); hold("happy", 1600); }
+  }
+  fab.addEventListener("pointerup", endDrag); fab.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", restorePet);
 
   /* ----- helpers ----- */
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -3481,7 +3571,12 @@ var NB = (function () {
     });
   }
   function scrollDown() { log.scrollTop = log.scrollHeight; }
+  function stickerEl(s, who) {
+    var i = document.createElement("img"); i.className = "iris-stk " + who; i.src = stkSrc(s); i.alt = s.label + " sticker"; i.height = 112; i.decoding = "async";
+    i.addEventListener("load", scrollDown); return i;
+  }
   function addYou(t) { var d = document.createElement("div"); d.className = "iris-m you"; d.textContent = t; log.appendChild(d); scrollDown(); }
+  function addYouSticker(s) { log.appendChild(stickerEl(s, "you")); scrollDown(); }
   function rowEl(a) {
     var el;
     if (a.href) { el = document.createElement("a"); el.href = a.href; if (/^https:/.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; } if (a.dl) el.setAttribute("download", a.dl); }
@@ -3500,6 +3595,7 @@ var NB = (function () {
     return w;
   }
   function addBot(m) {
+    var s = m.sticker && stk(m.sticker); if (s) log.appendChild(stickerEl(s, "bot"));
     if (m.t) { var d = document.createElement("div"); d.className = "iris-m bot"; d.innerHTML = fmt(m.t); log.appendChild(d); }
     if (m.tiles) log.appendChild(tilesEl());
     if (m.rows && m.rows.length) {
@@ -3518,6 +3614,44 @@ var NB = (function () {
   }
   var NEXT = ["Menu", "Message Nada"];
 
+  /* ----- sticker tray ----- */
+  function buildTray() {
+    tray.innerHTML = "";
+    STK.forEach(function (s) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "iris-st"; b.title = s.label; b.setAttribute("aria-label", "Send " + s.label + " sticker");
+      var i = document.createElement("img"); i.src = stkSrc(s); i.alt = ""; i.loading = "lazy"; b.appendChild(i);
+      b.addEventListener("click", function () { sendSticker(s.id); }); tray.appendChild(b);
+    });
+  }
+  function validStk(s) { return s && /^[\w-]+$/.test(s.id || "") && /^[\w.-]+$/.test(s.file || "") && typeof s.label === "string"; }
+  function loadStickers() {
+    if (stkLoaded) return; stkLoaded = true; buildTray();
+    try {
+      fetch("img/stickers/stickers.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (Array.isArray(j) && j.length) { var ok = j.filter(validStk); if (ok.length) { STK = ok; buildTray(); } }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function trayOpen(on) {
+    tray.hidden = !on; stkBtn.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { loadStickers(); hold("happy", 1500); }
+  }
+  stkBtn.addEventListener("click", function () { trayOpen(tray.hidden); });
+  function stickerByText(q) {
+    for (var i = 0; i < STK.length; i++) {
+      var k = (STK[i].keys || "").replace(/[^\w |'-]/g, ""); if (!k) continue;
+      try { if (new RegExp("\\b(?:" + k + ")\\b", "i").test(q)) return STK[i]; } catch (e) {}
+    }
+    return null;
+  }
+  function sendSticker(id) {
+    var s = stk(id); if (!s) return; trayOpen(false);
+    if (busy) return;
+    addYouSticker(s); lastAct = Date.now();
+    var p = POSES.indexOf(s.pose) > -1 ? s.pose : "happy";
+    say({ sticker: s.id, t: "", p: p }, [], function () { setChips(NEXT); });
+  }
+
   /* ----- say: typing dots, then message ----- */
   function say(msgs, chips, done) {
     if (!Array.isArray(msgs)) msgs = [msgs];
@@ -3526,7 +3660,7 @@ var NB = (function () {
       if (i >= msgs.length) { setChips(chips === undefined ? NEXT : chips); busy = false; lastAct = Date.now(); if (done) done(); if (queue.length) send(queue.shift(), true); return; }
       var m = msgs[i++], t = document.createElement("div"); t.className = "iris-typing"; t.setAttribute("aria-hidden", "true");
       t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); scrollDown(); hold("think");
-      setTimeout(function () { t.remove(); addBot(m); hold(m.p || "idle", 9000); setTimeout(next, reduce ? 40 : 160); }, reduce ? 120 : Math.min(650, 260 + (m.t || "").length * 4));
+      setTimeout(function () { t.remove(); addBot(m); hold(m.p || "idle", 9000); setTimeout(next, reduce ? 40 : 160); }, reduce ? 120 : Math.min(600, 240 + (m.t || "").length * 4));
     }
     setChips([]); next();
   }
@@ -3558,8 +3692,8 @@ var NB = (function () {
     var f = { name: "Iris chat visitor", message: msg + "\n\nReach them at: " + contact, contact: contact, _subject: "New message from the portfolio chat (Iris)", _captcha: "false", _template: "table", _honey: "" };
     var em = contact.match(/[^\s,;]+@[^\s,;]+/); if (em) f.email = em[0];
     viaForm(SEND_URL, f,
-      function () { say({ t: "Sent. Nada will reply soon.", p: "happy" }, ["Menu"]); },
-      function () { sentOnce = false; say({ t: "That didn’t go through.", p: "sad", rows: back }, ["Menu"]); });
+      function () { say({ sticker: "yay", t: "Sent. Nada will reply soon.", p: "happy" }, ["Menu"]); },
+      function () { sentOnce = false; say({ sticker: "oops", t: "That didn’t go through.", p: "sad", rows: back }, ["Menu"]); });
   }
   function startFlow() { flow = { step: "msg" }; say({ t: "What should I tell her?", p: "point" }, ["Cancel"]); }
   function flowInput(text) {
@@ -3584,7 +3718,7 @@ var NB = (function () {
     }
   }
 
-  /* ----- the brain (short answers) ----- */
+  /* ----- the brain ----- */
   function contactRows() {
     return [{ l: "Email", s: TO, href: "mailto:" + TO, w: 1 }, { l: "Phone", s: PHONE, href: "tel:" + PHONE_RAW }, { l: "LinkedIn", s: "nada-albasyouny", href: LINKS.li }, { l: "Mostaql", s: "nalbasyouny", href: LINKS.mo }, { l: "Behance", s: "nadaalbasyouny", href: LINKS.be }, { l: "Dribbble", s: "nalbasyouny", href: LINKS.dr }, { l: "Instagram", s: "@nalbasyouny", href: LINKS.ig }, { l: "CV", s: "PDF", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }];
   }
@@ -3606,18 +3740,18 @@ var NB = (function () {
   ];
   var JOKES = ["Why did the designer bring a ladder? To reach the high-fidelity prototype.", "A UX designer’s favourite plant? A user-flow-er.", "Why are sprouts great designers? They grow from feedback.", "I tried a UX joke, but it had too many steps."];
   var gi = Math.floor(Math.random() * GOSSIP.length), ji = 0;
-  function menu(t) { return [{ t: t || "Pick one.", p: "hello", tiles: true }, []]; }
+  function menu(t, sticker) { return [{ sticker: sticker, t: t || "Pick one.", p: "hello", tiles: true }, []]; }
   function catReply(k) { var c = CATS[k]; return [{ t: c[0] + ":", p: "point", rows: projRows(c[1]) }, ["Menu", "Message Nada"]]; }
-  function who() { return [{ t: "**Iris**, Nada’s site bot. Scripted, English only.", p: "hello" }]; }
 
   var INTENTS = [
     { re: /[؀-ۿ]|arabic|arabi\b|\barab\b/, fn: function () { return [{ t: "English only for me, but the site speaks Arabic, and so does Nada.", p: "wow", rows: [{ l: "Switch site to Arabic", fn: switchAr }, { l: "Message Nada", send: "Message Nada" }] }, []]; } },
     { re: /(send|leave|write|pass|drop|give|take).{0,18}(message|note|msg|email)|message (her|nada)|^message nada$|talk to (her|nada)|speak (to|with) (her|nada)|get in touch|contact form/, fn: function () { startFlow(); return null; } },
-    { re: /^(menu|help|start|options|what can you do)$|what can you do/, fn: function () { return menu(); } },
-    { re: /\b(fuck|shit|bitch|stupid|idiot|dumb|ugly|hate you|suck)\b/, fn: function () { return [{ t: "Ouch. Let’s keep it kind.", p: "sad" }]; } },
-    { re: /^(hi|hello|hey|hiya|yo|heyy+|hii+|salam|salaam|marhaba|ahlan|good (morning|evening|afternoon)|sup|what'?s up)\b/, fn: function () { return menu(pick(["Hi! Pick one.", "Hey! Pick one.", "Hello! Pick one."])); } },
-    { re: /how are you|how r u|how('?s| is) it going/, fn: function () { return [{ t: "Thriving. Photosynthesis is going great.", p: "happy" }]; } },
-    { re: /who are you|your name|who is iris|what are you|are you (a )?(real|human|bot|ai|robot|chatgpt|gpt|claude|person)|^iris$|real person|\bai\b|chatbot/, fn: who },
+    { re: /sticker|emoji|emoticon/, fn: function () { trayOpen(true); return [{ t: "Tap the sticker button next to the text box.", p: "point", sticker: "look" }]; } },
+    { re: /^(menu|help|start|options)$|what can you do/, fn: function () { return menu(); } },
+    { re: /\b(fuck|shit|bitch|stupid|idiot|dumb|ugly|hate you|suck)\b/, fn: function () { return [{ t: "Ouch. Let’s keep it kind.", p: "sad", sticker: "oops" }]; } },
+    { re: /^(hi|hello|hey|hiya|yo|heyy+|hii+|salam|salaam|marhaba|ahlan|good (morning|evening|afternoon)|sup|what'?s up)\b/, fn: function () { return menu(pick(["Hi! Pick one.", "Hey! Pick one.", "Hello! Pick one."]), "hi"); } },
+    { re: /how are you|how r u|how('?s| is) it going/, fn: function () { return [{ t: "Thriving. Photosynthesis is going great.", p: "happy", sticker: "yay" }]; } },
+    { re: /who are you|your name|who is iris|what are you|are you (a )?(real|human|bot|ai|robot|chatgpt|gpt|claude|person)|^iris$|real person|\bai\b|chatbot|\bbot\b/, fn: function () { return [{ t: "I’m **Iris**, the sprout who lives on Nada’s site. Not a person, just a scripted little one. English only.", p: "hello", sticker: "hi" }]; } },
     { re: /\b(cv|resume|résumé)\b/, fn: function () { return [{ t: "Her CV:", p: "point", rows: [{ l: "Download CV", s: "PDF", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }] }, ["Menu", "Message Nada"]]; } },
     { re: /phone|call|number|whatsapp/, fn: function () { return [{ t: "Phone:", p: "point", rows: [{ l: PHONE, s: "Call", href: "tel:" + PHONE_RAW }] }, ["Contact", "Message Nada"]]; } },
     { re: /linkedin/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "LinkedIn", href: LINKS.li }] }, ["Contact"]]; } },
@@ -3626,7 +3760,7 @@ var NB = (function () {
     { re: /instagram|insta\b/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Instagram", s: "@nalbasyouny", href: LINKS.ig }] }, ["Contact"]]; } },
     { re: /mostaql|مستقل/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Mostaql", href: LINKS.mo }] }, ["Contact"]]; } },
     { re: /e-?mail|mail\b|contact|reach|hire|hiring|work with|collab|freelance|available|availability|\bbook\b|commission|\bsocial\b|where can i find/, fn: function () { return [{ t: "Reach Nada:", p: "point", rows: contactRows(), two: true }, ["Message Nada", "Menu"]]; } },
-    { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|paid|payment|how long|turnaround|deadline|timeline|how fast/, fn: function () { return [{ t: "That depends on the project. Ask Nada directly.", p: "worried", rows: [{ l: "Message Nada", send: "Message Nada" }] }, ["Menu"]]; } },
+    { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|paid|payment|how long|turnaround|deadline|timeline|how fast/, fn: function () { return [{ t: "That depends on the project. Ask Nada directly.", p: "worried", sticker: "hmm", rows: [{ l: "Message Nada", send: "Message Nada" }] }, ["Menu"]]; } },
     { re: /where.*(from|live|based|located)|location|country|city|palestine|gaza/, fn: function () { return [{ t: "Nada is based in **Palestine**.", p: "idle" }]; } },
     { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|^nada$|about you/, fn: function () { return [{ t: "**Nada Albasyouny**: UX/UI designer and digital marketer from Palestine.", p: "happy", rows: [{ l: "More about Nada", href: "#me" }] }, ["Services", "Her work"]]; } },
     { re: /ux\/?ui (work|project)|\bapps?\b|mobile|website|web design|interface/, fn: function () { return catReply("ux"); } },
@@ -3637,14 +3771,15 @@ var NB = (function () {
     { re: /favou?rite|best|recommend|top project|most proud|highlight|winner|won\b|award/, fn: function () { return [{ t: "My tour:", p: "happy", rows: projRows(["from-pain-to-hope", "doki-brand", "weirdo"]) }, ["Her work", "A secret"]]; } },
     { re: /project|portfolio|work|show me|case stud|examples?|samples?|see (her|more)/, fn: function () {
       return [{ t: "13 projects. Pick a lane.", p: "point", rows: [{ l: "UX/UI", s: "Apps and websites", send: "UX/UI apps" }, { l: "Visual identity", s: "Brands and logos", send: "Brand identities" }, { l: "Marketing", s: "Campaigns and plans", send: "Marketing work" }, { l: "See all work", href: "#work" }] }, ["Menu"]]; } },
-    { re: /gossip|secret|tea\b|spill|rumou?r|drama|fun fact|tell me something|surprise/, fn: function () { gi = (gi + 1) % GOSSIP.length; return [{ t: GOSSIP[gi], p: pick(["happy", "wow", "hello"]) }, ["More gossip", "A joke", "Menu"]]; } },
+    { re: /gossip|secret|tea\b|spill|rumou?r|drama|fun fact|tell me something|surprise/, fn: function () { gi = (gi + 1) % GOSSIP.length; return [{ t: GOSSIP[gi], p: pick(["happy", "wow", "hello"]), sticker: pick(["wow", "yay", "hmm"]) }, ["More gossip", "A joke", "Menu"]]; } },
     { re: /joke|funny|make me laugh|pun\b|^(another|more)( joke)?s?$/, fn: function () { ji = (ji + 1) % JOKES.length; return [{ t: JOKES[ji], p: "happy" }, ["Another joke", "A secret", "Menu"]]; } },
-    { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () { return [{ t: "That tea stays locked. I only gossip about projects and characters.", p: "sad" }, ["A secret", "Menu"]]; } },
+    { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () { return [{ t: "That tea stays locked. I only gossip about projects and characters.", p: "sad", sticker: "oops" }, ["A secret", "Menu"]]; } },
     { re: /doodle|paint a hello|drawing pad/, fn: function () { return [{ t: "There’s a doodle pad in Contact.", p: "happy", rows: [{ l: "Go to the doodle pad", href: "#contact" }] }]; } },
     { re: /hidden|easter egg|flowers? (hid|hunt)|find the flowers/, fn: function () { return [{ t: "Three tiny flowers hide on this site. No hints.", p: "wow" }]; } },
-    { re: /thank|thx|appreciate|cheers/, fn: function () { return [{ t: pick(["Anytime!", "My pleasure!", "You’re welcome!"]), p: "happy" }]; } },
-    { re: /cute|adorable|love you|love it|pretty|beautiful|sweet|nice|cool|awesome|amazing|great/, fn: function () { return [{ t: pick(["My petals are blushing.", "Nada drew me, so thank her.", "Aww, thank you."]), p: "happy" }]; } },
-    { re: /^(bye|goodbye|see you|see ya|cya|good ?night|later)\b/, fn: function () { return [{ t: "Bye! I’ll nap here.", p: "hello" }]; } },
+    { re: /thank|thx|appreciate|cheers/, fn: function () { return [{ sticker: "love", t: pick(["Anytime!", "My pleasure!", "You’re welcome!"]), p: "happy" }]; } },
+    { re: /cute|adorable|love you|love it|pretty|beautiful|sweet|nice|cool|awesome|amazing|great/, fn: function () { return [{ sticker: "love", t: pick(["My petals are blushing.", "Nada drew me, so thank her.", "Aww, thank you."]), p: "happy" }]; } },
+    { re: /sorry|oops|my bad/, fn: function () { return [{ sticker: "oops", t: "No worries.", p: "happy" }]; } },
+    { re: /^(bye|goodbye|see you|see ya|cya|good ?night|later)\b/, fn: function () { return [{ sticker: "bye", t: "I’ll nap here.", p: "hello" }]; } },
     { re: /^(yes|yeah|yep|ok|okay|sure|please)$/, fn: function () { return menu("Great. Pick one."); } },
     { re: /^(no|nope|nah)$/, fn: function () { return [{ t: "Okay. I’m here if you need me.", p: "idle" }]; } }
   ];
@@ -3658,8 +3793,10 @@ var NB = (function () {
       if (PROJ[i].re.test(q)) { var p = PROJ[i]; fails = 0; return [{ t: "**" + p.n + "** · " + p.c + "\n" + p.t, p: "point", rows: [{ l: "Open " + p.n, href: "#p-" + p.s }] }, ["Another project", "Menu"]]; }
     }
     for (var j = 0; j < INTENTS.length; j++) if (INTENTS[j].re.test(q)) { fails = 0; return INTENTS[j].fn(q); }
+    var st = stickerByText(q);
+    if (st) { fails = 0; return [{ sticker: st.id, t: st.say, p: POSES.indexOf(st.pose) > -1 ? st.pose : "happy" }]; }
     fails++;
-    return [{ t: "Not sure about that one. Try the menu" + (fails > 1 ? ", or ask Nada." : "."), p: pick(["wow", "think", "sad"]), tiles: fails <= 1, rows: fails > 1 ? [{ l: "Message Nada", send: "Message Nada" }] : null }, fails > 1 ? ["Menu"] : []];
+    return [{ t: "Not sure about that one. Try the menu" + (fails > 1 ? ", or ask Nada." : "."), p: pick(["wow", "think", "sad"]), sticker: fails > 1 ? "hmm" : null, tiles: fails <= 1, rows: fails > 1 ? [{ l: "Message Nada", send: "Message Nada" }] : null }, fails > 1 ? ["Menu"] : []];
   }
 
   /* ----- input ----- */
@@ -3668,59 +3805,77 @@ var NB = (function () {
     if (!text) return;
     if (busy && !fromQueue) { addYou(text); queue.push(text); return; }
     if (!fromQueue) addYou(text);
-    lastAct = Date.now();
+    lastAct = Date.now(); trayOpen(false);
     if (flow) { flowInput(text); return; }
     if (/^another project$/i.test(text)) { var pj = pick(PROJ); say({ t: "**" + pj.n + "** · " + pj.c + "\n" + pj.t, p: "point", rows: [{ l: "Open " + pj.n, href: "#p-" + pj.s }] }, ["Another project", "Menu"]); return; }
     var r = brain(text);
     if (r) say(r[0], r[1]);
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value; inp.value = ""; send(v); });
+  inp.addEventListener("input", function () {
+    if (busy || !isOpen()) return; hold("think"); clearTimeout(typeT);
+    typeT = setTimeout(function () { if (!busy) show(base); }, 1600);
+  });
+  poke.addEventListener("click", function () {
+    pokes++; hold(pick(["wow", "happy", "hello", "wow"]), 1400);
+    if (pokes % 4 === 0 && !busy) { addBot({ sticker: "oops", t: "Hey, that tickles." }); }
+  });
 
   /* ----- open / close ----- */
   function openChat() {
+    if (wasDrag) return;
     clearTimeout(tipT); clearTimeout(tipHide); tip.classList.remove("show");
-    root.classList.add("open"); fab.setAttribute("aria-expanded", "true");
+    root.classList.add("open"); fab.setAttribute("aria-expanded", "true"); tilt.style.transform = "";
     try { sessionStorage.setItem("irisTip", "1"); } catch (e) {}
-    loadSprites(); asleep = false; base = "idle"; lastAct = Date.now();
-    if (!opened) { opened = true; hold("hello", 2500); say(menu("Hi, I’m Iris. Pick one.")[0], []); }
+    loadSprites(); loadStickers(); asleep = false; base = "idle"; lastAct = Date.now();
+    if (!opened) { opened = true; hold("hello", 2500); say(menu("I’m Iris. Pick one.", "hi")[0], []); }
     else hold("hello", 1800);
     if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) setTimeout(function () { inp.focus(); }, 60);
     scrollDown();
   }
   function closeChat(focus) {
-    root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800);
+    trayOpen(false); root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800); restorePet();
     if (focus !== false) fab.focus();
   }
-  fab.addEventListener("click", openChat);
-  fab.addEventListener("pointerenter", function () { if (!asleep) hold("wow", 1000); });
+  fab.addEventListener("click", function (e) { if (wasDrag) { e.preventDefault(); return; } openChat(); });
+  fab.addEventListener("pointerenter", function (e) { if (!asleep && e.pointerType !== "touch" && !dg) hold("wow", 1000); });
   root.querySelector(".iris-x").addEventListener("click", function () { closeChat(); });
-  tip.addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { tip.classList.remove("show"); try { sessionStorage.setItem("irisTip", "1"); } catch (x) {} return; } openChat(); });
-  root.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("open")) { e.stopPropagation(); closeChat(); } });
+  tip.addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { tip.classList.remove("show"); quipDismissed++; try { sessionStorage.setItem("irisTip", "1"); } catch (x) {} return; } openChat(); });
+  root.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isOpen()) return; e.stopPropagation();
+    if (!tray.hidden) { trayOpen(false); stkBtn.focus(); } else closeChat();
+  });
+  document.addEventListener("click", function (e) { if (!tray.hidden && !tray.contains(e.target) && !stkBtn.contains(e.target)) trayOpen(false); });
   log.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a") : null;
     if (a && /^#/.test(a.getAttribute("href") || "") && window.matchMedia && matchMedia("(max-width: 560px)").matches) closeChat(false);
   });
 
-  /* ----- first impression: wave, then react to the page ----- */
-  show("idle");
-  setTimeout(function () { if (!root.classList.contains("open") && !asleep) { loadSprites(); hold("hello", 2600); } }, 1400);
+  /* ----- she reacts to the page ----- */
+  show("idle"); restorePet();
+  setTimeout(function () { if (!isOpen() && !asleep) { loadSprites(); hold("hello", 2600); } }, 1400);
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".theme-btn") : null; if (!t) return;
+    if (t.id === "langBtn") quip("A new language! Nice.", "hello"); else quip("Ooh, a mood change.", "wow");
+  });
+  document.addEventListener("pointerover", function (e) {
+    if (isOpen() || asleep || !e.target.closest) return;
+    var t = e.target.closest("a.cta.primary"); if (t && Date.now() - lastSec > 3000) { lastSec = Date.now(); hold("point", 1500); }
+  });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
-        if (!en.isIntersecting || root.classList.contains("open") || asleep || !spritesLoaded) return;
+        if (!en.isIntersecting || isOpen() || asleep || !spritesLoaded) return;
         var n = Date.now(); if (n - lastSec < 6000) return; lastSec = n;
-        hold(en.target.id === "work" ? "point" : en.target.id === "contact" ? "hello" : "happy", 2600);
+        var id = en.target.id; hold(id === "work" ? "point" : id === "contact" ? "hello" : "happy", 2600);
+        if (id === "work") quip("Open any card, there’s more inside.", "point"); else if (id === "contact") quip("Say hi to Nada!", "hello");
       });
     }, { threshold: 0.4 });
     ["about", "work", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
+  setTimeout(function () { quip(pick(GOSSIP), "wow"); }, 45000);
   try { if (sessionStorage.getItem("irisTip")) return; } catch (e) {}
-  tipT = setTimeout(function () {
-    if (root.classList.contains("open")) return;
-    tip.querySelector("span").textContent = "Hi, I’m Iris. Ask me anything!";
-    tip.classList.add("show");
-    tipHide = setTimeout(function () { tip.classList.remove("show"); try { sessionStorage.setItem("irisTip", "1"); } catch (e) {} }, 8000);
-  }, 6000);
+  tipT = setTimeout(function () { if (!isOpen()) speak("Hi, I’m Iris. Tap me!", 8000); }, 6000);
 })();
 </script>
 

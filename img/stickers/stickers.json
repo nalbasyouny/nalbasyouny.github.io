@@ -1,0 +1,11 @@
+[
+  { "id": "hi",   "file": "hi.webp",   "label": "Hi",     "pose": "hello", "say": "Hi!",             "keys": "hi|hello|hey|hiya|salam|marhaba" },
+  { "id": "love", "file": "love.webp", "label": "Love",   "pose": "happy", "say": "Aww.",            "keys": "love|thank|thanks|thx|cute|adorable|sweet" },
+  { "id": "yay",  "file": "yay.webp",  "label": "Yay",    "pose": "happy", "say": "Yay!",            "keys": "yay|great|awesome|amazing|congrats|nice work" },
+  { "id": "hmm",  "file": "hmm.webp",  "label": "Hmm",    "pose": "think", "say": "Hmm?",            "keys": "hmm|why|really|confused" },
+  { "id": "wow",  "file": "wow.webp",  "label": "Wow",    "pose": "wow",   "say": "Whoa!",           "keys": "wow|omg|whoa" },
+  { "id": "look", "file": "look.webp", "label": "Look",   "pose": "point", "say": "Look here.",      "keys": "" },
+  { "id": "zzz",  "file": "zzz.webp",  "label": "Sleepy", "pose": "sleepy","say": "Shh, napping.",   "keys": "sleep|tired|night|nap" },
+  { "id": "oops", "file": "oops.webp", "label": "Oops",   "pose": "sad",   "say": "Oops.",           "keys": "sorry|oops|my bad" },
+  { "id": "bye",  "file": "bye.webp",  "label": "Bye",    "pose": "hello", "say": "Bye!",            "keys": "bye|goodbye|see you|cya|later" }
+]
