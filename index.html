@@ -1347,6 +1347,82 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .reveal.in .bf-deco img { animation: none; } }
 @media (max-width: 900px) { .bf-work .b { display: none; } .bf-work .a { width: 72px; right: 2%; top: -24px; } }
 @media (max-width: 700px) { .bf-about { top: -64px; } .bf-about .a { width: 92px; } .bf-work { display: none; } }
+/* ---------- Iris: the site chat sprout ---------- */
+.iris, .iris * { box-sizing: border-box; }
+.iris { position: fixed; z-index: 130; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); font-family: var(--f-body); direction: ltr; text-align: left; }
+.iris-fab { position: relative; display: block; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: radial-gradient(circle at 50% 38%, #fff 0%, #efe7ff 58%, #d9ccf7 100%); box-shadow: 0 8px 26px rgba(43, 28, 71, .22), inset 0 0 0 2px rgba(255, 255, 255, .85); transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.iris-fab:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(43, 28, 71, .28), inset 0 0 0 2px rgba(255, 255, 255, .85); }
+.iris-fab:focus-visible, .iris-x:focus-visible, .iris-chip:focus-visible, .iris-act:focus-visible, .iris-send:focus-visible, .iris-in:focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 2px; }
+.iris-fab img { position: absolute; left: 50%; bottom: 5px; height: 92px; width: auto; translate: -50% 0; pointer-events: none; user-select: none; }
+.iris-fab .iris-dot { position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; border-radius: 50%; background: #ff7aa8; box-shadow: 0 0 0 3px #fff; }
+.iris.open .iris-fab, .iris.open .iris-tip { display: none; }
+.iris-tip { position: absolute; right: 6px; bottom: 96px; width: max-content; max-width: min(250px, calc(100vw - 40px)); padding: 11px 34px 11px 14px; border-radius: 18px 18px 6px 18px; background: var(--white); color: var(--plum); font-size: 14px; font-weight: 600; line-height: 1.4; box-shadow: 0 8px 24px rgba(43, 28, 71, .18); border: 1px solid var(--line); opacity: 0; translate: 0 8px; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
+.iris-tip.show { opacity: 1; translate: 0 0; pointer-events: auto; cursor: pointer; }
+.iris-tip button { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--plum-soft); font-size: 16px; line-height: 1; cursor: pointer; }
+.iris-tip button:hover { background: var(--line); }
+
+.iris-panel { display: none; flex-direction: column; width: 380px; height: min(600px, calc(100dvh - 32px - env(safe-area-inset-bottom, 0px))); border-radius: 26px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .32); }
+.iris.open .iris-panel { display: flex; animation: irisIn .22s var(--ease-out); }
+@keyframes irisIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.iris-head { position: relative; display: flex; align-items: flex-end; gap: 12px; padding: 12px 14px 12px 16px; background: linear-gradient(160deg, #d9ccf7 0%, #b9a7ee 100%); color: #2b1c47; flex: none; }
+.iris-av { position: relative; flex: none; width: 74px; height: 74px; margin-bottom: -22px; border-radius: 50%; background: radial-gradient(circle at 50% 36%, #fff 0%, #f1eaff 62%, #e2d7fa 100%); box-shadow: 0 6px 16px rgba(43, 28, 71, .22), inset 0 0 0 2px rgba(255, 255, 255, .9); overflow: hidden; }
+.iris-av img { position: absolute; left: 50%; bottom: 2px; height: 68px; width: auto; translate: -50% 0; opacity: 0; transition: opacity .16s ease; pointer-events: none; }
+.iris-av img.on { opacity: 1; }
+.iris-who { flex: 1; min-width: 0; padding-bottom: 4px; }
+.iris-who strong { display: block; font-family: var(--f-display); font-size: 20px; font-weight: 700; line-height: 1.1; }
+.iris-who span { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; opacity: .8; }
+.iris-x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .55); color: #2b1c47; font-size: 20px; line-height: 1; cursor: pointer; transition: background .15s; }
+.iris-x:hover { background: rgba(255, 255, 255, .85); }
+
+.iris-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 32px 14px 10px; display: flex; flex-direction: column; gap: 9px; scroll-behavior: smooth; }
+.iris-m { flex: none; white-space: pre-line; max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.iris-m.bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.iris-m.you { align-self: flex-end; background: var(--lav-deep); color: #fff; border-bottom-right-radius: 6px; }
+:root[data-theme="dark"] .iris-m.you { color: #1a1030; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .iris-m.you { color: #1a1030; } }
+.iris-m a { color: var(--lav-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.iris-m.you a { color: inherit; }
+.iris-m b { font-weight: 800; }
+.iris-acts { flex: none; align-self: flex-start; display: flex; flex-wrap: wrap; gap: 7px; max-width: 94%; margin-top: -2px; }
+.iris-act { display: inline-flex; align-items: center; min-height: 36px; padding: 7px 14px; border: 1.5px solid var(--lav-deep); border-radius: 999px; background: transparent; color: var(--lav-deep); font: 700 13.5px/1.2 var(--f-body); text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.iris-act:hover { background: var(--lav-deep); color: var(--white); }
+.iris-typing { flex: none; align-self: flex-start; display: flex; gap: 5px; padding: 13px 16px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--white); border: 1px solid var(--line); }
+.iris-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--plum-soft); opacity: .45; animation: irisDot 1s infinite ease-in-out; }
+.iris-typing i:nth-child(2) { animation-delay: .15s; } .iris-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes irisDot { 0%, 70%, 100% { opacity: .35; transform: none; } 35% { opacity: 1; transform: translateY(-3px); } }
+
+.iris-chips { flex: none; min-height: 52px; display: flex; gap: 7px; padding: 6px 14px 10px; overflow-x: auto; scrollbar-width: none; }
+.iris-chips::-webkit-scrollbar { display: none; }
+.iris-chip { flex: none; min-height: 36px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--plum); font: 600 13.5px/1.2 var(--f-body); cursor: pointer; transition: background .15s, border-color .15s; }
+.iris-chip:hover { background: var(--lav); border-color: var(--lav); color: #2b1c47; }
+.iris-form { flex: none; display: flex; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--white); }
+.iris-in { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--off); color: var(--plum); font: 500 16px var(--f-body); }
+.iris-in::placeholder { color: var(--plum-soft); opacity: .8; }
+.iris-in:focus { border-color: var(--lav-deep); outline: none; }
+.iris-send { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--lav-deep); color: var(--white); cursor: pointer; display: grid; place-items: center; transition: transform .15s var(--ease-out); }
+.iris-send:hover { transform: scale(1.06); }
+.iris-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme="dark"] .iris-send { color: #1a1030; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .iris-send { color: #1a1030; } }
+.iris-note { flex: none; padding: 0 14px 8px; font-size: 11.5px; color: var(--plum-soft); text-align: center; background: var(--white); }
+
+@media (max-width: 560px) {
+  .iris { right: 0; left: auto; bottom: 0; }
+  .iris-fab { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 70px; height: 70px; }
+  .iris-fab img { height: 78px; }
+  .iris-tip { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 82px); }
+  .iris-panel { width: 100vw; height: min(86dvh, 680px); border-radius: 26px 26px 0 0; border-bottom: 0; }
+  .iris-m { max-width: 90%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iris.open .iris-panel { animation: none; }
+  .iris-fab, .iris-tip, .iris-av img { transition: none; }
+  .iris-fab:hover { transform: none; }
+  .iris-typing i { animation: none; opacity: .7; }
+  .iris-log { scroll-behavior: auto; }
+}
+@media print { .iris { display: none; } }
 </style>
 </head>
 <body>
@@ -3279,6 +3355,349 @@ var NB = (function () {
       });
     });
   })();
+
+/* ---------- Iris: scripted site chat (English only) ---------- */
+(function () {
+  if (document.getElementById("iris")) return;
+  var TO = "nalbasyouny@gmail.com", PHONE = "+972 56 790 3071", PHONE_RAW = "+972567903071";
+  var SEND_URL = (window.SITE_CONFIG && window.SITE_CONFIG.sendUrl) || "";
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var POSES = ["idle", "hello", "think", "happy", "wow", "point", "sleepy", "sad"];
+  var LINKS = {
+    li: "https://www.linkedin.com/in/nada-albasyouny-58349425a/", mo: "https://mostaql.com/u/nalbasyouny",
+    be: "https://www.behance.net/nadaalbasyouny", dr: "https://dribbble.com/nalbasyouny", ig: "https://www.instagram.com/nalbasyouny/",
+    cv: "img/Nada-Albasyouny-CV.pdf"
+  };
+  var PROJ = [
+    { s: "from-pain-to-hope", n: "From Pain to Hope", re: /from pain|pain to hope|sheleads|she leads|hackathon|sanad|athar/, t: "A 15-day digital campaign on women’s mental health in Gaza’s recovery. Nada did the strategy, content plan, identity, post designs and a website with its own chatbot (a colleague of mine called Sanad). It won the SheLeads hackathon." },
+    { s: "doki-brand", n: "Doki", re: /doki|rabbit|bunny|kids.? clothing/, t: "A playful identity for a kids’ clothing store, built around a curious rabbit: bubbly logo, mascot and a 10-page brand guideline." },
+    { s: "lama-caffe", n: "Lama Café", re: /lama|llama|caf[eé]/, t: "A full café identity: a llama in a red scarf holding a coffee, three patterns, a menu and packaging mockups." },
+    { s: "loopie-app", n: "Loopie", re: /loopie|donut/, t: "A donut ordering app with a warm, playful interface." },
+    { s: "a-note", n: "A-Note", re: /a-?note|note.?(app|taking)|notes app/, t: "A note-taking app concept in dark and light, built around tags and calm organisation." },
+    { s: "forever21", n: "Forever21", re: /forever ?21|forever/, t: "A digital marketing package for Forever21: a report, a twelve-post content plan and six ad copies." },
+    { s: "hayah-one", n: "Hayah One", re: /hayah|meal.?plan/, t: "A clean website for a personalised meal-plan service." },
+    { s: "medipharm", n: "Medipharm", re: /medi ?pharm|pharma/, t: "A landing page for a pharmaceutical brand, built on clarity and usability." },
+    { s: "logo-collection", n: "Logo Collection", re: /logo collection|collection of logos/, t: "A set of logos created for different brand identity projects." },
+    { s: "lumi-bloom", n: "Lumi Bloom", re: /lumi|bloom|flower studio|gift studio/, t: "A soft, flower-shaped brand for a flower and gift studio. The line is “Little things, big feelings.”" },
+    { s: "weirdo", n: "WEIRDO", re: /weirdo|ooboo|lettering/, t: "One word, drawn nine ways: a hand-lettered poster series with its own identity (and a mascot called Ooboo)." },
+    { s: "content-strategy", n: "Content Strategy", re: /content strategy|saudi|business.?services/, t: "A twelve-part digital content strategy for a business-services company, written in Arabic." },
+    { s: "dental-clinic", n: "Future Dental", re: /dental|dentist|clinic|teeth/, t: "A February 2026 content plan for Future Dental Clinic: 13 posts over four weeks." }
+  ];
+  var CATS = {
+    ux: ["UX/UI", ["loopie-app", "a-note", "hayah-one", "medipharm"]],
+    id: ["Visual identity", ["doki-brand", "lama-caffe", "lumi-bloom", "weirdo", "logo-collection"]],
+    mk: ["Marketing", ["from-pain-to-hope", "forever21", "content-strategy", "dental-clinic"]]
+  };
+  function proj(slug) { for (var i = 0; i < PROJ.length; i++) if (PROJ[i].s === slug) return PROJ[i]; }
+
+  /* ----- ui ----- */
+  var root = document.createElement("div");
+  root.className = "iris"; root.id = "iris"; root.lang = "en"; root.dir = "ltr";
+  root.innerHTML =
+    '<button class="iris-fab" type="button" aria-label="Chat with Iris, the site assistant" aria-expanded="false" aria-controls="irisPanel">' +
+    '<img src="img/iris-idle.webp" alt="" width="59" height="92" decoding="async"><span class="iris-dot" aria-hidden="true"></span></button>' +
+    '<div class="iris-tip" role="status"><span></span><button type="button" aria-label="Dismiss">&times;</button></div>' +
+    '<section class="iris-panel" id="irisPanel" role="dialog" aria-label="Chat with Iris">' +
+    '<div class="iris-head"><div class="iris-av" aria-hidden="true"></div>' +
+    '<div class="iris-who"><strong>Iris</strong><span>Nada’s site sprout (a bot)</span></div>' +
+    '<button class="iris-x" type="button" aria-label="Close chat">&times;</button></div>' +
+    '<div class="iris-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
+    '<div class="iris-chips" role="group" aria-label="Suggested questions"></div>' +
+    '<form class="iris-form" autocomplete="off"><input class="iris-in" type="text" maxlength="500" placeholder="Ask me anything…" aria-label="Your message" enterkeyhint="send">' +
+    '<button class="iris-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>' +
+    '<div class="iris-note">Iris is a scripted bot, not Nada. English only.</div></section>';
+  document.body.appendChild(root);
+  var fab = root.querySelector(".iris-fab"), fabImg = fab.querySelector("img"), dot = root.querySelector(".iris-dot");
+  var tip = root.querySelector(".iris-tip"), panel = root.querySelector(".iris-panel"), av = root.querySelector(".iris-av");
+  var log = root.querySelector(".iris-log"), chipsEl = root.querySelector(".iris-chips"), form = root.querySelector(".iris-form"), inp = root.querySelector(".iris-in");
+  var avImgs = {};
+  POSES.forEach(function (p) { var i = document.createElement("img"); i.alt = ""; i.dataset.src = "img/iris-" + p + ".webp"; i.width = 43; i.height = 68; av.appendChild(i); avImgs[p] = i; });
+
+  var cur = "idle", opened = false, busy = false, queue = [], idleT, tipT, tipHide, fails = 0, sentOnce = false, flow = null;
+  function setPose(p) {
+    if (p === "worried") p = "sad"; if (!avImgs[p]) p = "idle"; cur = p;
+    POSES.forEach(function (k) { avImgs[k].classList.toggle("on", k === p); });
+  }
+  function loadSprites() { POSES.forEach(function (p) { if (!avImgs[p].src) avImgs[p].src = avImgs[p].dataset.src; }); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(s) {
+    s = esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    return s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, t, u) {
+      if (!/^(https:\/\/|mailto:|tel:|#|img\/)/.test(u)) return t;
+      var ext = /^https:/.test(u);
+      return '<a href="' + u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + t + "</a>";
+    });
+  }
+  function scrollDown() { log.scrollTop = log.scrollHeight; }
+  function addMe(t) { var d = document.createElement("div"); d.className = "iris-m you"; d.textContent = t; log.appendChild(d); scrollDown(); }
+  function addBot(t, acts) {
+    var d = document.createElement("div"); d.className = "iris-m bot"; d.innerHTML = fmt(t); log.appendChild(d);
+    if (acts && acts.length) {
+      var w = document.createElement("div"); w.className = "iris-acts";
+      acts.forEach(function (a) {
+        var el;
+        if (a.href) {
+          el = document.createElement("a"); el.href = a.href;
+          if (/^https:/.test(a.href)) { el.target = "_blank"; el.rel = "noopener"; }
+          if (a.dl) el.setAttribute("download", a.dl);
+        } else { el = document.createElement("button"); el.type = "button"; el.addEventListener("click", a.fn); }
+        el.className = "iris-act"; el.textContent = a.l; w.appendChild(el);
+      });
+      log.appendChild(w);
+    }
+    scrollDown();
+  }
+  function setChips(list) {
+    chipsEl.innerHTML = "";
+    (list || []).forEach(function (c) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "iris-chip"; b.textContent = c;
+      b.addEventListener("click", function () { send(c); });
+      chipsEl.appendChild(b);
+    });
+    chipsEl.scrollLeft = 0;
+  }
+  var HOME = ["Show me her work", "What does she do?", "How can I contact her?", "Tell me a secret", "Message Nada"];
+
+  /* ----- say: typing indicator, then messages ----- */
+  function say(msgs, chips, done) {
+    if (!Array.isArray(msgs)) msgs = [msgs];
+    busy = true; var i = 0;
+    function next() {
+      if (i >= msgs.length) {
+        setChips(chips || HOME); scrollDown(); busy = false; armIdle();
+        if (done) done();
+        if (queue.length) send(queue.shift(), true);
+        return;
+      }
+      var m = msgs[i++], t = document.createElement("div"); t.className = "iris-typing"; t.setAttribute("aria-hidden", "true");
+      t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); scrollDown(); setPose("think");
+      setTimeout(function () {
+        t.remove(); addBot(m.t, m.acts); setPose(m.p || "idle");
+        setTimeout(next, reduce ? 60 : 260);
+      }, reduce ? 200 : Math.min(1100, 380 + m.t.length * 6));
+    }
+    setChips([]); next();
+  }
+  function armIdle() {
+    clearTimeout(idleT);
+    idleT = setTimeout(function () { if (root.classList.contains("open") && !busy) setPose("sleepy"); }, 75000);
+  }
+
+  /* ----- sending a note to Nada ----- */
+  function viaForm(url, fields, ok, fail) {
+    var id = "iris" + Date.now(), ifr, f, sent = false, done = false, timer;
+    function end(good) {
+      if (done) return; done = true; clearTimeout(timer);
+      setTimeout(function () { try { ifr.remove(); f.remove(); } catch (e) {} }, 500);
+      (good ? ok : fail)();
+    }
+    try {
+      ifr = document.createElement("iframe"); ifr.name = id; ifr.setAttribute("aria-hidden", "true"); ifr.tabIndex = -1; ifr.style.cssText = "display:none";
+      f = document.createElement("form"); f.method = "POST"; f.action = url; f.enctype = "multipart/form-data"; f.target = id; f.acceptCharset = "UTF-8"; f.style.display = "none";
+      Object.keys(fields).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = fields[k]; f.appendChild(i); });
+      document.body.appendChild(ifr); document.body.appendChild(f);
+      ifr.addEventListener("load", function () { if (sent) end(true); });
+      ifr.addEventListener("error", function () { end(false); });
+      timer = setTimeout(function () { end(false); }, 30000);
+      sent = true; f.submit();
+    } catch (e) { end(false); }
+  }
+  function mailtoFor(msg, contact) {
+    return "mailto:" + TO + "?subject=" + encodeURIComponent("Message from your portfolio chat") + "&body=" + encodeURIComponent(msg + "\n\nReach me at: " + contact);
+  }
+  function deliver(msg, contact) {
+    var back = [{ l: "Open an email instead", href: mailtoFor(msg, contact) }];
+    if (!SEND_URL) { say({ t: "I can’t post it from here, but you can send it as an email in one tap. Nada will love it.", p: "point", acts: back }, ["Contact options"]); return; }
+    sentOnce = true;
+    var f = { name: "Iris chat visitor", message: msg + "\n\nReach them at: " + contact, contact: contact, _subject: "New message from the portfolio chat (Iris)", _captcha: "false", _template: "table", _honey: "" };
+    if (/@/.test(contact)) f.email = contact.match(/[^\s,;]+@[^\s,;]+/) ? contact.match(/[^\s,;]+@[^\s,;]+/)[0] : "";
+    viaForm(SEND_URL, f,
+      function () { say({ t: "Sent! Nada has your note and will get back to you. I’m doing a tiny happy dance (leaves only).", p: "happy" }, ["Show me her work", "Tell me a secret"]); },
+      function () { sentOnce = false; say({ t: "Oops, that didn’t go through. Here’s a one-tap email instead.", p: "sad", acts: back }, ["Contact options"]); });
+  }
+  function startFlow() {
+    flow = { step: "msg" };
+    say({ t: "Of course! What should I tell Nada? Type your message below (say **cancel** to stop).", p: "point" }, ["Cancel"]);
+  }
+  function flowInput(text) {
+    var q = text.toLowerCase().trim();
+    if (/^(cancel|stop|never ?mind|no)\b/.test(q) && flow.step !== "confirm") { flow = null; say({ t: "No problem, note cancelled. Anything else?", p: "idle" }); return; }
+    if (flow.step === "msg") {
+      if (text.length < 4) { say({ t: "A few more words, please! Nada can’t do much with that one.", p: "wow" }, ["Cancel"]); return; }
+      flow.msg = text; flow.step = "contact";
+      say({ t: "Got it. How can she reply? Your **email or phone number** (add your name too if you like).", p: "point" }, ["Cancel"]); return;
+    }
+    if (flow.step === "contact") {
+      if (!/@/.test(text) && (text.replace(/\D/g, "").length < 7)) { say({ t: "I need an email or a phone number, or Nada can’t answer you!", p: "wow" }, ["Cancel"]); return; }
+      flow.contact = text; flow.step = "confirm";
+      say({ t: "Ready? I’ll send this to Nada:\n\n“" + flow.msg.slice(0, 220) + (flow.msg.length > 220 ? "…" : "") + "”\n\nReply: " + flow.contact.slice(0, 80), p: "point" }, ["Send it", "Cancel"]); return;
+    }
+    if (flow.step === "confirm") {
+      if (/^(send|yes|yep|yeah|ok|okay|sure|go|do it|confirm)/.test(q)) {
+        var f = flow; flow = null;
+        if (sentOnce) { say({ t: "I already passed one note this visit. To add more, use the email button.", p: "worried", acts: [{ l: "Email Nada", href: "mailto:" + TO }] }, ["Contact options"]); return; }
+        say({ t: "Sending…", p: "think" }, [], function () { deliver(f.msg, f.contact); }); return;
+      }
+      flow = null; say({ t: "Okay, I won’t send it. Nothing left my leaves.", p: "idle" }); return;
+    }
+  }
+
+  /* ----- the brain ----- */
+  function actsContact() {
+    return [{ l: "Email", href: "mailto:" + TO }, { l: "LinkedIn", href: LINKS.li }, { l: "Mostaql", href: LINKS.mo }, { l: "Behance", href: LINKS.be }, { l: "Dribbble", href: LINKS.dr }, { l: "Instagram", href: LINKS.ig }, { l: "Download CV", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }];
+  }
+  function projActs(slugs) { return slugs.map(function (s) { return { l: proj(s).n, href: "#p-" + s }; }); }
+  function switchAr() {
+    var b = document.getElementById("langBtn");
+    if (document.documentElement.lang === "ar") { say({ t: "The site is already in Arabic! I’ll keep talking English, though.", p: "happy" }); return; }
+    if (b) b.click();
+    say({ t: "Done, the whole site is Arabic now. Use the “EN” button at the top to flip it back.", p: "happy" });
+  }
+  var GOSSIP = [
+    "Allegedly, Nada changes her mind about a design roughly seventeen times before she’s happy with it. The leaves have seen things.",
+    "Rumour has it she gets attached to fictional characters. Full characters, with backstories. I’m not saying I’m one. I’m just saying it’s a pattern.",
+    "Her own site admits she starts ideas at 2 AM that she probably didn’t need to start. Sleep schedule: allegedly.",
+    "The llama on the Lama Café logo wears a red scarf and has never once taken it off. Very committed. Respect.",
+    "Doki’s rabbit peeks over signs, bags and screens. Professional snoop. Nobody has any privacy.",
+    "WEIRDO is one word drawn nine ways. Nada clearly has commitment issues with fonts, and the posters are better for it.",
+    "Between us, I think Ooboo from WEIRDO is a distant mushroom cousin of mine. We don’t talk about it."
+  ];
+  var JOKES = [
+    "Why did the designer bring a ladder? To reach the high-fidelity prototype.",
+    "What’s a UX designer’s favourite plant? A user-flow-er.",
+    "Why are sprouts great at design? They only grow from feedback.",
+    "I tried to tell a UX joke, but it had too many steps."
+  ];
+  var gi = Math.floor(Math.random() * GOSSIP.length), ji = 0;
+
+  var INTENTS = [
+    { re: /[؀-ۿ]|arabic|arabi\b|\barab\b|بالعربي/, fn: function () {
+      return [{ t: "Ahh, English is the only language in my tiny sprout brain! You can flip the whole site to Arabic with the button below, and Nada is happy to chat with you in Arabic. Want me to pass her a note?", p: "wow", acts: [{ l: "Switch the site to Arabic", fn: switchAr }] }, ["Message Nada", "Contact options"]]; } },
+    { re: /^(cancel|stop)$/, fn: function () { return [{ t: "Nothing to cancel! We’re just chatting.", p: "idle" }]; } },
+    { re: /(send|leave|write|pass|drop|give|take).{0,18}(message|note|msg|email)|message (her|nada)|^message nada$|talk to (her|nada)|speak (to|with) (her|nada)|get in touch|contact form|reach (out|her)/, fn: function () { startFlow(); return null; } },
+    { re: /\b(fuck|shit|bitch|stupid|idiot|dumb|ugly|hate you|suck)\b/, fn: function () { return [{ t: "Ouch, that stings my petals. I’ll stay friendly if you do.", p: "sad" }]; } },
+    { re: /^(hi|hello|hey|hiya|yo|heyy+|hii+|salam|salaam|marhaba|ahlan|good (morning|evening|afternoon)|sup|what'?s up)\b/, fn: function () {
+      return [{ t: pick(["Hi hi! I’m Iris, Nada’s site sprout.", "Hello, hello! Iris here.", "Hey you! Iris at your service (photosynthesis permitting)."]) + " I know her work, how to reach her, and a few harmless secrets. What shall we start with?", p: "hello" }]; } },
+    { re: /how are you|how r u|how('?s| is) it going|how do you feel/, fn: function () { return [{ t: "Thriving! The sun is out, the CSS is clean and nobody has stepped on my leaves.", p: "happy" }]; } },
+    { re: /who are you|your name|who is iris|what are you|are you (a )?(real|human|bot|ai|robot|chatgpt|gpt|claude|person)|^iris$|real person|\bai\b|chatbot/, fn: function () {
+      return [{ t: "I’m **Iris**, a little scripted sprout living on Nada’s portfolio. Not Nada, not a human, and not a giant AI model: just her work notes, a pile of keywords and a flower on my head. I only speak English.", p: "hello" }]; } },
+    { re: /what can you do|help|menu|options|what (should|can) i ask|commands/, fn: function () {
+      return [{ t: "I can show you Nada’s work, explain what she does, give you every way to contact her, tell a joke, spill harmless gossip, or pass her a note. Pick one!", p: "point" }]; } },
+    { re: /\b(cv|resume|résumé)\b/, fn: function () { return [{ t: "Here’s Nada’s one-page CV, ready to download.", p: "point", acts: [{ l: "Download CV (PDF)", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }] }, ["Contact options", "Show me her work"]]; } },
+    { re: /phone|call|number|whatsapp/, fn: function () { return [{ t: "You can call Nada on **" + PHONE + "**. If it’s easier to write, I can pass her a note.", p: "point", acts: [{ l: "Call", href: "tel:" + PHONE_RAW }, { l: "Email instead", href: "mailto:" + TO }] }, ["Message Nada", "Contact options"]]; } },
+    { re: /linkedin/, fn: function () { return [{ t: "Nada’s LinkedIn is right here.", p: "point", acts: [{ l: "Open LinkedIn", href: LINKS.li }] }, ["Contact options"]]; } },
+    { re: /behance/, fn: function () { return [{ t: "Her Behance has the longer case studies.", p: "point", acts: [{ l: "Open Behance", href: LINKS.be }] }, ["Contact options"]]; } },
+    { re: /dribbble/, fn: function () { return [{ t: "Her Dribbble is where the shots live.", p: "point", acts: [{ l: "Open Dribbble", href: LINKS.dr }] }, ["Contact options"]]; } },
+    { re: /instagram|insta\b|\big\b/, fn: function () { return [{ t: "Nada is on Instagram as **nalbasyouny**.", p: "point", acts: [{ l: "Open Instagram", href: LINKS.ig }] }, ["Contact options"]]; } },
+    { re: /mostaql|مستقل/, fn: function () { return [{ t: "She takes freelance jobs on Mostaql too.", p: "point", acts: [{ l: "Open Mostaql", href: LINKS.mo }] }, ["Contact options"]]; } },
+    { re: /e-?mail|mail\b|contact|reach|hire|hiring|work with|collab|freelance|available|availability|\bbook\b|commission|\bsocial\b|where can i find/, fn: function () {
+      return [{ t: "Easiest is email: **" + TO + "**. Phone: **" + PHONE + "**. Her profiles are below. Or I can pass her a note right now, no inbox needed.", p: "point", acts: actsContact() }, ["Message Nada", "Show me her work"]]; } },
+    { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|salary|paid|payment/, fn: function () {
+      return [{ t: "Money talk is above a sprout’s pay grade! Pricing depends on the project, so tell Nada what you’re building and she’ll answer with a proper quote.", p: "worried", acts: [{ l: "Write to Nada", fn: function () { send("Message Nada"); } }] }, ["Message Nada", "Show me her work"]]; } },
+    { re: /how long|turnaround|deadline|timeline|how fast|when can/, fn: function () { return [{ t: "Timelines depend on the project, and I’m not allowed to promise any. Nada can tell you once she knows what you need.", p: "think" }, ["Message Nada", "Contact options"]]; } },
+    { re: /where.*(from|live|based|located)|location|country|city|palestine|gaza|which country/, fn: function () { return [{ t: "Nada is based in **Palestine**. Her work is all digital: apps, websites, brand identities, Meta Ads and content plans.", p: "idle" }]; } },
+    { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|nada\b.*(who|about)|^nada$|about you/, fn: function () {
+      return [{ t: "**Nada Albasyouny** is a UX/UI designer and digital marketing specialist from Palestine. She builds apps, websites and brand identities, then helps them grow with Meta Ads and content plans. Her motto: a calm mind behind clear design.", p: "happy", acts: [{ l: "More about Nada", href: "#me" }] }, ["What does she do?", "Show me her work"]]; } },
+    { re: /ux\/?ui (work|project)|apps?\b|mobile|website|web design|interface/, fn: function () { return catReply("ux"); } },
+    { re: /identit|logos?\b|brand(ing)? (work|project)|branding projects/, fn: function () { return catReply("id"); } },
+    { re: /marketing (work|project|case)|campaigns?|content (plan|calendar)|strategy/, fn: function () { return catReply("mk"); } },
+    { re: /what (does|do) (she|nada)|services?\b|skills?\b|speciali[sz]|good at|expert|\boffer|\bdesign(er|ing)?\b|\bmarketing\b|\bads\b|\bmeta\b|\bseo\b|\bux\b|\bui\b|prototype|wireframe|branding/, fn: function () {
+      return [{ t: "Nada wears two hats.\n**Designer:** wireframing and prototyping, mobile app and web design, brand identity and logos, design systems.\n**Marketer:** marketing strategy, content and campaign planning, Meta Ads campaigns, SEO-friendly UX/UI.\nShe also does on-page SEO and content calendars.", p: "point", acts: [{ l: "See her work", href: "#work" }] }, ["Show me her work", "Message Nada"]]; } },
+    { re: /favou?rite|best|recommend|top project|most proud|highlight|winner|won\b|award/, fn: function () {
+      return [{ t: "Can’t pick for her, but here’s my tour: the big one is **From Pain to Hope** (it won the SheLeads hackathon), the cosy one is **Doki**, and the full-personality one is **WEIRDO**.", p: "happy", acts: projActs(["from-pain-to-hope", "doki-brand", "weirdo"]) }, ["Show me her work", "Tell me a secret"]]; } },
+    { re: /project|portfolio|work|show me|case stud|examples?|samples?|see (her|more)/, fn: function () {
+      return [{ t: "Thirteen projects across three disciplines: **UX/UI**, **visual identity** and **marketing**. Which lane?", p: "point", acts: [{ l: "See all work", href: "#work" }] }, ["UX/UI apps", "Brand identities", "Marketing", "Tell me a secret"]]; } },
+    { re: /gossip|secret|tea\b|spill|rumou?r|drama|something funny|fun fact|tell me something|surprise/, fn: function () {
+      gi = (gi + 1) % GOSSIP.length;
+      return [{ t: GOSSIP[gi], p: pick(["happy", "wow", "hello"]) }, ["More gossip", "Tell me a joke", "Show me her work"]]; } },
+    { re: /joke|funny|make me laugh|pun\b/, fn: function () { ji = (ji + 1) % JOKES.length; return [{ t: JOKES[ji], p: "happy" }, ["Another joke", "Tell me a secret"]]; } },
+    { re: /^(another|more)( joke)?s?$/, fn: function () { ji = (ji + 1) % JOKES.length; return [{ t: JOKES[ji], p: "happy" }, ["Another joke", "Tell me a secret"]]; } },
+    { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|home address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () {
+      return [{ t: "Ooh, that’s the kind of tea I keep in a very small, very locked teapot. Real people stay out of my gossip: I only do projects, characters and Nada’s harmless quirks. Want one of those?", p: "sad" }, ["Tell me a secret", "Show me her work"]]; } },
+    { re: /doodle|paint a hello|drawing pad|draw something/, fn: function () { return [{ t: "There’s a “Paint a hello” doodle pad in the Contact section. Draw something, and it goes straight to Nada.", p: "happy", acts: [{ l: "Go to the doodle pad", href: "#contact" }] }]; } },
+    { re: /hidden|easter egg|flowers? (hid|hunt)|find the flowers/, fn: function () { return [{ t: "Three tiny flowers hide around this site. My lips are sealed on where. Sharp eyes win.", p: "wow" }]; } },
+    { re: /thank|thx|appreciate|cheers/, fn: function () { return [{ t: pick(["You’re welcome! Come back anytime.", "Aww, my pleasure!", "Anytime! Water me with questions."]), p: "happy" }, ["Show me her work", "Message Nada"]]; } },
+    { re: /cute|adorable|love you|love it|pretty|beautiful|sweet|nice|cool|awesome|amazing|great/, fn: function () { return [{ t: pick(["Stop it, my petals are blushing.", "Aww! Nada drew me, so the compliment goes to her.", "You’re too kind. Photosynthesis is going great today."]), p: "happy" }]; } },
+    { re: /^(bye|goodbye|see you|see ya|cya|good ?night|later)\b/, fn: function () { return [{ t: "Bye bye! I’ll be here, quietly photosynthesising.", p: "hello" }]; } },
+    { re: /^(yes|yeah|yep|ok|okay|sure|please|why not)$/, fn: function () { return [{ t: "Great! Pick one below and we’ll go.", p: "happy" }]; } },
+    { re: /^(no|nope|nah)$/, fn: function () { return [{ t: "No worries. I’m here whenever you’re curious.", p: "idle" }]; } }
+  ];
+  function catReply(k) {
+    var c = CATS[k];
+    return [{ t: "Here’s Nada’s **" + c[0] + "** work. Tap one to open it:", p: "point", acts: projActs(c[1]) }, ["Show me her work", "Message Nada", "Tell me a secret"]];
+  }
+  function chipAlias(q) {
+    return { "show me her work": "projects", "what does she do?": "what does she do", "how can i contact her?": "contact", "contact options": "contact", "tell me a secret": "secret", "more gossip": "gossip", "tell me a joke": "joke", "another joke": "another joke", "ux/ui apps": "ux/ui projects", "brand identities": "identity", "marketing": "marketing project", "message nada": "message nada" }[q] || q;
+  }
+  function brain(raw) {
+    var q = chipAlias(raw.toLowerCase().replace(/[^a-z0-9؀-ۿ'\/@+.\- ]/g, " ").replace(/\s+/g, " ").trim());
+    if (!q) return [{ t: "I didn’t catch that. Try a word or two?", p: "wow" }];
+    for (var i = 0; i < PROJ.length; i++) {
+      if (PROJ[i].re.test(q)) {
+        var p = PROJ[i]; fails = 0;
+        return [{ t: "**" + p.n + "**: " + p.t, p: "point", acts: [{ l: "Open " + p.n, href: "#p-" + p.s }] }, ["Another project", "Message Nada", "Tell me a secret"]];
+      }
+    }
+    for (var j = 0; j < INTENTS.length; j++) {
+      if (INTENTS[j].re.test(q)) { fails = 0; return INTENTS[j].fn(q); }
+    }
+    fails++;
+    var a = [{ l: "Write to Nada", fn: function () { send("Message Nada"); } }];
+    return [{ t: pick(["Hmm, that one flew over my little leaves. I’m best at Nada’s work, her services and how to reach her.", "My sprout brain has no answer for that one! Try asking about her projects, services or contact details.", "Ooh, good question, but I’m scripted, not magic. Ask me about Nada’s work, or I can pass your question to her."]) + (fails > 1 ? " Want to ask her yourself?" : ""), p: pick(["wow", "think", "sad"]), acts: fails > 1 ? a : null }, ["Show me her work", "How can I contact her?", "Message Nada"]];
+  }
+
+  /* ----- input handling ----- */
+  function send(text, fromQueue) {
+    text = String(text || "").replace(/\s+/g, " ").trim().slice(0, 500);
+    if (!text) return;
+    if (busy && !fromQueue) { addMe(text); queue.push(text); return; }
+    if (!fromQueue) addMe(text);
+    clearTimeout(idleT);
+    if (flow) { flowInput(text); return; }
+    if (/^another project$/i.test(text)) { var pj = pick(PROJ); say([{ t: "How about **" + pj.n + "**? " + pj.t, p: "point", acts: [{ l: "Open " + pj.n, href: "#p-" + pj.s }] }], ["Another project", "Message Nada", "Tell me a secret"]); return; }
+    var r = brain(text);
+    if (r) say(r[0], r[1]);
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value; inp.value = ""; send(v); });
+
+  /* ----- open / close ----- */
+  var firstFocus = null;
+  function openChat() {
+    clearTimeout(tipT); clearTimeout(tipHide); tip.classList.remove("show");
+    root.classList.add("open"); fab.setAttribute("aria-expanded", "true"); dot.style.display = "none";
+    try { sessionStorage.setItem("irisTip", "1"); } catch (e) {}
+    loadSprites();
+    if (!opened) {
+      opened = true; setPose("hello");
+      say([{ t: "Hi! I’m **Iris**, Nada’s site sprout. I’m a bot, so no real secrets, but I do know her work and how to reach her.", p: "hello" }, { t: "Ask me anything, or tap a button. I speak English only (the site does Arabic, though).", p: "happy" }], HOME);
+    } else { setPose(cur === "sleepy" ? "hello" : cur); armIdle(); }
+    if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) setTimeout(function () { inp.focus(); }, 60);
+    scrollDown();
+  }
+  function closeChat(focus) {
+    root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); clearTimeout(idleT);
+    if (focus !== false) fab.focus();
+  }
+  fab.addEventListener("click", openChat);
+  root.querySelector(".iris-x").addEventListener("click", function () { closeChat(); });
+  tip.addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { tip.classList.remove("show"); try { sessionStorage.setItem("irisTip", "1"); } catch (x) {} fabImg.src = "img/iris-idle.webp"; return; } openChat(); });
+  root.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("open")) { e.stopPropagation(); closeChat(); } });
+  log.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (a && /^#/.test(a.getAttribute("href") || "") && window.matchMedia && matchMedia("(max-width: 560px)").matches) closeChat(false);
+  });
+
+  /* greeting bubble, once per visit */
+  try { if (sessionStorage.getItem("irisTip")) return; } catch (e) {}
+  tipT = setTimeout(function () {
+    if (root.classList.contains("open")) return;
+    fabImg.src = "img/iris-hello.webp";
+    tip.querySelector("span").textContent = "Psst… I’m Iris. Ask me anything about Nada!";
+    tip.classList.add("show");
+    tipHide = setTimeout(function () { tip.classList.remove("show"); fabImg.src = "img/iris-idle.webp"; try { sessionStorage.setItem("irisTip", "1"); } catch (e) {} }, 9000);
+  }, 7000);
+})();
 </script>
 
 </body>
