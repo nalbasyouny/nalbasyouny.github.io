@@ -1356,120 +1356,122 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-spr.pop { animation: irisPop .26s var(--ease-out); }
 @keyframes irisPop { 0% { transform: scale(.94) translateY(2px); } 60% { transform: scale(1.04); } 100% { transform: none; } }
 
-/* the little one who lives on the page floor */
-.iris-pet { position: fixed; z-index: 90; left: 0; bottom: max(4px, env(safe-area-inset-bottom, 0px)); width: 56px; height: 76px; }
+/* she waits in the corner once the hero is behind you, with a soft glow that fades into the page */
+.iris-pet { position: fixed; z-index: 90; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: 56px; height: 76px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .5s ease, transform .5s var(--ease-out), visibility 0s .5s; }
+.iris-pet.in { opacity: 1; visibility: visible; transform: none; transition: opacity .9s ease, transform .9s var(--ease-out), visibility 0s; }
 .iris.open .iris-pet { display: none; }
-.iris-pet.drag { transition: none !important; z-index: 130; }
-.iris-fab { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: grab; border-radius: 22px; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.iris-pet.drag .iris-fab { cursor: grabbing; }
-.iris-shadow { position: absolute; left: 50%; bottom: -3px; width: 70%; height: 9px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(43, 28, 71, .28), transparent); pointer-events: none; transition: transform .2s, opacity .2s; }
+.iris-glow { position: absolute; z-index: -1; left: 50%; top: 54%; width: 250px; height: 250px; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lav) 58%, transparent) 0%, color-mix(in srgb, var(--lav) 26%, transparent) 42%, color-mix(in srgb, var(--lav) 8%, transparent) 72%, transparent 100%),
+              radial-gradient(closest-side at 62% 40%, color-mix(in srgb, var(--blush, #f4b6d6) 30%, transparent), transparent 70%);
+  animation: irisGlow 5.5s ease-in-out infinite alternate; transition: opacity 1.2s ease; }
+@keyframes irisGlow { from { opacity: .75; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+.iris.asleep .iris-glow { opacity: .4; animation-duration: 10s; }
+.iris-fab { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 22px; -webkit-tap-highlight-color: transparent; }
 .iris-tilt, .iris-flip { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
-.iris-tilt { transition: transform .25s ease; }
-.iris-fab .iris-spr { width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .2s var(--ease-out); filter: drop-shadow(0 2px 3px rgba(43, 28, 71, .22)); }
-.iris-fab:hover .iris-spr { transform: translateY(-3px); }
-.iris-pet.drag .iris-spr { transform: translateY(-8px) scale(1.06); }
-.iris-pet.drag .iris-shadow { transform: scale(.7); opacity: .5; }
-.iris-pet.walking .iris-fab .iris-spr { animation: irisStep .44s ease-in-out infinite; }
-.iris-pet.hop .iris-fab .iris-spr { animation: irisHop .6s var(--ease-out); }
-.iris-pet.land .iris-fab .iris-spr { animation: irisLand .3s var(--ease-out); }
-@keyframes irisStep { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
-@keyframes irisHop { 0% { transform: none; } 35% { transform: translateY(-20px) scaleY(1.05); } 70% { transform: translateY(0) scaleY(.92); } 100% { transform: none; } }
-@keyframes irisLand { 0% { transform: scale(1.06, .86); } 100% { transform: none; } }
+.iris-tilt { transition: transform .3s ease; }
+.iris-flip { animation: irisFloat 4s ease-in-out infinite; }
+.iris.asleep .iris-flip { animation-duration: 7s; }
+@keyframes irisFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.iris-pet.hop .iris-flip { animation: irisHop .6s var(--ease-out); }
+@keyframes irisHop { 0% { transform: none; } 35% { transform: translateY(-16px) scaleY(1.05); } 70% { transform: translateY(0) scaleY(.93); } 100% { transform: none; } }
+.iris-fab .iris-spr { width: 100%; height: 100%; transform-origin: 50% 100%; transition: transform .2s var(--ease-out); filter: drop-shadow(0 2px 4px rgba(43, 28, 71, .2)); }
+.iris-fab:hover .iris-spr { transform: translateY(-3px) scale(1.04); }
 .iris-fab:focus-visible, .iris-x:focus-visible, .iris-chip:focus-visible, .iris-row:focus-visible, .iris-pill:focus-visible, .iris-send:focus-visible, .iris-in:focus-visible, .iris-stk-btn:focus-visible, .iris-st:focus-visible, .iris-poke:focus-visible { outline: 3px solid var(--lav-deep); outline-offset: 2px; }
 
-.iris-tip { position: absolute; left: 50%; bottom: calc(100% + 6px); width: max-content; max-width: min(210px, calc(100vw - 32px)); padding: 8px 28px 8px 12px; border-radius: 16px; background: var(--white); color: var(--plum); font: 600 13.5px/1.35 var(--f-body); box-shadow: 0 6px 20px rgba(43, 28, 71, .16); opacity: 0; translate: -50% 6px; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
-.iris-tip.show { opacity: 1; translate: -50% 0; pointer-events: auto; cursor: pointer; }
-.iris-pet.pet-left .iris-tip { left: 0; translate: 0 6px; } .iris-pet.pet-left .iris-tip.show { translate: 0 0; }
-.iris-pet.pet-right .iris-tip { left: auto; right: 0; translate: 0 6px; } .iris-pet.pet-right .iris-tip.show { translate: 0 0; }
-.iris-pet.pet-low .iris-tip { bottom: auto; top: calc(100% + 6px); }
-.iris-tip button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--plum-soft); font-size: 15px; line-height: 1; cursor: pointer; }
+.iris-tip { position: absolute; right: 0; bottom: calc(100% + 8px); width: max-content; max-width: min(220px, calc(100vw - 40px)); padding: 9px 30px 9px 13px; border-radius: 16px 16px 6px 16px; background: var(--white); border: 1px solid var(--line); color: var(--plum); font: 600 13.5px/1.35 var(--f-body); box-shadow: 0 8px 24px rgba(43, 28, 71, .14); opacity: 0; translate: 0 6px; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
+.iris-tip.show { opacity: 1; translate: 0 0; pointer-events: auto; cursor: pointer; }
+.iris-tip button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--plum-soft); font-size: 15px; line-height: 1; cursor: pointer; }
 .iris-tip button:hover { background: var(--line); }
-.iris-emote { position: absolute; left: 50%; bottom: calc(100% - 2px); width: 52px; height: auto; translate: -50% 6px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--ease-out); }
+.iris-emote { position: absolute; left: 50%; bottom: calc(100% - 4px); width: 50px; height: auto; translate: -50% 6px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .25s var(--ease-out); }
 .iris-emote.show { opacity: 1; translate: -50% 0; }
 
-/* the chat */
-.iris-panel { display: none; position: fixed; z-index: 130; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: 340px; transform-origin: 100% 100%; }
-.iris.open .iris-panel { display: block; animation: irisIn .22s var(--ease-out); }
+/* the chat: calm, airy, with the same glow bleeding in from the top */
+.iris-panel { display: none; position: fixed; z-index: 130; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 360px; transform-origin: 100% 100%; }
+.iris.open .iris-panel { display: block; animation: irisIn .24s var(--ease-out); }
 @keyframes irisIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-.iris-box { position: relative; display: flex; flex-direction: column; height: min(540px, calc(100dvh - 32px - env(safe-area-inset-bottom, 0px))); border-radius: 26px; overflow: hidden; background: linear-gradient(180deg, var(--off) 0%, color-mix(in srgb, var(--lav) 16%, var(--off)) 100%); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(43, 28, 71, .28); }
+.iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); }
+.iris-box::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 260px; pointer-events: none;
+  background: radial-gradient(110% 100% at 14% 0%, color-mix(in srgb, var(--lav) 46%, transparent), transparent 72%), radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--blush, #f4b6d6) 30%, transparent), transparent 75%); }
 
-.iris-head { flex: none; display: flex; align-items: center; gap: 8px; height: 62px; padding: 0 12px 0 10px; background: linear-gradient(135deg, color-mix(in srgb, var(--lav) 55%, var(--white)) 0%, color-mix(in srgb, var(--lav) 85%, var(--white)) 100%); color: #2b1c47; }
-.iris-poke { flex: none; width: 42px; height: 56px; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.iris-poke .iris-mascot { width: 100%; height: 100%; }
-.iris-head strong { font: 800 20px/1 var(--f-display); letter-spacing: -.01em; }
-.iris-dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd3a2; box-shadow: 0 0 0 3px rgba(95, 211, 162, .25); }
-.iris.asleep .iris-dot { background: #b9a7ee; box-shadow: none; }
-.iris-x { margin-left: auto; flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); color: #2b1c47; font-size: 20px; line-height: 1; cursor: pointer; transition: background .15s; }
-.iris-x:hover { background: rgba(255, 255, 255, .9); }
+.iris-head { flex: none; display: flex; align-items: center; gap: 10px; height: 76px; padding: 0 14px 0 12px; }
+.iris-poke { position: relative; flex: none; width: 46px; height: 60px; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.iris-halo { position: absolute; z-index: 0; left: 50%; top: 50%; width: 110px; height: 110px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lav-deep) 30%, transparent), transparent); pointer-events: none; }
+.iris-poke .iris-mascot { position: relative; z-index: 1; width: 100%; height: 100%; }
+.iris-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.iris-who strong { font: 600 21px/1 var(--f-display); letter-spacing: -.015em; }
+.iris-sub { display: flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--f-body); color: var(--plum-soft); }
+.iris-dot { width: 7px; height: 7px; border-radius: 50%; background: #4fcf9a; box-shadow: 0 0 0 3px rgba(79, 207, 154, .22); }
+.iris.asleep .iris-dot { background: var(--lav); box-shadow: none; }
+.iris-x { margin-left: auto; flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--plum); font-size: 20px; line-height: 1; cursor: pointer; transition: background .15s; }
+.iris-x:hover { background: var(--white); }
 
-.iris-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px 6px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; }
-.iris-m, .iris-pills, .iris-rows, .iris-stk { animation: irisMsg .2s var(--ease-out); }
+.iris-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 6px; display: flex; flex-direction: column; gap: 7px; scroll-behavior: smooth; }
+.iris-m, .iris-pills, .iris-rows, .iris-stk { animation: irisMsg .22s var(--ease-out); }
 @keyframes irisMsg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.iris-m { flex: none; white-space: pre-line; max-width: 86%; padding: 8px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.42; overflow-wrap: anywhere; }
-.iris-m.bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(43, 28, 71, .08); border-bottom-left-radius: 6px; }
-.iris-m.you { align-self: flex-end; background: linear-gradient(135deg, var(--lav-deep), color-mix(in srgb, var(--lav-deep) 70%, #e58bd0)); color: #fff; border-bottom-right-radius: 6px; }
-:root[data-theme="dark"] .iris-m.you, :root[data-theme="dark"] .iris-send { color: #1a1030; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .iris-m.you, :root:not([data-theme="light"]) .iris-send { color: #1a1030; } }
+.iris-m { flex: none; white-space: pre-line; max-width: 86%; padding: 9px 14px; border-radius: 20px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.iris-m.bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.iris-m.you { align-self: flex-end; background: var(--plum); color: var(--off); border-bottom-right-radius: 6px; }
 .iris-m a { color: var(--lav-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.iris-m b { font-weight: 800; }
+.iris-m b { font-weight: 700; }
 .iris-stk { flex: none; height: 104px; width: auto; max-width: 70%; object-fit: contain; }
 .iris-stk.bot { align-self: flex-start; transform-origin: 0 100%; }
 .iris-stk.you { align-self: flex-end; transform-origin: 100% 100%; animation-name: irisStk; animation-duration: .32s; }
 @keyframes irisStk { 0% { opacity: 0; transform: scale(.6) rotate(-6deg); } 70% { transform: scale(1.06) rotate(1deg); } 100% { opacity: 1; transform: none; } }
 
 .iris-pills { flex: none; align-self: stretch; display: flex; flex-wrap: wrap; gap: 6px; }
-.iris-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px 0 11px; border: 0; border-radius: 999px; background: var(--white); color: var(--plum); font: 700 13.5px/1 var(--f-body); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(43, 28, 71, .1); cursor: pointer; transition: background .15s, transform .15s var(--ease-out); }
-.iris-pill:hover { background: color-mix(in srgb, var(--lav) 30%, var(--white)); transform: translateY(-1px); }
+.iris-pill { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--plum); font: 600 13.5px/1 var(--f-body); cursor: pointer; transition: background .15s, border-color .15s, transform .15s var(--ease-out); }
+.iris-pill:hover { background: color-mix(in srgb, var(--lav) 26%, var(--white)); border-color: color-mix(in srgb, var(--lav-deep) 40%, transparent); transform: translateY(-1px); }
 .iris-pill svg { width: 17px; height: 17px; fill: none; stroke: var(--lav-deep); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .iris-rows { flex: none; align-self: stretch; display: grid; gap: 6px; grid-template-columns: 1fr; }
 .iris-rows.two { grid-template-columns: 1fr 1fr; }
-.iris-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); box-shadow: 0 1px 2px rgba(43, 28, 71, .08); color: var(--plum); font: 700 14px/1.2 var(--f-body); text-align: left; text-decoration: none; cursor: pointer; transition: background .15s, transform .15s var(--ease-out); }
+.iris-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 46px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); color: var(--plum); font: 600 14px/1.2 var(--f-body); text-align: left; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .15s var(--ease-out); }
 .iris-row.wide { grid-column: 1 / -1; }
-.iris-row:hover { background: color-mix(in srgb, var(--lav) 24%, var(--white)); transform: translateY(-1px); }
+.iris-row:hover { background: color-mix(in srgb, var(--lav) 22%, var(--white)); border-color: color-mix(in srgb, var(--lav-deep) 40%, transparent); transform: translateY(-1px); }
 .iris-row span { flex: 1; min-width: 0; }
 .iris-row small { display: block; margin-top: 2px; font-weight: 500; font-size: 12px; color: var(--plum-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .iris-row svg { flex: none; width: 15px; height: 15px; fill: none; stroke: var(--lav-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.iris-typing { flex: none; align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--white); box-shadow: 0 1px 2px rgba(43, 28, 71, .08); }
+.iris-typing { flex: none; align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 18px; border-bottom-left-radius: 6px; background: var(--white); border: 1px solid var(--line); }
 .iris-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--lav-deep); opacity: .4; animation: irisDot 1s infinite ease-in-out; }
 .iris-typing i:nth-child(2) { animation-delay: .15s; } .iris-typing i:nth-child(3) { animation-delay: .3s; }
 @keyframes irisDot { 0%, 70%, 100% { opacity: .35; transform: none; } 35% { opacity: 1; transform: translateY(-3px); } }
 
-.iris-chips { flex: none; display: flex; gap: 6px; padding: 4px 12px 6px; overflow-x: auto; scrollbar-width: none; }
+.iris-chips { flex: none; display: flex; gap: 6px; padding: 4px 14px 6px; overflow-x: auto; scrollbar-width: none; }
 .iris-chips:empty { display: none; }
 .iris-chips::-webkit-scrollbar { display: none; }
-.iris-chip { flex: none; min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--lav) 28%, var(--white)); color: var(--plum); font: 700 13px/1 var(--f-body); cursor: pointer; transition: background .15s; }
-.iris-chip:hover { background: var(--lav); }
+.iris-chip { flex: none; min-height: 34px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--lav-deep) 30%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--lav) 22%, var(--off)); color: var(--plum); font: 600 13px/1 var(--f-body); cursor: pointer; transition: background .15s; }
+.iris-chip:hover { background: color-mix(in srgb, var(--lav) 45%, var(--off)); }
 
-.iris-tray { position: absolute; left: 10px; right: 10px; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 10px; max-height: 220px; overflow-y: auto; background: var(--white); border-radius: 22px; box-shadow: 0 12px 36px rgba(43, 28, 71, .24); animation: irisIn .18s var(--ease-out); }
+.iris-tray { position: absolute; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 10px; max-height: 220px; overflow-y: auto; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 12px 36px rgba(43, 28, 71, .22); animation: irisIn .18s var(--ease-out); }
 .iris-tray[hidden] { display: none; }
 .iris-st { min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 4px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; transition: background .15s, transform .15s var(--ease-out); }
 .iris-st:hover { background: color-mix(in srgb, var(--lav) 22%, var(--white)); transform: scale(1.06); }
 .iris-st img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
-.iris-form { flex: none; padding: 6px 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
-.iris-compose { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--white); box-shadow: 0 1px 4px rgba(43, 28, 71, .14), inset 0 0 0 1.5px var(--line); transition: box-shadow .15s; }
-.iris-compose:focus-within { box-shadow: 0 1px 4px rgba(43, 28, 71, .14), inset 0 0 0 2px var(--lav-deep); }
+.iris-form { flex: none; padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.iris-compose { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(43, 28, 71, .08); transition: border-color .15s, box-shadow .15s; }
+.iris-compose:focus-within { border-color: var(--lav-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lav-deep) 20%, transparent); }
 .iris-stk-btn { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: var(--lav-deep); cursor: pointer; display: grid; place-items: center; transition: background .15s; }
 .iris-stk-btn:hover, .iris-stk-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--lav) 26%, var(--white)); }
 .iris-stk-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .iris-in { flex: 1; min-width: 0; height: 38px; padding: 0 6px; border: 0; background: transparent; color: var(--plum); font: 500 16px var(--f-body); }
 .iris-in::placeholder { color: var(--plum-soft); opacity: .8; }
 .iris-in:focus { outline: none; }
-.iris-send { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--lav-deep); color: var(--white); cursor: pointer; display: grid; place-items: center; transition: transform .15s var(--ease-out); }
+.iris-send { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--plum); color: var(--off); cursor: pointer; display: grid; place-items: center; transition: transform .15s var(--ease-out); }
 .iris-send:hover { transform: scale(1.08); }
 .iris-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 560px) {
-  .iris-pet { width: 46px; height: 62px; }
+  .iris-pet { width: 48px; height: 64px; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .iris-glow { width: 200px; height: 200px; }
   .iris-panel { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: auto; }
-  .iris-box { height: min(78dvh, 620px); }
+  .iris-box { height: min(80dvh, 640px); }
   .iris-m { max-width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .iris.open .iris-panel, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
-  .iris-spr img, .iris-tip, .iris-tilt, .iris-emote, .iris-shadow { transition: none; }
-  .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-pill:hover, .iris-row:hover, .iris-st:hover, .iris-pet.drag .iris-spr { transform: none; transition: none; }
-  .iris-pet.walking .iris-fab .iris-spr, .iris-pet.hop .iris-fab .iris-spr, .iris-pet.land .iris-fab .iris-spr { animation: none; }
+  .iris-glow, .iris-flip, .iris-pet.hop .iris-flip { animation: none; }
+  .iris-pet, .iris-pet.in, .iris-spr img, .iris-tip, .iris-tilt, .iris-emote, .iris-glow { transition: opacity .2s linear; transform: none; }
+  .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-pill:hover, .iris-row:hover, .iris-st:hover { transform: none; transition: none; }
   .iris-typing i { animation: none; opacity: .7; }
   .iris-log { scroll-behavior: auto; }
 }
@@ -3447,9 +3449,10 @@ var NB = (function () {
     mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 9.5h.01M15 9.5h.01"/>',
-    cv: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+    cv: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    game: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15.5 11.5h.01M17.5 13.5h.01"/>'
   };
-  var TILES = [["Her work", "work"], ["Services", "svc"], ["Contact", "mail"], ["Message Nada", "chat"], ["A secret", "smile"], ["CV", "cv"]];
+  var TILES = [["Her work", "work"], ["Services", "svc"], ["Contact", "mail"], ["Message Nada", "chat"], ["Play a game", "game"], ["A secret", "smile"]];
 
   /* ----- stickers: img/stickers/stickers.json lists them (defaults below work without it) ----- */
   var STK = [
@@ -3470,19 +3473,20 @@ var NB = (function () {
   var root = document.createElement("div");
   root.className = "iris"; root.id = "iris"; root.lang = "en"; root.dir = "ltr";
   root.innerHTML =
-    '<div class="iris-pet"><div class="iris-tip" role="status"><span></span><button type="button" aria-label="Dismiss">&times;</button></div><img class="iris-emote" alt="" width="52" height="52">' +
-    '<button class="iris-fab" type="button" aria-label="Chat with Iris (you can drag her around)" aria-expanded="false" aria-controls="irisPanel"><span class="iris-shadow" aria-hidden="true"></span><span class="iris-tilt"><span class="iris-flip"><span class="iris-spr" aria-hidden="true"></span></span></span></button></div>' +
+    '<div class="iris-pet"><span class="iris-glow" aria-hidden="true"></span><div class="iris-tip" role="status"><span></span><button type="button" aria-label="Dismiss">&times;</button></div><img class="iris-emote" alt="" width="52" height="52">' +
+    '<button class="iris-fab" type="button" aria-label="Chat with Iris, Nada\u2019s little helper" aria-expanded="false" aria-controls="irisPanel"><span class="iris-tilt"><span class="iris-flip"><span class="iris-spr" aria-hidden="true"></span></span></span></button></div>' +
     '<section class="iris-panel" id="irisPanel" role="dialog" aria-label="Chat with Iris">' +
-    '<div class="iris-box"><div class="iris-head"><button class="iris-poke" type="button" aria-label="Tickle Iris"><span class="iris-spr iris-mascot" aria-hidden="true"></span></button><strong>Iris</strong><span class="iris-dot" aria-hidden="true"></span>' +
+    '<div class="iris-box"><div class="iris-head"><button class="iris-poke" type="button" aria-label="Tickle Iris"><span class="iris-halo" aria-hidden="true"></span><span class="iris-spr iris-mascot" aria-hidden="true"></span></button>' +
+    '<div class="iris-who"><strong>Iris</strong><span class="iris-sub"><i class="iris-dot" aria-hidden="true"></i>nada\u2019s little helper</span></div>' +
     '<button class="iris-x" type="button" aria-label="Close chat">&times;</button></div>' +
     '<div class="iris-log" role="log" aria-live="polite" aria-relevant="additions"></div>' +
     '<div class="iris-chips" role="group" aria-label="Suggestions"></div>' +
     '<div class="iris-tray" id="irisTray" role="group" aria-label="Stickers" hidden></div>' +
     '<form class="iris-form" autocomplete="off"><div class="iris-compose"><button class="iris-stk-btn" type="button" aria-label="Stickers" aria-expanded="false" aria-controls="irisTray"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v9l-6 6H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M20 14h-5a1 1 0 0 0-1 1v5M8.5 9.5h.01M15.5 9.5h.01M8.5 14c1 1 2.2 1.4 3.5 1.2"/></svg></button>' +
-    '<input class="iris-in" type="text" maxlength="500" placeholder="say something…" aria-label="Your message" enterkeyhint="send">' +
+    '<input class="iris-in" type="text" maxlength="500" placeholder="say something\u2026" aria-label="Your message" enterkeyhint="send">' +
     '<button class="iris-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></form></div></section>';
   document.body.appendChild(root);
-  var pet = root.querySelector(".iris-pet"), fab = root.querySelector(".iris-fab"), tip = root.querySelector(".iris-tip"), tilt = root.querySelector(".iris-tilt"), flip = root.querySelector(".iris-flip"), emoteEl = root.querySelector(".iris-emote");
+  var pet = root.querySelector(".iris-pet"), fab = root.querySelector(".iris-fab"), tip = root.querySelector(".iris-tip"), tilt = root.querySelector(".iris-tilt"), emoteEl = root.querySelector(".iris-emote");
   var sprites = [root.querySelector(".iris-fab .iris-spr"), root.querySelector(".iris-mascot")];
   var log = root.querySelector(".iris-log"), chipsEl = root.querySelector(".iris-chips"), form = root.querySelector(".iris-form"), inp = root.querySelector(".iris-in");
   var tray = root.querySelector(".iris-tray"), stkBtn = root.querySelector(".iris-stk-btn"), poke = root.querySelector(".iris-poke");
@@ -3497,9 +3501,9 @@ var NB = (function () {
     imgs.forEach(function (o) { POSES.forEach(function (p) { if (!o[p].src) o[p].src = o[p].dataset.src; }); });
   }
 
-  /* ----- pose engine ----- */
-  var cur = "", base = "idle", asleep = false, revertT, typeT, lastAct = Date.now(), opened = false, busy = false, queue = [], fails = 0, sentOnce = false, flow = null;
-  var tipT, tipHide, lastSec = 0, lastQuip = 0, quipNo = 0, quipDismissed = 0, pokes = 0, stkLoaded = false;
+  /* ----- pose engine: she stays in her corner and moves in place ----- */
+  var cur = "", base = "idle", asleep = false, shown = false, revertT, typeT, lastAct = Date.now(), opened = false, busy = false, queue = [], fails = 0, sentOnce = false, flow = null, game = null, awaiting = null;
+  var tipT, tipHide, lastSec = 0, lastQuip = 0, quipDismissed = 0, pokes = 0, stkLoaded = false, lifeT, vi = 0;
   function show(p) {
     if (p === "worried") p = "sad";
     if (!imgs[0][p]) p = "idle";
@@ -3510,115 +3514,63 @@ var NB = (function () {
   function hold(p, ms) { clearTimeout(revertT); show(p); if (ms) revertT = setTimeout(function () { show(base); }, ms); }
   function isOpen() { return root.classList.contains("open"); }
 
-  /* a short speech bubble over the pet */
   function speak(text, ms, p) {
-    if (isOpen()) return;
+    if (isOpen() || !shown) return;
     tip.querySelector("span").textContent = text; tip.classList.add("show"); if (p) hold(p, ms || 4500);
     clearTimeout(tipHide); tipHide = setTimeout(function () { tip.classList.remove("show"); }, ms || 4500);
   }
   function quip(text, p, force) {
     var n = Date.now();
-    if (isOpen() || (!force && (asleep || quipDismissed >= 2 || n - lastQuip < 20000))) return;
+    if (isOpen() || !shown || (!force && (asleep || quipDismissed >= 2 || n - lastQuip < 20000))) return;
     lastQuip = n; speak(text, 4800, p);
   }
   function activity() {
     lastAct = Date.now();
     if (asleep) {
-      asleep = false; base = "idle"; root.classList.remove("asleep"); face("left"); loadSprites(); tilt.style.transform = "";
+      asleep = false; base = "idle"; root.classList.remove("asleep"); loadSprites();
       hold("wow", 900); setTimeout(function () { if (!asleep) hold("hello", 1800); }, 900);
-      if (!isOpen()) setTimeout(function () { quip("Zzz… oh, hi!", null, true); }, 300);
+      if (!isOpen() && shown) setTimeout(function () { quip("zzz… oh hiii ^^", null, true); }, 300);
     }
   }
   setInterval(function () {
-    var limit = isOpen() ? 70000 : 22000;
-    if (!asleep && !busy && Date.now() - lastAct > limit) { if (isOpen()) { asleep = true; root.classList.add("asleep"); base = "sleepy"; hold("sleepy"); } else goSleep(); }
+    if (!shown || asleep || busy) return;
+    if (Date.now() - lastAct > (isOpen() ? 70000 : 25000)) { asleep = true; root.classList.add("asleep"); base = "sleepy"; hold("sleepy"); }
   }, 2000);
 
-  /* she looks toward your cursor */
+  /* a gentle look toward the cursor */
   var mv = 0, tiltRaf = 0, cx = 0;
   function aim() {
-    tiltRaf = 0; if (asleep || isOpen() || reduce || pet.classList.contains("drag") || pet.classList.contains("walking")) return;
-    var r = pet.getBoundingClientRect(), mid = r.left + r.width / 2, d = Math.max(-1, Math.min(1, (cx - mid) / (window.innerWidth * 0.45)));
-    tilt.style.transform = "rotate(" + (d * 5).toFixed(1) + "deg)";
+    tiltRaf = 0; if (asleep || isOpen() || reduce || !shown) return;
+    var r = pet.getBoundingClientRect(), mid = r.left + r.width / 2, d = Math.max(-1, Math.min(1, (cx - mid) / (window.innerWidth * 0.5)));
+    tilt.style.transform = "rotate(" + (d * 4).toFixed(1) + "deg)";
   }
   window.addEventListener("pointermove", function (e) { var n = Date.now(); cx = e.clientX; if (!tiltRaf) tiltRaf = requestAnimationFrame(aim); if (n - mv > 400) { mv = n; activity(); } }, { passive: true });
   ["keydown", "touchstart", "scroll", "click"].forEach(function (e) { window.addEventListener(e, activity, { passive: true, capture: true }); });
 
-  /* ----- she lives on the page floor: walks, hops, naps at the edge, can be dragged and dropped ----- */
-  var curX = 0, walkT, wanderT;
-  function vw() { return window.innerWidth; }
-  function clampX(x) { return Math.max(8, Math.min(vw() - pet.offsetWidth - 8, x)); }
-  function orientX(x) {
-    pet.classList.toggle("pet-left", x < 120); pet.classList.toggle("pet-right", x > vw() - pet.offsetWidth - 120);
-  }
-  function face(dir) { flip.style.transform = dir === "right" ? "scaleX(-1)" : ""; }
-  function placeX(x) { curX = clampX(x); pet.style.left = curX + "px"; orientX(curX); }
-  function saveX() { try { localStorage.setItem("irisX", String(curX / vw())); } catch (e) {} }
-  function walkTo(x, done) {
-    x = clampX(x);
-    if (reduce) { placeX(x); if (done) done(); return; }
-    var d = Math.abs(x - curX); if (d < 14) { if (done) done(); return; }
-    face(x > curX ? "right" : "left"); tilt.style.transform = "";
-    var dur = d / 46; pet.style.transition = "left " + dur.toFixed(2) + "s linear, bottom .5s cubic-bezier(.55,0,.9,.5)";
-    pet.classList.add("walking"); curX = x; pet.style.left = x + "px"; orientX(x);
-    clearTimeout(walkT); walkT = setTimeout(function () { pet.classList.remove("walking"); pet.style.transition = ""; if (done) done(); }, dur * 1000 + 40);
-  }
+  /* little in-place moments: hop, wave, point, tiny sticker above her head */
   function hop() { if (reduce) return; pet.classList.add("hop"); hold("happy", 900); setTimeout(function () { pet.classList.remove("hop"); }, 650); }
   function emote(id, ms) {
     var s = stk(id); if (!s || isOpen() || tip.classList.contains("show")) return;
     emoteEl.src = stkSrc(s); emoteEl.classList.add("show"); setTimeout(function () { emoteEl.classList.remove("show"); }, ms || 2200);
   }
-  function canRoam() { return !isOpen() && !asleep && !dg && !document.hidden && !tip.classList.contains("show") && !pet.classList.contains("walking"); }
-  function wander() {
-    clearTimeout(wanderT);
-    wanderT = setTimeout(function () {
-      if (canRoam()) {
+  function life() {
+    clearTimeout(lifeT);
+    lifeT = setTimeout(function () {
+      if (shown && !isOpen() && !asleep && !document.hidden && !tip.classList.contains("show")) {
         var r = Math.random();
-        if (r < 0.55) {
-          var dir = Math.random() < 0.5 ? -1 : 1, dist = 140 + Math.random() * 340, tx = curX + dir * dist;
-          if (tx < 8 || tx > vw() - pet.offsetWidth - 8) tx = curX - dir * dist;
-          hold("idle"); walkTo(tx, function () { if (!asleep) { if (Math.random() < 0.5) hold("hello", 1700); face("left"); } wander(); }); return;
-        } else if (r < 0.7) hold("hello", 1800);
-        else if (r < 0.82) hop();
-        else if (r < 0.92) hold("point", 1500);
-        else emote(pick(["love", "yay", "hmm", "look"]), 2200);
+        if (r < 0.3) hold("hello", 1800); else if (r < 0.5) hop(); else if (r < 0.68) hold("point", 1500);
+        else if (r < 0.8) hold("happy", 1600); else emote(pick(["love", "yay", "hmm", "look"]), 2200);
       }
-      wander();
-    }, 3500 + Math.random() * 6500);
+      life();
+    }, 5000 + Math.random() * 5000);
   }
-  function goSleep() {
-    var edge = curX < vw() / 2 ? 10 : vw() - pet.offsetWidth - 10;
-    asleep = true; root.classList.add("asleep"); tilt.style.transform = "";
-    walkTo(edge, function () { if (asleep) { face(curX < vw() / 2 ? "right" : "left"); base = "sleepy"; hold("sleepy"); } });
-  }
-  var dg = null, wasDrag = false;
-  fab.addEventListener("pointerdown", function (e) {
-    if (e.button > 0) return; var r = pet.getBoundingClientRect(); dg = { id: e.pointerId, x: e.clientX, y: e.clientY, l: r.left, b: window.innerHeight - r.bottom, on: false };
-  });
-  fab.addEventListener("pointermove", function (e) {
-    if (!dg || e.pointerId !== dg.id) return;
-    var dx = e.clientX - dg.x, dy = e.clientY - dg.y;
-    if (!dg.on) {
-      if (Math.hypot(dx, dy) < 8) return; dg.on = true; try { fab.setPointerCapture(e.pointerId); } catch (x) {}
-      clearTimeout(walkT); pet.classList.remove("walking"); pet.classList.add("drag"); tip.classList.remove("show"); tilt.style.transform = ""; hold("wow");
-    }
-    var l = Math.max(4, Math.min(vw() - pet.offsetWidth - 4, dg.l + dx)), b = Math.max(4, Math.min(window.innerHeight - pet.offsetHeight - 4, dg.b - dy));
-    pet.style.left = l + "px"; pet.style.bottom = b + "px"; curX = l; orientX(l); pet.classList.toggle("pet-low", b > window.innerHeight - 230);
-  });
-  function endDrag() {
-    if (!dg) return; var was = dg.on; dg = null;
-    if (!was) return;
-    wasDrag = true; setTimeout(function () { wasDrag = false; }, 80);
-    pet.classList.remove("drag"); pet.classList.remove("pet-low"); saveX();
-    if (reduce) { pet.style.bottom = ""; hold("happy", 1600); return; }
-    pet.style.transition = "bottom .5s cubic-bezier(.55,0,.9,.5)"; pet.style.bottom = "";
-    setTimeout(function () { pet.style.transition = ""; pet.classList.add("land"); hold("happy", 1600); setTimeout(function () { pet.classList.remove("land"); }, 340); }, 500);
-  }
-  fab.addEventListener("pointerup", endDrag); fab.addEventListener("pointercancel", endDrag);
-  window.addEventListener("resize", function () { placeX(curX); });
-  function restorePet() {
-    var f = NaN; try { f = parseFloat(localStorage.getItem("irisX")); } catch (e) {}
-    placeX(isFinite(f) ? f * vw() : vw() - pet.offsetWidth - 16);
+  /* she only shows up once the hero is behind you */
+  function reveal(on) {
+    if (on === shown) return; shown = on; pet.classList.toggle("in", on);
+    if (on) {
+      lastAct = Date.now(); loadSprites(); setTimeout(function () { if (shown && !isOpen()) hold("hello", 2200); }, 600);
+      try { if (!sessionStorage.getItem("irisTip")) { clearTimeout(tipT); tipT = setTimeout(function () { speak("hi, i’m iris ^^ nada’s little helper", 7000, "hello"); try { sessionStorage.setItem("irisTip", "1"); } catch (e) {} }, 2600); } } catch (e) {}
+    } else { clearTimeout(tipT); tip.classList.remove("show"); }
   }
 
   /* ----- helpers ----- */
@@ -3673,7 +3625,7 @@ var NB = (function () {
     });
     chipsEl.scrollLeft = 0; scrollDown();
   }
-  var NEXT = ["Menu", "Message Nada"];
+  var NEXT = ["Menu", "Play a game", "Message Nada"];
 
   /* ----- sticker tray ----- */
   function buildTray() {
@@ -3786,35 +3738,148 @@ var NB = (function () {
   function projRows(slugs) { return slugs.map(function (s) { var p = proj(s); return { l: p.n, s: p.c, href: "#p-" + s }; }); }
   function switchAr() {
     var b = document.getElementById("langBtn");
-    if (document.documentElement.lang === "ar") { say({ t: "the site is already in Arabic!", p: "happy" }); return; }
+    if (document.documentElement.lang === "ar") { say({ t: "the site is already in arabic!", p: "happy" }); return; }
     if (b) b.click();
-    say({ t: "done! tap EN at the top to switch back.", p: "happy" });
+    say({ t: "done!! tap EN at the top to switch back ^^", p: "happy" });
   }
   var GOSSIP = [
-    "Allegedly, Nada changes her mind about a design ~17 times before she’s happy.",
-    "Rumour: she gets attached to fictional characters. Full backstories.",
-    "Her own site admits she starts ideas at 2 AM she didn’t need to start.",
-    "The Lama Café llama has never taken off its red scarf. Committed.",
-    "Doki’s rabbit peeks over everything. Professional snoop.",
-    "WEIRDO is one word drawn nine ways. Font commitment issues, great posters.",
-    "I think Ooboo from WEIRDO is a distant mushroom cousin of mine."
+    "allegedly, nada changes her mind about a design ~17 times before she’s happy.",
+    "rumour: she says “one last game” and then it’s 3 AM. valorant things.",
+    "her own site admits she starts ideas at 2 AM she didn’t need to start.",
+    "the lama café llama has never taken off its red scarf. committed.",
+    "doki’s rabbit peeks over everything. professional snoop.",
+    "WEIRDO is one word drawn nine ways. font commitment issues, great posters.",
+    "i think ooboo from WEIRDO is a distant mushroom cousin of mine."
   ];
-  var JOKES = ["Why did the designer bring a ladder? To reach the high-fidelity prototype.", "A UX designer’s favourite plant? A user-flow-er.", "Why are sprouts great designers? They grow from feedback.", "I tried a UX joke, but it had too many steps."];
+  var JOKES = ["why did the designer bring a ladder? to reach the high-fidelity prototype.", "a UX designer’s favourite plant? a user-flow-er.", "why are sprouts great designers? they grow from feedback.", "i tried a UX joke, but it had too many steps.", "why did the sprout rank up? it kept growing under pressure."];
+  var VAL = [
+    "VALORANT?? oh no. you said the magic word. nada is **obsessed** with it, like fully, i can’t even tell you ^^",
+    "fun fact: nada says “one more game” and then the sun comes up. i’ve seen it. i’m a sprout, i see everything :3",
+    "she’d design a whole brand and then jump in a match to “relax”. relax?? with that heartbeat?? TvT",
+    "i’m not in valorant tho. too squishy for ranked. first one clipped, every time ^^",
+    "if nada goes quiet for a while, she’s either in a queue or mid-clutch. both are valid :3",
+    "she talks about valorant the way i talk about sunlight. endlessly. happily."
+  ];
+  var AGENTS = /\b(jett|reyna|sova|viper|cypher|raze|killjoy|omen|yoru|phoenix|gekko|deadlock|clove|chamber|brimstone|breach|astra|harbor)\b/;
+  var AGENTS_ANY = /\b(jett|sage|reyna|omen|phoenix|sova|viper|cypher|raze|brimstone|killjoy|breach|skye|yoru|astra|kay\/?o|chamber|neon|fade|harbor|gekko|deadlock|iso|clove|vyse|tejo|waylay)\b/;
   var gi = Math.floor(Math.random() * GOSSIP.length), ji = 0;
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
   function menu(t, sticker) { return [{ sticker: sticker, t: t || "pick one ^^", p: "hello", tiles: true }, []]; }
   function catReply(k) { var c = CATS[k]; return [{ t: c[0] + ":", p: "point", rows: projRows(c[1]) }, ["Menu", "Message Nada"]]; }
+
+  /* time and date: yours, and Nada's */
+  function nadaClock() {
+    try {
+      var d = new Date();
+      return { t: d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Jerusalem" }), h: parseInt(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Jerusalem" }).format(d), 10) % 24 };
+    } catch (e) { return null; }
+  }
+  function timeReply() {
+    var me = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), n = nadaClock(), t = "it’s **" + me + "** for you ^^";
+    if (n) t += "\nfor nada (palestine) it’s **" + n.t + "**. " + (n.h < 5 ? "peak valorant hours hehe" : n.h < 9 ? "early!! coffee time prob" : n.h < 18 ? "good time to message her :3" : "evening, aka queue time ^^");
+    return [{ t: t, p: "point" }, ["Message Nada", "Menu"]];
+  }
+  function dateReply() {
+    var d = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    return [{ t: "today is **" + d + "** ^^", p: "happy" }, ["What time is it", "Menu"]];
+  }
+
+  /* mini games, all inside the chat */
+  function gamesMenu() {
+    return [{ t: pick(["ooh a game?? yesss ^^ pick one", "gaming time!! :3 what are we playing?"]), p: "happy", rows: [{ l: "Rock paper scissors", s: "the classic", send: "play rps" }, { l: "Guess my number", s: "1 to 10, three tries", send: "play number" }, { l: "Plant the spike", s: "valorant style: A or B?", send: "play spike" }] }, ["Menu"]];
+  }
+  function startGame(k) {
+    if (k === "rps") { game = { k: "rps", me: 0, you: 0 }; return [{ t: "rock paper scissors!! go ^^", p: "point" }, ["Rock", "Paper", "Scissors", "Stop"]]; }
+    if (k === "num") { game = { k: "num", n: 1 + Math.floor(Math.random() * 10), left: 3 }; return [{ t: "i’m thinking of a number from 1 to 10 :3 you get 3 tries!", p: "think" }, ["Stop"]]; }
+    game = { k: "spike", me: 0, you: 0 };
+    return [{ t: "you’ve got the spike!! plant it on **A** or **B**. i’m defending ^^ first to 3 wins", p: "point" }, ["A", "B", "Stop"]];
+  }
+  function gameInput(q) {
+    var g = game;
+    if (/^(stop|quit|exit|end|enough|done|menu|no more|back)$/.test(q)) {
+      game = null; return [{ t: "gg ^^" + (g.k === "num" ? "" : " final score: you " + g.you + ", me " + g.me + "."), p: "happy", sticker: "yay" }, ["Play a game", "Menu"]];
+    }
+    if (g.k === "rps") {
+      var mv = { r: "rock", rock: "rock", p: "paper", paper: "paper", s: "scissors", scissors: "scissors" }[q];
+      if (!mv) return [{ t: "rock, paper or scissors? ^^", p: "wow" }, ["Rock", "Paper", "Scissors", "Stop"]];
+      var me = pick(["rock", "paper", "scissors"]), beats = { rock: "scissors", paper: "rock", scissors: "paper" }, t, p;
+      if (me === mv) { t = "i threw **" + me + "** too!! tie ^^"; p = "think"; }
+      else if (beats[mv] === me) { g.you++; t = "i threw **" + me + "**. you got me TvT"; p = "sad"; }
+      else { g.me++; t = "**" + me + "**!! i win hehe :3"; p = "happy"; }
+      return [{ t: t + "\nyou " + g.you + " · me " + g.me, p: p }, ["Rock", "Paper", "Scissors", "Stop"]];
+    }
+    if (g.k === "num") {
+      var n = parseInt(q, 10);
+      if (!(n >= 1 && n <= 10)) return [{ t: "just a number from 1 to 10 ^^", p: "wow" }, ["Stop"]];
+      if (n === g.n) { game = null; return [{ t: "YESSS it was **" + n + "**!! you’re so good ^^", p: "happy", sticker: "yay" }, ["Play again", "Menu"]]; }
+      g.left--;
+      if (g.left <= 0) { var x = g.n; game = null; return [{ t: "out of tries!! it was **" + x + "** TvT", p: "sad" }, ["Play again", "Menu"]]; }
+      return [{ t: (n < g.n ? "higher" : "lower") + "!! " + g.left + " left ^^", p: "think" }, ["Stop"]];
+    }
+    var site = { a: "A", b: "B" }[q];
+    if (!site) return [{ t: "A or B? ^^", p: "wow" }, ["A", "B", "Stop"]];
+    var def = pick(["A", "B"]), msg;
+    if (def === site) { g.me++; msg = "i was already on **" + site + "**!! caught you :3"; } else { g.you++; msg = "spike planted on **" + site + "**!! i was holding " + def + " TvT"; }
+    var score = "\nyou " + g.you + " · me " + g.me;
+    if (g.you >= 3 || g.me >= 3) {
+      var won = g.you >= 3; game = null;
+      return [{ t: msg + score + "\n" + (won ? "you win the match!! gg ^^" : "i win the match!! gg hehe :3"), p: won ? "sad" : "happy", sticker: won ? "oops" : "yay" }, ["Play again", "Menu"]];
+    }
+    return [{ t: msg + score, p: def === site ? "happy" : "sad" }, ["A", "B", "Stop"]];
+  }
+
+  /* little follow-up questions she asks */
+  function howruAnswer(q) {
+    if (q.length > 40) return null;
+    if (/\b(bad|sad|tired|meh|sleepy|stress(ed)?|awful|rough|terrible|exhausted|not (good|great|ok|okay|well))\b/.test(q)) return [{ t: "awww TvT sending you a tiny hug. want a joke or a game?", p: "sad", sticker: "love" }, ["A joke", "Play a game"]];
+    if (/\b(good|great|fine|well|ok|okay|nice|awesome|amazing|happy|alright|go+d|gud|better)\b/.test(q)) return [{ t: pick(["yayyy ^^ love that for you", "sooo good!! :3 let’s keep it that way", "yippee ^^ i can feel the good vibes"]), p: "happy", sticker: "yay" }, ["Menu", "Play a game"]];
+    return null;
+  }
+  function agentAnswer(q) {
+    var m = q.match(AGENTS_ANY);
+    if (m) return [{ t: cap(m[0]) + "?? ooh ^^ nada would have opinions about that, trust me", p: "happy", sticker: "wow" }, ["Play the spike game", "Menu"]];
+    if (q.length <= 20 && !matchesAny(q)) return [{ t: pick(["ooh nice ^^ nada would definitely have thoughts", "okayyy i respect it :3", "noted!! i’ll tell nada (i won’t)"]), p: "happy" }, ["Play the spike game", "Menu"]];
+    return null;
+  }
 
   var INTENTS = [
     { re: /[؀-ۿ]|arabic|arabi\b|\barab\b/, fn: function () { return [{ t: "english only for me TvT but the site speaks arabic, and so does nada!", p: "wow", rows: [{ l: "Switch site to Arabic", fn: switchAr }, { l: "Message Nada", send: "Message Nada" }] }, []]; } },
     { re: /(send|leave|write|pass|drop|give|take).{0,18}(message|note|msg|email)|message (her|nada)|^message nada$|talk to (her|nada)|speak (to|with) (her|nada)|get in touch|contact form/, fn: function () { startFlow(); return null; } },
+    { re: /^play (rps|number|spike)$|rock paper|\brps\b|guess (my|the) number|plant the spike/, fn: function (q) { return startGame(/number/.test(q) ? "num" : /spike/.test(q) ? "spike" : "rps"); } },
     { re: /sticker|emoji|emoticon/, fn: function () { trayOpen(true); return [{ t: "tap the sticker button next to the text box ^^", p: "point", sticker: "look" }]; } },
     { re: /^(menu|help|start|options)$|what can you do/, fn: function () { return menu(); } },
     { re: /\b(fuck|shit|bitch|stupid|idiot|dumb|ugly|hate you|suck)\b/, fn: function () { return [{ t: "ouch TvT let’s keep it kind.", p: "sad", sticker: "oops" }]; } },
-    { re: /^(hi|hello|hey|hiya|yo|heyy+|hii+|salam|salaam|marhaba|ahlan|good (morning|evening|afternoon)|sup|what'?s up)\b/, fn: function () { return menu(pick(["hiii ^^ what’s up?", "heyy! pick one :3", "hello hello! what do you need?"]), "hi"); } },
-    { re: /how are you|how r u|how('?s| is) it going/, fn: function () { return [{ t: "thriving! photosynthesis is going great :3", p: "happy", sticker: "yay" }]; } },
-    { re: /who are you|your name|who is iris|what are you|are you (a )?(real|human|bot|ai|robot|chatgpt|gpt|claude|person)|^iris$|real person|\bai\b|chatbot|\bbot\b/, fn: function () { return [{ t: "i’m **iris**, the sprout who lives on nada’s site :3 not a person, just a scripted little one. english only!", p: "hello", sticker: "hi" }]; } },
+    { re: /valorant|\bvalo\b|\bvlr\b|riot games|radiant|immortal rank|\bclutch|\bheadshot|crosshair|spike rush|\bgaming\b|\bgamer\b|nada.*(game|play)|(game|play).*nada/, fn: function () {
+      var t = VAL[vi % VAL.length]; var first = vi === 0; vi++;
+      if (first) { awaiting = { fn: agentAnswer }; t += "\ndo you play?? who’s your fav agent?"; }
+      return [{ t: t, p: pick(["wow", "happy", "point"]), sticker: pick(["wow", "yay", "hmm"]) }, first ? [] : ["More valorant", "Play the spike game", "Menu"]]; } },
+    { re: AGENTS, fn: function (q) { var m = q.match(AGENTS); return [{ t: cap(m[0]) + "!! great taste ^^ nada would talk about that all night", p: "happy", sticker: "wow" }, ["More valorant", "Play the spike game"]]; } },
+    { re: /\bgames?\b|\bplay\b|mini ?game|bored|something fun|entertain/, fn: function () { return gamesMenu(); } },
+    { re: /what('?s| is)? (the )?time|time is it|what time|\bclock\b|current time|\btime now\b/, fn: function () { return timeReply(); } },
+    { re: /what('?s| is)? (the )?date|what day|today'?s date|\btoday\b/, fn: function () { return dateReply(); } },
+    { re: /^(what('?s| is) )?(-?\d+(\.\d+)?) ?([+\-*\/x×÷]) ?(-?\d+(\.\d+)?)\??$/, fn: function (q) {
+      var m = q.match(/^(?:what'?s |what is )?(-?\d+(?:\.\d+)?) ?([+\-*\/x×÷]) ?(-?\d+(?:\.\d+)?)\??$/); if (!m) return null;
+      var a = parseFloat(m[1]), b = parseFloat(m[3]), o = m[2], r;
+      if ((o === "/" || o === "÷") && b === 0) return [{ t: "dividing by zero breaks my roots TvT", p: "wow" }];
+      r = o === "+" ? a + b : o === "-" ? a - b : (o === "*" || o === "x" || o === "×") ? a * b : a / b;
+      return [{ t: "that’s **" + (Math.round(r * 1000) / 1000) + "** ^^ ez", p: "happy" }]; } },
+    { re: /^(hi|hello|hey|hiya|yo|heyy+|hii+|salam|salaam|marhaba|ahlan|good (morning|evening|afternoon)|sup)\b/, fn: function () { awaiting = { fn: howruAnswer }; return menu(pick(["heyyy ^^ hhhoww uu doinnn?", "hiiii :3 hhhoww uu doinnn??", "heyy heyy ^^ hhhoww r uuu?"]), "hi"); } },
+    { re: /what'?s up|whats up|wassup|what are you (doing|up to)|wyd/, fn: function () { awaiting = { fn: howruAnswer }; return [{ t: "nothin much ^^ just vibing in my corner of nada’s site :3 hbu??", p: "happy" }, []]; } },
+    { re: /how are you|how r u|how are u|how('?s| is) it going|hows? you|you good\b/, fn: function () { awaiting = { fn: howruAnswer }; return [{ t: "sooo goood ^^ photosynthesis is going great :3 hhhoww uu doinnn??", p: "happy", sticker: "yay" }, []]; } },
+    { re: /who are you|your name|who is iris|what are you|are you (a )?(real|human|bot|ai|robot|chatgpt|gpt|claude|person)|^iris$|real person|\bai\b|chatbot|\bbot\b|about yourself/, fn: function () { return [{ t: "i’m **iris**, nada’s little helper :3 a lavender sprout who lives on her site. not a person, just a scripted little one, so i only know nada stuff, games and gossip!", p: "hello", sticker: "hi" }]; } },
+    { re: /who (made|created|drew|built) (you|iris)|who drew you/, fn: function () { return [{ t: "nada drew me!! the lines i say are scripted ^^", p: "happy", sticker: "love" }]; } },
+    { re: /how old are (you|u)|your age/, fn: function () { return [{ t: "a few petals old TvT sprout years don’t count", p: "think" }]; } },
+    { re: /where (do|did) you (live|come from)|where are you/, fn: function () { return [{ t: "right here in the corner of nada’s site, rent-free ^^", p: "happy" }]; } },
+    { re: /do you (sleep|nap)|are you (sleepy|tired)/, fn: function () { return [{ t: "yesss, i nap when it gets quiet. zzz. try it, stay still ^^", p: "sleepy", sticker: "zzz" }]; } },
+    { re: /favou?rite colou?r|what colou?r/, fn: function () { return [{ t: "lavender, obviously ^^", p: "happy" }]; } },
+    { re: /favou?rite (food|snack)|what do you eat|hungry/, fn: function () { return [{ t: "sunlight and good feedback :3", p: "happy" }]; } },
+    { re: /favou?rite game/, fn: function () { return [{ t: "valorant, but i just watch. nada’s fault ^^", p: "wow" }, ["More valorant", "Play a game"]]; } },
+    { re: /\bsing\b|\bdance\b|do a trick|be cute/, fn: function () { hop(); return [{ t: "*wiggles leaves* ta-daaa ^^", p: "happy", sticker: "yay" }]; } },
+    { re: /weather|rain|sunny|snow/, fn: function () { return [{ t: "i’m a sprout, i only know sunny ^^", p: "happy" }]; } },
+    { re: /^(lol|lmao|haha+|hehe+|hihi+|lool+)\b/, fn: function () { return [{ t: pick(["hehehe ^^", "lolll :3", "hahaha stoppp"]), p: "happy" }]; } },
+    { re: /love you|i love (you|u)|ily\b/, fn: function () { return [{ sticker: "love", t: "stoppp my petals ^^ love you too :3", p: "happy" }]; } },
     { re: /\b(cv|resume|résumé)\b/, fn: function () { return [{ t: "her cv ^^", p: "point", rows: [{ l: "Download CV", s: "PDF", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }] }, ["Menu", "Message Nada"]]; } },
-    { re: /phone|call|number|whatsapp/, fn: function () { return [{ t: "Phone:", p: "point", rows: [{ l: PHONE, s: "Call", href: "tel:" + PHONE_RAW }] }, ["Contact", "Message Nada"]]; } },
+    { re: /phone|call|number|whatsapp/, fn: function () { return [{ t: "phone:", p: "point", rows: [{ l: PHONE, s: "Call", href: "tel:" + PHONE_RAW }] }, ["Contact", "Message Nada"]]; } },
     { re: /linkedin/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "LinkedIn", href: LINKS.li }] }, ["Contact"]]; } },
     { re: /behance/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Behance", href: LINKS.be }] }, ["Contact"]]; } },
     { re: /dribbble/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Dribbble", href: LINKS.dr }] }, ["Contact"]]; } },
@@ -3822,33 +3887,39 @@ var NB = (function () {
     { re: /mostaql|مستقل/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Mostaql", href: LINKS.mo }] }, ["Contact"]]; } },
     { re: /e-?mail|mail\b|contact|reach|hire|hiring|work with|collab|freelance|available|availability|\bbook\b|commission|\bsocial\b|where can i find/, fn: function () { return [{ t: "here you go ^^", p: "point", rows: contactRows(), two: true }, ["Message Nada", "Menu"]]; } },
     { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|paid|payment|how long|turnaround|deadline|timeline|how fast/, fn: function () { return [{ t: "ooh that’s a nada question! ask her directly ^^", p: "worried", sticker: "hmm", rows: [{ l: "Message Nada", send: "Message Nada" }] }, ["Menu"]]; } },
-    { re: /where.*(from|live|based|located)|location|country|city|palestine|gaza/, fn: function () { return [{ t: "Nada is based in **Palestine**.", p: "idle" }]; } },
-    { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|^nada$|about you/, fn: function () { return [{ t: "**Nada Albasyouny**: UX/UI designer and digital marketer from Palestine.", p: "happy", rows: [{ l: "More about Nada", href: "#me" }] }, ["Services", "Her work"]]; } },
+    { re: /where.*(from|live|based|located)|location|country|city|palestine|gaza/, fn: function () { return [{ t: "nada is based in **palestine** ^^", p: "idle" }]; } },
+    { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|^nada$|about you/, fn: function () { return [{ t: "**nada albasyouny**: UX/UI designer and digital marketer from palestine. also a very serious valorant enjoyer ^^", p: "happy", rows: [{ l: "More about Nada", href: "#me" }] }, ["Services", "Her work", "More valorant"]]; } },
     { re: /ux\/?ui (work|project)|\bapps?\b|mobile|website|web design|interface/, fn: function () { return catReply("ux"); } },
     { re: /identit|logos?\b|brand(ing)? (work|project)|branding projects/, fn: function () { return catReply("id"); } },
     { re: /marketing (work|project|case)|campaigns?|content (plan|calendar)|strategy/, fn: function () { return catReply("mk"); } },
-    { re: /what (does|do) (she|nada)|services?\b|skills?\b|speciali[sz]|good at|expert|\boffer|\bdesign(er|ing)?\b|\bmarketing\b|\bads\b|\bmeta\b|\bseo\b|\bux\b|\bui\b|prototype|wireframe|branding/, fn: function () {
-      return [{ t: "**Design:** UX/UI, apps and web, brand identity, design systems.\n**Marketing:** strategy, content plans, Meta Ads, SEO.", p: "point", rows: [{ l: "See her work", href: "#work" }] }, ["Her work", "Message Nada"]]; } },
+    { re: /what (does|do) (she|nada)|services?\b|skills?\b|speciali[sz]e|good at|expert|\boffer|\bdesign(er|ing)?\b|\bmarketing\b|\bads\b|\bmeta\b|\bseo\b|\bux\b|\bui\b|prototype|wireframe|branding/, fn: function () {
+      return [{ t: "**design:** UX/UI, apps and web, brand identity, design systems.\n**marketing:** strategy, content plans, meta ads, SEO.", p: "point", rows: [{ l: "See her work", href: "#work" }] }, ["Her work", "Message Nada"]]; } },
     { re: /favou?rite|best|recommend|top project|most proud|highlight|winner|won\b|award/, fn: function () { return [{ t: "my tour ^^", p: "happy", rows: projRows(["from-pain-to-hope", "doki-brand", "weirdo"]) }, ["Her work", "A secret"]]; } },
     { re: /project|portfolio|work|show me|case stud|examples?|samples?|see (her|more)/, fn: function () {
       return [{ t: "13 projects! pick a lane ^^", p: "point", rows: [{ l: "UX/UI", s: "Apps and websites", send: "UX/UI apps" }, { l: "Visual identity", s: "Brands and logos", send: "Brand identities" }, { l: "Marketing", s: "Campaigns and plans", send: "Marketing work" }, { l: "See all work", href: "#work" }] }, ["Menu"]]; } },
     { re: /gossip|secret|tea\b|spill|rumou?r|drama|fun fact|tell me something|surprise/, fn: function () { gi = (gi + 1) % GOSSIP.length; return [{ t: GOSSIP[gi], p: pick(["happy", "wow", "hello"]), sticker: pick(["wow", "yay", "hmm"]) }, ["More gossip", "A joke", "Menu"]]; } },
     { re: /joke|funny|make me laugh|pun\b|^(another|more)( joke)?s?$/, fn: function () { ji = (ji + 1) % JOKES.length; return [{ t: JOKES[ji], p: "happy" }, ["Another joke", "A secret", "Menu"]]; } },
-    { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () { return [{ t: "that tea stays locked TvT i only gossip about projects and characters.", p: "sad", sticker: "oops" }, ["A secret", "Menu"]]; } },
+    { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () { return [{ t: "that tea stays locked TvT i only gossip about projects and games.", p: "sad", sticker: "oops" }, ["A secret", "Menu"]]; } },
     { re: /doodle|paint a hello|drawing pad/, fn: function () { return [{ t: "there’s a doodle pad in contact ^^", p: "happy", rows: [{ l: "Go to the doodle pad", href: "#contact" }] }]; } },
     { re: /hidden|easter egg|flowers? (hid|hunt)|find the flowers/, fn: function () { return [{ t: "three tiny flowers hide on this site. no hints :3", p: "wow" }]; } },
     { re: /thank|thx|appreciate|cheers/, fn: function () { return [{ sticker: "love", t: pick(["anytime ^^", "my pleasure!", "aww :3"]), p: "happy" }]; } },
-    { re: /cute|adorable|love you|love it|pretty|beautiful|sweet|nice|cool|awesome|amazing|great/, fn: function () { return [{ sticker: "love", t: pick(["my petals are blushing ^^", "nada drew me, so thank her!", "aww, thank you :3"]), p: "happy" }]; } },
+    { re: /cute|adorable|pretty|beautiful|sweet|nice|cool|awesome|amazing|great|love it/, fn: function () { return [{ sticker: "love", t: pick(["my petals are blushing ^^", "nada drew me, so thank her!", "aww, thank you :3"]), p: "happy" }]; } },
     { re: /sorry|oops|my bad/, fn: function () { return [{ sticker: "oops", t: "no worries ^^", p: "happy" }]; } },
-    { re: /^(bye|goodbye|see you|see ya|cya|good ?night|later)\b/, fn: function () { return [{ sticker: "bye", t: "i’ll nap here ^^", p: "hello" }]; } },
+    { re: /^(bye|goodbye|see you|see ya|cya|good ?night|later)\b/, fn: function () { return [{ sticker: "bye", t: "byeee ^^ i’ll nap here", p: "hello" }]; } },
     { re: /^(yes|yeah|yep|ok|okay|sure|please)$/, fn: function () { return menu("yay, pick one ^^"); } },
     { re: /^(no|nope|nah)$/, fn: function () { return [{ t: "okay! i’m here if you need me :3", p: "idle" }]; } }
   ];
   function chipAlias(q) {
-    return { "her work": "projects", "services": "what does she do", "a secret": "secret", "more gossip": "gossip", "a joke": "joke", "another joke": "another joke", "ux/ui apps": "ux/ui projects", "brand identities": "identity", "marketing work": "marketing project", "message nada": "message nada", "send it": "send it" }[q] || q;
+    return { "her work": "projects", "services": "what does she do", "a secret": "secret", "more gossip": "gossip", "a joke": "joke", "another joke": "another joke", "ux/ui apps": "ux/ui projects", "brand identities": "identity", "marketing work": "marketing project", "message nada": "message nada", "send it": "send it", "play a game": "games", "play again": "games", "play the spike game": "play spike", "more valorant": "valorant", "what time is it": "what time is it" }[q] || q;
+  }
+  function norm(raw) { return chipAlias(raw.toLowerCase().replace(/[^a-z0-9؀-ۿ'\/@+.\-*×÷ ]/g, " ").replace(/\s+/g, " ").trim()); }
+  function matchesAny(q) {
+    for (var i = 0; i < PROJ.length; i++) if (PROJ[i].re.test(q)) return true;
+    for (var j = 0; j < INTENTS.length; j++) if (INTENTS[j].re.test(q)) return true;
+    return false;
   }
   function brain(raw) {
-    var q = chipAlias(raw.toLowerCase().replace(/[^a-z0-9؀-ۿ'\/@+.\- ]/g, " ").replace(/\s+/g, " ").trim());
+    var q = norm(raw);
     if (!q) return [{ t: "try a word or two? ^^", p: "wow" }];
     for (var i = 0; i < PROJ.length; i++) {
       if (PROJ[i].re.test(q)) { var p = PROJ[i]; fails = 0; return [{ t: "**" + p.n + "** · " + p.c + "\n" + p.t, p: "point", rows: [{ l: "Open " + p.n, href: "#p-" + p.s }] }, ["Another project", "Menu"]]; }
@@ -3857,7 +3928,7 @@ var NB = (function () {
     var st = stickerByText(q);
     if (st) { fails = 0; return [{ sticker: st.id, t: st.say, p: POSES.indexOf(st.pose) > -1 ? st.pose : "happy" }]; }
     fails++;
-    return [{ t: "hmm, that one flew over my leaves TvT try the menu" + (fails > 1 ? ", or ask nada!" : "."), p: pick(["wow", "think", "sad"]), sticker: fails > 1 ? "hmm" : null, tiles: fails <= 1, rows: fails > 1 ? [{ l: "Message Nada", send: "Message Nada" }] : null }, fails > 1 ? ["Menu"] : []];
+    return [{ t: "hmm, that one flew over my leaves TvT " + (fails > 1 ? "want to ask nada directly, or play something?" : "wanna play a game or peek at the menu?"), p: pick(["wow", "think", "sad"]), sticker: fails > 1 ? "hmm" : null, tiles: fails <= 1, rows: fails > 1 ? [{ l: "Message Nada", send: "Message Nada" }, { l: "Play a game", send: "games" }] : null }, fails > 1 ? ["Menu"] : []];
   }
 
   /* ----- input ----- */
@@ -3868,6 +3939,8 @@ var NB = (function () {
     if (!fromQueue) addYou(text);
     lastAct = Date.now(); trayOpen(false);
     if (flow) { flowInput(text); return; }
+    if (game) { var gr = gameInput(norm(text)); if (gr) { say(gr[0], gr[1]); return; } }
+    if (awaiting) { var aw = awaiting; awaiting = null; var ar = aw.fn(norm(text)); if (ar) { say(ar[0], ar[1]); return; } }
     if (/^another project$/i.test(text)) { var pj = pick(PROJ); say({ t: "**" + pj.n + "** · " + pj.c + "\n" + pj.t, p: "point", rows: [{ l: "Open " + pj.n, href: "#p-" + pj.s }] }, ["Another project", "Menu"]); return; }
     var r = brain(text);
     if (r) say(r[0], r[1]);
@@ -3879,27 +3952,28 @@ var NB = (function () {
   });
   poke.addEventListener("click", function () {
     pokes++; hold(pick(["wow", "happy", "hello", "wow"]), 1400);
-    if (pokes % 4 === 0 && !busy) { addBot({ sticker: "oops", t: "hey, that tickles!" }); }
+    if (pokes % 4 === 0 && !busy) { addBot({ sticker: "oops", t: "heyyy that tickles ^^" }); }
   });
 
   /* ----- open / close ----- */
   function openChat() {
-    if (wasDrag) return;
     clearTimeout(tipT); clearTimeout(tipHide); tip.classList.remove("show");
     root.classList.add("open"); fab.setAttribute("aria-expanded", "true"); tilt.style.transform = "";
     try { sessionStorage.setItem("irisTip", "1"); } catch (e) {}
-    loadSprites(); loadStickers(); asleep = false; base = "idle"; lastAct = Date.now();
-    if (!opened) { opened = true; hold("hello", 2500); say(menu("heyy, i’m iris ^^ what are we exploring?", "hi")[0], []); }
-    else hold("hello", 1800);
+    loadSprites(); loadStickers(); asleep = false; root.classList.remove("asleep"); base = "idle"; lastAct = Date.now();
+    if (!opened) {
+      opened = true; hold("hello", 2500); awaiting = { fn: howruAnswer };
+      say([{ sticker: "hi", t: "hhhoww uu doinnn ^^", p: "hello" }, { t: "i’m iris, nada’s little helper :3 ask me anything, or pick one!", p: "happy", tiles: true }], []);
+    } else hold("hello", 1800);
     if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) setTimeout(function () { inp.focus(); }, 60);
     scrollDown();
   }
   function closeChat(focus) {
-    trayOpen(false); root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800); placeX(curX);
+    trayOpen(false); root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800);
     if (focus !== false) fab.focus();
   }
-  fab.addEventListener("click", function (e) { if (wasDrag) { e.preventDefault(); return; } openChat(); });
-  fab.addEventListener("pointerenter", function (e) { if (!asleep && e.pointerType !== "touch" && !dg) hold("wow", 1000); });
+  fab.addEventListener("click", openChat);
+  fab.addEventListener("pointerenter", function (e) { if (!asleep && e.pointerType !== "touch") hold("wow", 1000); });
   root.querySelector(".iris-x").addEventListener("click", function () { closeChat(); });
   tip.addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") { tip.classList.remove("show"); quipDismissed++; try { sessionStorage.setItem("irisTip", "1"); } catch (x) {} return; } openChat(); });
   root.addEventListener("keydown", function (e) {
@@ -3913,31 +3987,28 @@ var NB = (function () {
   });
 
   /* ----- she reacts to the page ----- */
-  show("idle"); restorePet(); wander();
-  setTimeout(function () { if (!isOpen() && !asleep) { loadSprites(); hold("hello", 2600); } }, 1400);
+  show("idle"); life();
+  var hero = document.getElementById("hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { var e = es[es.length - 1]; reveal(!(e.isIntersecting && e.intersectionRatio > 0.3)); }, { threshold: [0, 0.15, 0.3, 0.6] }).observe(hero);
+  } else setTimeout(function () { reveal(true); }, 5000);
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest(".theme-btn") : null; if (!t) return;
-    if (t.id === "langBtn") quip("A new language! Nice.", "hello"); else quip("Ooh, a mood change.", "wow");
-  });
-  document.addEventListener("pointerover", function (e) {
-    if (isOpen() || asleep || !e.target.closest) return;
-    var t = e.target.closest("a.cta.primary"); if (t && Date.now() - lastSec > 3000) { lastSec = Date.now(); hold("point", 1500); }
+    if (t.id === "langBtn") quip("a new language! nice ^^", "hello"); else quip("ooh, a mood change :3", "wow");
   });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
-        if (!en.isIntersecting || isOpen() || asleep || !spritesLoaded) return;
+        if (!en.isIntersecting || isOpen() || asleep || !shown) return;
         var n = Date.now(); if (n - lastSec < 6000) return; lastSec = n;
         var id = en.target.id; hold(id === "work" ? "point" : id === "contact" ? "hello" : "happy", 2600);
-        if (id === "work") quip("Open any card, there’s more inside.", "point"); else if (id === "contact") quip("Say hi to Nada!", "hello");
+        if (id === "work") quip("open any card, there’s more inside ^^", "point"); else if (id === "contact") quip("say hi to nada!", "hello");
       });
     }, { threshold: 0.4 });
-    ["about", "work", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ["work", "contact"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
-  var REMARKS = ["psst… nada drew me ^^", "*stretches leaves*", "poke me if you need anything", "did you see the work section? :3", "okay but those colors tho", "i get sleepy around here TvT", "i’d tell you gossip but nada’s watching"];
+  var REMARKS = ["psst… nada drew me ^^", "*stretches leaves*", "poke me if you need anything", "did you see the work section? :3", "wanna play a game?? ^^", "ask me about valorant. i dare you", "i’d tell you gossip but nada’s watching"];
   (function remark() { setTimeout(function () { quip(pick(REMARKS.concat(GOSSIP)), pick(["wow", "hello", "happy", "point"])); remark(); }, 40000 + Math.random() * 50000); })();
-  try { if (sessionStorage.getItem("irisTip")) return; } catch (e) {}
-  tipT = setTimeout(function () { if (!isOpen()) speak("hi, i’m iris ^^ tap me!", 8000); }, 6000);
 })();
 </script>
 
