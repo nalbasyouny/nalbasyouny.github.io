@@ -1389,8 +1389,11 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-panel { display: none; position: fixed; z-index: 130; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 360px; transform-origin: 100% 100%; }
 .iris.open .iris-panel { display: block; animation: irisIn .24s var(--ease-out); }
 @keyframes irisIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-.iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); animation: irisBoxFloat 7s ease-in-out infinite; }
-@keyframes irisBoxFloat { 0%, 100% { translate: 0 0; box-shadow: 0 18px 54px rgba(43, 28, 71, .24); } 50% { translate: 0 -7px; box-shadow: 0 32px 78px rgba(43, 28, 71, .16); } }
+.iris.open.closing .iris-panel { animation: irisOut .3s cubic-bezier(.5, 0, .75, .4) forwards; pointer-events: none; }
+@keyframes irisOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(6px, 22px) scale(.88); } }
+.iris-pet.back { animation: irisBack .55s var(--ease-out) .08s backwards; }
+@keyframes irisBack { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
+.iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); }
 .iris-box::before { content: ""; position: absolute; z-index: -1; inset: -30px -30px auto -30px; height: 300px; pointer-events: none; animation: irisAura 14s ease-in-out infinite alternate;
   background: radial-gradient(110% 100% at 14% 0%, color-mix(in srgb, var(--lav) 46%, transparent), transparent 72%), radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--blush, #f4b6d6) 30%, transparent), transparent 75%); }
 
@@ -1480,13 +1483,12 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
   .iris-glow { width: 200px; height: 200px; }
   .iris-panel { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: auto; }
   .iris-box { height: min(80dvh, 640px); }
-  @keyframes irisBoxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
   .iris-m { max-width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iris.open .iris-panel, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
+  .iris.open .iris-panel, .iris.open.closing .iris-panel, .iris-pet.back, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
   .iris-glow, .iris-flip, .iris-pet.hop .iris-flip { animation: none; }
-  .iris-box, .iris-box::before, .iris-poke, .iris.talk .iris-poke, .iris-halo, .iris-dot, .iris-pill, .iris-row, .iris-chip, .iris-compose.has-text .iris-send svg { animation: none; }
+  .iris-box::before, .iris-poke, .iris.talk .iris-poke, .iris-halo, .iris-dot, .iris-pill, .iris-row, .iris-chip, .iris-compose.has-text .iris-send svg { animation: none; }
   .iris.thinking .iris-poke { rotate: none; }
   .iris-pet, .iris-pet.in, .iris-spr img, .iris-tip, .iris-tilt, .iris-emote, .iris-glow { transition: opacity .2s linear; transform: none; }
   .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-pill:hover, .iris-row:hover, .iris-st:hover { transform: none; transition: none; }
@@ -3986,6 +3988,8 @@ var NB = (function () {
 
   /* ----- open / close ----- */
   function openChat() {
+    if (closing) { clearTimeout(closeT); closing = false; root.classList.remove("closing"); }
+    baseY = window.scrollY; openAt = Date.now();
     clearTimeout(tipT); clearTimeout(tipHide); tip.classList.remove("show");
     root.classList.add("open"); fab.setAttribute("aria-expanded", "true"); tilt.style.transform = "";
     try { sessionStorage.setItem("irisTip", "1"); } catch (e) {}
@@ -3997,10 +4001,25 @@ var NB = (function () {
     if (!(window.matchMedia && matchMedia("(pointer: coarse)").matches)) setTimeout(function () { inp.focus(); }, 60);
     scrollDown();
   }
-  function closeChat(focus) {
-    trayOpen(false); root.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800);
-    if (focus !== false) fab.focus();
+  /* closing is a soft fade back into her corner; it also happens by itself when you scroll the page */
+  var closing = false, closeT, baseY = 0, openAt = 0, coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  function finishClose(focus) {
+    closing = false; root.classList.remove("open", "closing");
+    if (!reduce) { pet.classList.add("back"); setTimeout(function () { pet.classList.remove("back"); }, 700); }
+    if (focus !== false) { try { fab.focus({ preventScroll: true }); } catch (e) {} }
   }
+  function closeChat(focus) {
+    if (!isOpen() || closing) return;
+    trayOpen(false); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800);
+    if (reduce) { finishClose(focus); return; }
+    closing = true; root.classList.add("closing"); clearTimeout(closeT);
+    closeT = setTimeout(function () { finishClose(focus); }, 310);
+  }
+  window.addEventListener("scroll", function () {
+    if (!isOpen() || closing || Date.now() - openAt < 700 || Math.abs(window.scrollY - baseY) < 90) return;
+    if (coarse && document.activeElement === inp) return;
+    closeChat(false);
+  }, { passive: true });
   fab.addEventListener("click", openChat);
   fab.addEventListener("pointerenter", function (e) { if (!asleep && e.pointerType !== "touch") hold("wow", 1000); });
   root.querySelector(".iris-x").addEventListener("click", function () { closeChat(); });
