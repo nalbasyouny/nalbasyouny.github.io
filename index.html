@@ -1389,12 +1389,13 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-panel { display: none; position: fixed; z-index: 130; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: 360px; transform-origin: 100% 100%; }
 .iris.open .iris-panel { display: block; animation: irisIn .24s var(--ease-out); }
 @keyframes irisIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
-.iris.open.closing .iris-panel { animation: irisOut .3s cubic-bezier(.5, 0, .75, .4) forwards; pointer-events: none; }
-@keyframes irisOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(6px, 22px) scale(.88); } }
-.iris-pet.back { animation: irisBack .55s var(--ease-out) .08s backwards; }
+.iris.open.closing .iris-panel { animation: irisOut .75s cubic-bezier(.45, 0, .3, 1) forwards; pointer-events: none; }
+@keyframes irisOut { 0% { opacity: 1; transform: none; } 45% { opacity: .85; } 100% { opacity: 0; transform: translate3d(4px, 16px, 0) scale(.94); } }
+.iris.open.closing .iris-pet { display: block; animation: irisBack .6s var(--ease-out) .15s backwards; }
 @keyframes irisBack { from { opacity: 0; transform: translateY(14px) scale(.85); } to { opacity: 1; transform: none; } }
-.iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); }
-.iris-box::before { content: ""; position: absolute; z-index: -1; inset: -30px -30px auto -30px; height: 300px; pointer-events: none; animation: irisAura 14s ease-in-out infinite alternate;
+.iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); will-change: transform; backface-visibility: hidden; animation: irisBoxFloat 9s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes irisBoxFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -8px, 0); } }
+.iris-box::before { content: ""; position: absolute; z-index: -1; inset: -30px -30px auto -30px; height: 300px; pointer-events: none; will-change: transform; animation: irisAura 14s ease-in-out infinite alternate;
   background: radial-gradient(110% 100% at 14% 0%, color-mix(in srgb, var(--lav) 46%, transparent), transparent 72%), radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--blush, #f4b6d6) 30%, transparent), transparent 75%); }
 
 @keyframes irisAura { from { transform: translate3d(-14px, -6px, 0) scale(1); } to { transform: translate3d(18px, 8px, 0) scale(1.06); } }
@@ -1483,12 +1484,13 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
   .iris-glow { width: 200px; height: 200px; }
   .iris-panel { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); width: auto; }
   .iris-box { height: min(80dvh, 640px); }
+  @keyframes irisBoxFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
   .iris-m { max-width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iris.open .iris-panel, .iris.open.closing .iris-panel, .iris-pet.back, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
+  .iris.open .iris-panel, .iris.open.closing .iris-panel, .iris.open.closing .iris-pet, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
   .iris-glow, .iris-flip, .iris-pet.hop .iris-flip { animation: none; }
-  .iris-box::before, .iris-poke, .iris.talk .iris-poke, .iris-halo, .iris-dot, .iris-pill, .iris-row, .iris-chip, .iris-compose.has-text .iris-send svg { animation: none; }
+  .iris-box, .iris-box::before, .iris-poke, .iris.talk .iris-poke, .iris-halo, .iris-dot, .iris-pill, .iris-row, .iris-chip, .iris-compose.has-text .iris-send svg { animation: none; }
   .iris.thinking .iris-poke { rotate: none; }
   .iris-pet, .iris-pet.in, .iris-spr img, .iris-tip, .iris-tilt, .iris-emote, .iris-glow { transition: opacity .2s linear; transform: none; }
   .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-pill:hover, .iris-row:hover, .iris-st:hover { transform: none; transition: none; }
@@ -4005,7 +4007,6 @@ var NB = (function () {
   var closing = false, closeT, baseY = 0, openAt = 0, coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   function finishClose(focus) {
     closing = false; root.classList.remove("open", "closing");
-    if (!reduce) { pet.classList.add("back"); setTimeout(function () { pet.classList.remove("back"); }, 700); }
     if (focus !== false) { try { fab.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeChat(focus) {
@@ -4013,7 +4014,7 @@ var NB = (function () {
     trayOpen(false); fab.setAttribute("aria-expanded", "false"); hold("hello", 1800);
     if (reduce) { finishClose(focus); return; }
     closing = true; root.classList.add("closing"); clearTimeout(closeT);
-    closeT = setTimeout(function () { finishClose(focus); }, 310);
+    closeT = setTimeout(function () { finishClose(focus); }, 780);
   }
   window.addEventListener("scroll", function () {
     if (!isOpen() || closing || Date.now() - openAt < 700 || Math.abs(window.scrollY - baseY) < 90) return;
