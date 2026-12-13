@@ -1390,24 +1390,35 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris.open .iris-panel { display: block; animation: irisIn .24s var(--ease-out); }
 @keyframes irisIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
 .iris-box { position: relative; isolation: isolate; display: flex; flex-direction: column; height: min(580px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px))); border-radius: 28px; overflow: hidden; background: var(--off); color: var(--plum); border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(43, 28, 71, .26); }
-.iris-box::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 260px; pointer-events: none;
+.iris-box::before { content: ""; position: absolute; z-index: -1; inset: -30px -30px auto -30px; height: 300px; pointer-events: none; animation: irisAura 14s ease-in-out infinite alternate;
   background: radial-gradient(110% 100% at 14% 0%, color-mix(in srgb, var(--lav) 46%, transparent), transparent 72%), radial-gradient(70% 80% at 100% 0%, color-mix(in srgb, var(--blush, #f4b6d6) 30%, transparent), transparent 75%); }
 
+@keyframes irisAura { from { transform: translate3d(-14px, -6px, 0) scale(1); } to { transform: translate3d(18px, 8px, 0) scale(1.06); } }
 .iris-head { flex: none; display: flex; align-items: center; gap: 10px; height: 76px; padding: 0 14px 0 12px; }
-.iris-poke { position: relative; flex: none; width: 46px; height: 60px; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.iris-halo { position: absolute; z-index: 0; left: 50%; top: 50%; width: 110px; height: 110px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lav-deep) 30%, transparent), transparent); pointer-events: none; }
+.iris-poke { position: relative; flex: none; width: 46px; height: 60px; padding: 0; border: 0; border-radius: 16px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: rotate .35s var(--ease-out); animation: irisBreathe 4.4s ease-in-out infinite; }
+.iris.talk .iris-poke { animation: irisBreathe 4.4s ease-in-out infinite, irisKick .55s var(--ease-out); }
+.iris.thinking .iris-poke { rotate: -5deg; }
+.iris.asleep .iris-poke { animation-duration: 8s; }
+@keyframes irisBreathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes irisKick { 0% { scale: 1; } 35% { scale: 1.1 .96; } 70% { scale: .97 1.04; } 100% { scale: 1; } }
+.iris-halo { animation: irisHalo 5s ease-in-out infinite alternate; position: absolute; z-index: 0; left: 50%; top: 50%; width: 110px; height: 110px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lav-deep) 30%, transparent), transparent); pointer-events: none; }
 .iris-poke .iris-mascot { position: relative; z-index: 1; width: 100%; height: 100%; }
+@keyframes irisHalo { from { opacity: .7; scale: .92; } to { opacity: 1; scale: 1.08; } }
 .iris-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .iris-who strong { font: 600 21px/1 var(--f-display); letter-spacing: -.015em; }
 .iris-sub { display: flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--f-body); color: var(--plum-soft); }
-.iris-dot { width: 7px; height: 7px; border-radius: 50%; background: #4fcf9a; box-shadow: 0 0 0 3px rgba(79, 207, 154, .22); }
-.iris.asleep .iris-dot { background: var(--lav); box-shadow: none; }
+.iris-dot { width: 7px; height: 7px; border-radius: 50%; background: #4fcf9a; animation: irisPing 2.6s ease-out infinite; }
+@keyframes irisPing { 0% { box-shadow: 0 0 0 0 rgba(79, 207, 154, .55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(79, 207, 154, 0); } }
+.iris.asleep .iris-dot { background: var(--lav); animation: none; }
 .iris-x { margin-left: auto; flex: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--white) 70%, transparent); color: var(--plum); font-size: 20px; line-height: 1; cursor: pointer; transition: background .15s; }
 .iris-x:hover { background: var(--white); }
 
-.iris-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 6px; display: flex; flex-direction: column; gap: 7px; scroll-behavior: smooth; }
-.iris-m, .iris-pills, .iris-rows, .iris-stk { animation: irisMsg .22s var(--ease-out); }
-@keyframes irisMsg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.iris-log { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--lav-deep) 35%, transparent) transparent; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 6px; display: flex; flex-direction: column; gap: 7px; scroll-behavior: smooth; }
+.iris-m, .iris-pills, .iris-rows, .iris-stk { animation: irisMsg .28s var(--ease-out); }
+.iris-m.bot { transform-origin: 0 100%; } .iris-m.you { transform-origin: 100% 100%; }
+@keyframes irisMsg { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.iris-pill, .iris-row, .iris-chip { animation: irisIn2 .32s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms + 80ms); }
+@keyframes irisIn2 { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .iris-m { flex: none; white-space: pre-line; max-width: 86%; padding: 9px 14px; border-radius: 20px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
 .iris-m.bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
 .iris-m.you { align-self: flex-end; background: var(--plum); color: var(--off); border-bottom-right-radius: 6px; }
@@ -1456,7 +1467,10 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 .iris-in { flex: 1; min-width: 0; height: 38px; padding: 0 6px; border: 0; background: transparent; color: var(--plum); font: 500 16px var(--f-body); }
 .iris-in::placeholder { color: var(--plum-soft); opacity: .8; }
 .iris-in:focus { outline: none; }
-.iris-send { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--plum); color: var(--off); cursor: pointer; display: grid; place-items: center; transition: transform .15s var(--ease-out); }
+.iris-send { flex: none; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--plum); color: var(--off); cursor: pointer; display: grid; place-items: center; transition: transform .2s var(--ease-out), box-shadow .2s; }
+.iris-compose.has-text .iris-send { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lav-deep) 22%, transparent); }
+.iris-compose.has-text .iris-send svg { animation: irisNudge 1.4s ease-in-out infinite; }
+@keyframes irisNudge { 0%, 100% { transform: none; } 50% { transform: translateX(2px); } }
 .iris-send:hover { transform: scale(1.08); }
 .iris-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -1470,6 +1484,8 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .iris.open .iris-panel, .iris-spr.pop, .iris-stk, .iris-tray, .iris-m, .iris-pills, .iris-rows { animation: none; }
   .iris-glow, .iris-flip, .iris-pet.hop .iris-flip { animation: none; }
+  .iris-box::before, .iris-poke, .iris.talk .iris-poke, .iris-halo, .iris-dot, .iris-pill, .iris-row, .iris-chip, .iris-compose.has-text .iris-send svg { animation: none; }
+  .iris.thinking .iris-poke { rotate: none; }
   .iris-pet, .iris-pet.in, .iris-spr img, .iris-tip, .iris-tilt, .iris-emote, .iris-glow { transition: opacity .2s linear; transform: none; }
   .iris-fab .iris-spr, .iris-fab:hover .iris-spr, .iris-pill:hover, .iris-row:hover, .iris-st:hover { transform: none; transition: none; }
   .iris-typing i { animation: none; opacity: .7; }
@@ -3603,17 +3619,20 @@ var NB = (function () {
     TILES.forEach(function (t) {
       var b = document.createElement("button"); b.type = "button"; b.className = "iris-pill";
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[t[1]] + "</svg><span>" + t[0] + "</span>";
-      b.addEventListener("click", function () { send(t[0]); }); w.appendChild(b);
+      b.addEventListener("click", function () { send(t[0]); }); b.style.setProperty("--i", w.children.length); w.appendChild(b);
     });
     return w;
   }
+  var talkT;
+  function talk() { if (reduce) return; clearTimeout(talkT); root.classList.remove("talk"); void root.offsetWidth; root.classList.add("talk"); talkT = setTimeout(function () { root.classList.remove("talk"); }, 560); }
   function addBot(m) {
+    talk();
     var s = m.sticker && stk(m.sticker); if (s) log.appendChild(stickerEl(s, "bot"));
     if (m.t) { var d = document.createElement("div"); d.className = "iris-m bot"; d.innerHTML = fmt(m.t); log.appendChild(d); }
     if (m.tiles) log.appendChild(tilesEl());
     if (m.rows && m.rows.length) {
       var w = document.createElement("div"); w.className = "iris-rows" + (m.two ? " two" : "");
-      m.rows.forEach(function (a) { w.appendChild(rowEl(a)); }); log.appendChild(w);
+      m.rows.forEach(function (a, k) { var r = rowEl(a); r.style.setProperty("--i", k); w.appendChild(r); }); log.appendChild(w);
     }
     scrollDown();
   }
@@ -3621,7 +3640,7 @@ var NB = (function () {
     chipsEl.innerHTML = "";
     (list || []).forEach(function (c) {
       var b = document.createElement("button"); b.type = "button"; b.className = "iris-chip"; b.textContent = c;
-      b.addEventListener("click", function () { send(c); }); chipsEl.appendChild(b);
+      b.addEventListener("click", function () { send(c); }); b.style.setProperty("--i", chipsEl.children.length); chipsEl.appendChild(b);
     });
     chipsEl.scrollLeft = 0; scrollDown();
   }
@@ -3668,9 +3687,9 @@ var NB = (function () {
   /* ----- say: typing dots, then message ----- */
   function say(msgs, chips, done) {
     if (!Array.isArray(msgs)) msgs = [msgs];
-    busy = true; var i = 0;
+    busy = true; root.classList.add("thinking"); var i = 0;
     function next() {
-      if (i >= msgs.length) { setChips(chips === undefined ? NEXT : chips); busy = false; lastAct = Date.now(); if (done) done(); if (queue.length) send(queue.shift(), true); return; }
+      if (i >= msgs.length) { setChips(chips === undefined ? NEXT : chips); busy = false; root.classList.remove("thinking"); lastAct = Date.now(); if (done) done(); if (queue.length) send(queue.shift(), true); return; }
       var m = msgs[i++], t = document.createElement("div"); t.className = "iris-typing"; t.setAttribute("aria-hidden", "true");
       t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); scrollDown(); hold("think");
       setTimeout(function () { t.remove(); addBot(m); hold(m.p || "idle", 9000); setTimeout(next, reduce ? 40 : 160); }, reduce ? 120 : Math.min(600, 240 + (m.t || "").length * 4));
@@ -3945,15 +3964,23 @@ var NB = (function () {
     var r = brain(text);
     if (r) say(r[0], r[1]);
   }
-  form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value; inp.value = ""; send(v); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); var v = inp.value; inp.value = ""; root.querySelector(".iris-compose").classList.remove("has-text"); send(v); });
+  var compose = root.querySelector(".iris-compose");
   inp.addEventListener("input", function () {
-    if (busy || !isOpen()) return; hold("think"); clearTimeout(typeT);
-    typeT = setTimeout(function () { if (!busy) show(base); }, 1600);
+    compose.classList.toggle("has-text", !!inp.value.trim());
+    if (busy || !isOpen()) return; hold("think"); root.classList.add("thinking"); clearTimeout(typeT);
+    typeT = setTimeout(function () { if (!busy) { show(base); root.classList.remove("thinking"); } }, 1600);
   });
   poke.addEventListener("click", function () {
-    pokes++; hold(pick(["wow", "happy", "hello", "wow"]), 1400);
+    pokes++; talk(); hold(pick(["wow", "happy", "hello", "wow"]), 1400);
     if (pokes % 4 === 0 && !busy) { addBot({ sticker: "oops", t: "heyyy that tickles ^^" }); }
   });
+
+  /* she keeps moving in the chat too: a little wave or nod now and then */
+  setInterval(function () {
+    if (!isOpen() || busy || asleep || document.hidden || Date.now() - lastAct < 7000) return;
+    hold(pick(["hello", "happy", "point", "hello"]), 1700); talk();
+  }, 9000);
 
   /* ----- open / close ----- */
   function openChat() {
