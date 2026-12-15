@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3786,7 +3786,8 @@ var NB = (function () {
     "the lama café llama has never taken off its red scarf. committed.",
     "doki’s rabbit peeks over everything. professional snoop.",
     "WEIRDO is one word drawn nine ways. font commitment issues, great posters.",
-    "i think ooboo from WEIRDO is a distant mushroom cousin of mine."
+    "i think ooboo from WEIRDO is a distant mushroom cousin of mine.",
+    "update: nada just entered the instagram world. she posts, then checks her own posts. then checks again. very normal ^^"
   ];
   var JOKES = ["why did the designer bring a ladder? to reach the high-fidelity prototype.", "a UX designer’s favourite plant? a user-flow-er.", "why are sprouts great designers? they grow from feedback.", "i tried a UX joke, but it had too many steps.", "why did the sprout rank up? it kept growing under pressure."];
   var VAL = [
@@ -3920,7 +3921,7 @@ var NB = (function () {
     { re: /linkedin/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "LinkedIn", href: LINKS.li }] }, ["Contact"]]; } },
     { re: /behance/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Behance", href: LINKS.be }] }, ["Contact"]]; } },
     { re: /dribbble/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Dribbble", href: LINKS.dr }] }, ["Contact"]]; } },
-    { re: /instagram|insta\b/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Instagram", s: "@nenamadethis", href: LINKS.ig }] }, ["Contact"]]; } },
+    { re: /instagram|insta\b|\big\b|reels?\b|her posts?|nenamadethis/, fn: function () { return [{ t: "ooh!! nada just entered the instagram world ^^\nshe’s posting now (lol) and keeps checking her own posts every five minutes TvT it’s adorable\ngo say hi :3", p: pick(["happy", "wow", "point"]), sticker: pick(["yay", "wow"]), rows: [{ l: "Instagram", s: "@nenamadethis", href: LINKS.ig }] }, ["Contact", "A secret"]]; } },
     { re: /mostaql|مستقل/, fn: function () { return [{ t: "", p: "point", rows: [{ l: "Mostaql", href: LINKS.mo }] }, ["Contact"]]; } },
     { re: /e-?mail|mail\b|contact|reach|hire|hiring|work with|collab|freelance|available|availability|\bbook\b|commission|\bsocial\b|where can i find/, fn: function () { return [{ t: "here you go ^^", p: "point", rows: contactRows(), two: true }, ["Message Nada", "Menu"]]; } },
     { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|paid|payment|how long|turnaround|deadline|timeline|how fast/, fn: function () { return [{ t: "ooh that’s a nada question! ask her directly ^^", p: "worried", sticker: "hmm", rows: [{ l: "Message Nada", send: "Message Nada" }] }, ["Menu"]]; } },
