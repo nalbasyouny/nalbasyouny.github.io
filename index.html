@@ -1347,20 +1347,6 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .reveal.in .bf-deco img { animation: none; } }
 @media (max-width: 900px) { .bf-work .b { display: none; } .bf-work .a { width: 72px; right: 2%; top: -24px; } }
 @media (max-width: 700px) { .bf-about { top: -64px; } .bf-about .a { width: 92px; } .bf-work { display: none; } }
-/* ---------- snow: soft falling flakes over the whole page, nav included ---------- */
-.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
-.snow.on { opacity: 1; }
-.snow-btn { position: fixed; z-index: 70; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; color: var(--lav-deep); background: color-mix(in srgb, var(--white) 84%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(43, 28, 71, .1); transition: transform .25s var(--ease-out), opacity .25s, background .2s; }
-.snow-btn:hover { transform: translateY(-2px); background: var(--white); }
-.snow-btn:focus-visible { outline: 2px solid var(--lav-deep); outline-offset: 3px; }
-.snow-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.snow-btn[aria-pressed="false"] { opacity: .6; }
-.snow-btn[aria-pressed="false"]::after { content: ""; position: absolute; width: 22px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(-45deg); }
-.nav-snow { --snow-a: #ffffff; --snow-b: #d4c7f5; --snow-hi: #ffffff; position: absolute; left: 7%; right: 7%; bottom: calc(100% - 9px); height: 24px; pointer-events: none; z-index: 2; transform-origin: 50% 100%; transform: scaleY(0); opacity: 0; filter: drop-shadow(0 -1px 1.5px rgba(122, 95, 209, .38)) drop-shadow(0 0 .5px rgba(122, 95, 209, .5)); transition: transform 3.2s cubic-bezier(.2, .7, .2, 1), opacity 1.6s ease; }
-.nav-snow.on { transform: scaleY(1); opacity: 1; }
-.nav-snow svg { display: block; width: 100%; height: 100%; overflow: visible; }
-:root[data-theme="dark"] .nav-snow { --snow-a: #f4f0ff; --snow-b: #c9bff0; --snow-hi: #ffffff; filter: drop-shadow(0 -1px 2px rgba(185, 167, 238, .3)); }
-@media print { .snow, .snow-btn, .nav-snow { display: none; } }
 /* ---------- Iris: the site chat sprout ---------- */
 .iris, .iris * { box-sizing: border-box; }
 .iris { font-family: var(--f-body); direction: ltr; text-align: left; }
@@ -3457,69 +3443,6 @@ var NB = (function () {
     });
   })();
 
-/* ---------- snow ---------- */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
-  var root = document.documentElement, cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-  if (!ctx) return;
-  cv.className = "snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
-  var btn = document.createElement("button"); btn.type = "button"; btn.className = "snow-btn";
-  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.6 12 6.8l2.5-2.2M9.5 19.4 12 17.2l2.5 2.2"/></svg>';
-  document.body.appendChild(btn);
-  var nav = document.getElementById("nav"), drift = null;
-  if (nav) {
-    drift = document.createElement("span"); drift.className = "nav-snow"; drift.setAttribute("aria-hidden", "true");
-    drift.innerHTML = '<svg viewBox="0 0 300 30" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--snow-a)"/><stop offset="1" style="stop-color:var(--snow-b)"/></linearGradient></defs><path fill="url(#snowG)" d="M0 30 C3 24 12 21 24 20 C34 19 40 13 54 12 C66 11 74 14 88 9 C102 4 116 8 132 6 C146 4 156 1 172 3 C188 5 198 9 214 8 C230 7 240 12 254 15 C268 18 284 20 300 30 Z"/><path fill="var(--snow-hi)" opacity=".9" d="M60 14 C72 11 84 13 96 9 C108 6 120 9 134 7 C124 11 108 12 96 14 C82 17 70 16 60 14 Z"/></svg>';
-    nav.appendChild(drift);
-  }
-  var wanted = true; try { wanted = localStorage.getItem("snow") !== "0"; } catch (e) {}
-  var W = 0, H = 0, dpr = 1, flakes = [], raf = 0, last = 0, running = false, dark = false, sprites = {}, lastY = window.scrollY;
-  function isAr() { return root.getAttribute("lang") === "ar"; }
-  function label() { btn.setAttribute("aria-label", (isAr() ? (wanted ? "إيقاف الثلج" : "تشغيل الثلج") : (wanted ? "Turn snow off" : "Turn snow on"))); btn.title = btn.getAttribute("aria-label"); }
-  function sprite() {
-    var key = dark ? "d" : "l"; if (sprites[key]) return sprites[key];
-    var c = document.createElement("canvas"); c.width = c.height = 48; var x = c.getContext("2d"), g = x.createRadialGradient(24, 24, 0, 24, 24, 24);
-    if (dark) { g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.5, "rgba(255,255,255,.85)"); g.addColorStop(.8, "rgba(222,212,250,.25)"); g.addColorStop(1, "rgba(222,212,250,0)"); }
-    else { g.addColorStop(0, "rgba(138,112,214,1)"); g.addColorStop(.5, "rgba(150,126,222,.85)"); g.addColorStop(.8, "rgba(175,156,236,.25)"); g.addColorStop(1, "rgba(185,167,238,0)"); }
-    x.fillStyle = g; x.fillRect(0, 0, 48, 48); return (sprites[key] = c);
-  }
-  function make(fresh) { var r = .9 + Math.random() * 1.7, d = (r - .9) / 1.7; return { x: Math.random() * W, y: fresh ? Math.random() * H : -10 - Math.random() * 40, r: r, d: d, vy: 16 + d * 30 + Math.random() * 10, sw: 8 + Math.random() * 16, f: .3 + Math.random() * .45, p: Math.random() * 6.28, a: .4 + d * .45 }; }
-  function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var n = Math.max(26, Math.min(W < 700 ? 34 : 64, Math.round(W * H / 24000)));
-    while (flakes.length < n) flakes.push(make(true)); flakes.length = n;
-  }
-  function frame(t) {
-    raf = requestAnimationFrame(frame); var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-    var dk = root.getAttribute("data-theme") === "dark"; if (dk !== dark) dark = dk;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    var sp = sprite(), sy = window.scrollY, dy = sy - lastY; lastY = sy; if (dy > 300 || dy < -300) dy = 0;
-    var wind = Math.sin(t / 5200) * 6;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.y += f.vy * dt - dy * (.12 + f.d * .3);
-      f.x += (Math.sin(t / 1000 * f.f + f.p) * f.sw + wind * (.4 + f.d)) * dt;
-      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; } else if (f.y < -14) { f.y = H + 8; f.x = Math.random() * W; }
-      if (f.x > W + 12) f.x = -10; else if (f.x < -12) f.x = W + 10;
-      ctx.globalAlpha = f.a; var s = f.r * 3.2; ctx.drawImage(sp, f.x - s / 2, f.y - s / 2, s, s);
-    }
-    ctx.globalAlpha = 1;
-  }
-  function start() { if (running) return; running = true; last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); }
-  function stop() { running = false; cancelAnimationFrame(raf); }
-  function apply() {
-    btn.setAttribute("aria-pressed", wanted ? "true" : "false"); label();
-    if (drift) { if (wanted) requestAnimationFrame(function () { drift.classList.add("on"); }); else drift.classList.remove("on"); }
-    if (wanted && !document.hidden) { cv.classList.add("on"); start(); }
-    else if (!wanted) { cv.classList.remove("on"); setTimeout(function () { if (!wanted) stop(); }, 950); }
-  }
-  btn.addEventListener("click", function () { wanted = !wanted; try { localStorage.setItem("snow", wanted ? "1" : "0"); } catch (e) {} apply(); });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (wanted) start(); });
-  window.addEventListener("resize", size);
-  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["lang"] });
-  size(); apply();
-})();
 /* ---------- Iris: scripted site chat (English only) ---------- */
 (function () {
   if (document.getElementById("iris")) return;
