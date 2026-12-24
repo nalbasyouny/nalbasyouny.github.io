@@ -368,6 +368,21 @@ a { color: inherit; }
 .facts-card dl { margin: 0; display: grid; gap: 18px; }
 .facts-card dt { font-size: 12px; font-weight: 600; letter-spacing: 0; color: var(--lav-deep); }
 .facts-card dd { margin: 4px 0 0; font-weight: 600; }
+.d-side { position: sticky; top: 96px; display: grid; gap: 14px; }
+.d-side .facts-card { position: static; }
+.status-card { padding: 18px 20px; border-radius: 18px; background: var(--work-card); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(90, 60, 160, .06); }
+.st-l { display: block; font-size: 12px; font-weight: 600; color: var(--lav-deep); margin-bottom: 12px; }
+.st-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; position: relative; }
+.st-steps::before { content: ""; position: absolute; inset-inline-start: 10px; top: 24px; bottom: 26px; width: 2px; border-radius: 2px; background: var(--line); }
+.st-steps li { display: flex; gap: 12px; align-items: flex-start; position: relative; }
+.st-dot { flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--lav-deep); }
+.st-dot svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.st-steps .now .st-dot { background: var(--work-card); border: 2px solid var(--lav-deep); }
+.st-steps .now .st-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lav-deep); animation: stPulse 2.2s ease-in-out infinite; }
+.st-steps strong { display: block; font-weight: 600; line-height: 1.35; }
+.st-steps small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--plum-soft); }
+@keyframes stPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .st-steps .now .st-dot::after { animation: none; } }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
 .gallery figure { margin: 0; border-radius: 20px; overflow: hidden; background: var(--work-card); border: 1px solid var(--line); }
 .gallery img { width: 100%; display: block; }
@@ -384,6 +399,7 @@ a { color: inherit; }
 @media (max-width: 820px) {
   .d-body { grid-template-columns: 1fr; }
   .facts-card { position: static; }
+  .d-side { position: static; }
   .gallery { grid-template-columns: 1fr; }
 }
 
@@ -2377,6 +2393,33 @@ var FL = {
       }
     },
     {
+      slug: "women-graduates", hero: IMG + "swg-hero.webp", t: "Society of Women Graduates", k: "Marketing", k2: "Identity", m: "Marketing and visual identity", feat: true, cover: IMG + "swg-cover.webp",
+      grad: "linear-gradient(150deg,#4a0b1e,#8a1538)",
+      short: "Marketing and visual identity work for an association of women graduates in Gaza, from studying its pages to a cleaner brand and a plan for 2027.",
+      hover: "Audit, competitors and goals, a content plan, and an identity refresh with banners.",
+      overview: "I did my university training in the marketing and visual identity team at the Society of Women Graduates (جمعية الخريجات الجامعيات), an association in Gaza that works with women graduates. Its line is “We empower women graduates to take an active part in building a sustainable Palestinian society.” Before designing anything, I studied what the association’s pages were doing: who follows them, where people actually talk to the association, and which posts they respond to. Then I compared it with organisations that speak to the same women, and took a closer look at the one most like it.</p><p style='margin-top:14px'>The marketing plan and the brand work both grew out of that. On the marketing side, the findings became SMART goals for 2027 and a yearly content plan where each day of the week has a job and each month has a theme. On the brand side, I cleaned up the logo, kept maroon as the lead colour with a darker maroon, a soft pink and an off-white, and turned the squares around the logo into the graphic element, so a profile picture, a cover, a banner and an event post all look like the same association. The association’s figures are private, so the files show how I worked rather than the numbers.",
+      role: "Marketing and visual identity trainee", toolsLabel: "Tools", tools: ["Meta Business Suite", "Facebook", "Instagram", "LinkedIn", "Google Sheets"],
+      status: { l: "Status", a: "University training", aS: "Completed", b: "Now", bS: "Volunteering with the association" },
+      deliver: ["Facebook and Instagram performance review", "LinkedIn page review with a SWOT", "Competitor review and a closer look at SDF", "SMART goals for 2027", "A yearly content plan with a weekly rhythm and KPIs", "A short-term content calendar approved by my supervisor", "Clean logo in maroon and white, profile picture and Facebook covers", "Event and news post templates", "Facebook banners for the association’s name, mission and messages", "Feather of Peace mark and Instagram highlight covers"],
+      sections: [
+        { id: "marketing", t: "Marketing", d: "Everything on the marketing side in one file: a review of the Facebook and Instagram pages, a look at LinkedIn, the competitors and a SWOT, a closer study of the Social Development Forum, SMART goals for 2027 and the content plan. Each part explains what I looked at, what came out of it and which skill it shows. The association’s figures are private, so the file talks about the work in general terms.", pdf: "pdf/SWG-Marketing-Nada-Albasyouny.pdf", gallery: G([["swg-m1", 1], ["swg-m2", 0], ["swg-m3", 0], ["swg-m4", 0], ["swg-m5", 0]]) },
+        { id: "identity", t: "Identity and designs", d: "The visual side in one file. I cleaned the original logo of its coloured confetti and redrew it in high quality with the same lettering, in maroon and in white, and the white logo on maroon became the profile picture. The squares that wrap the words became the graphic element of the whole system: they frame the Facebook covers, sit in the corners of the post templates and run through the banners for the association’s name, mission and messages. For the Feather of Peace (ريشة سلام) event, I designed a feather mark and a set of Instagram highlight covers in the same palette.", pdf: "pdf/SWG-Identity-and-Designs-Nada-Albasyouny.pdf", gallery: G([["swg-i1", 1], ["swg-i2", 0], ["swg-i3", 0], ["swg-i4", 0], ["swg-i5", 0], ["swg-i6", 0], ["swg-i7", 0], ["swg-b1", 0], ["swg-b4", 0]]) }
+      ],
+      ar: {
+        t: "جمعية الخريجات الجامعيات", m: "تسويق وهوية بصرية",
+        short: "عمل في التسويق والهوية البصرية لجمعية للخريجات في غزة، من دراسة الصفحات إلى هوية أنظف وخطة لعام 2027.",
+        hover: "تحليل الأداء، والمنافسون والأهداف، وخطة المحتوى، وتجديد الهوية مع البانرات.",
+        overview: "قضيتُ تدريبي الجامعي في قسم التسويق والهوية البصرية في جمعية الخريجات الجامعيات، وهي جمعية في غزة تعمل مع الخريجات، وعبارتها «نُمكّن الخريجات للمشاركة الفاعلة في بناء مجتمع فلسطيني مستدام». قبل أن أصمم أي شيء، درستُ ما تفعله صفحات الجمعية: من يتابعها، وأين يتحاور الناس معها فعلاً، وما المنشورات التي يتفاعلون معها. ثم قارنتُ الجمعية بمؤسسات تخاطب النساء أنفسهن، ونظرتُ عن قرب إلى أقربها إليها.</p><p style='margin-top:14px'>ومن هنا خرجت خطة التسويق والهوية معاً. في التسويق، تحوّلت النتائج إلى أهداف SMART لعام 2027 وخطة محتوى سنوية لكل يوم من الأسبوع فيها دور ولكل شهر موضوع. وفي الهوية، نظّفتُ الشعار، وأبقيتُ العنابي لوناً رئيسياً مع عنابي أغمق ووردي هادئ وأبيض مائل للكريمي، وحوّلتُ المربعات المحيطة بالشعار إلى العنصر الجرافيكي، فصارت صورة البروفايل والغلاف والبانر وبوست الفعالية تبدو كلها للجمعية نفسها. أرقام الجمعية خاصة بها، لذلك تعرض الملفات طريقة عملي من دون الأرقام.",
+        role: "متدربة في التسويق والهوية البصرية", toolsLabel: "الأدوات", tools: ["Meta Business Suite", "Facebook", "Instagram", "LinkedIn", "Google Sheets"],
+        status: { l: "الحالة", a: "التدريب الجامعي", aS: "مكتمل", b: "الآن", bS: "متطوعة مع الجمعية" },
+        deliver: ["مراجعة أداء صفحتي فيسبوك وإنستغرام", "مراجعة صفحة لينكدإن مع تحليل SWOT", "مراجعة المنافسين ونظرة أقرب إلى المنتدى الاجتماعي التنموي", "أهداف SMART لعام 2027", "خطة محتوى سنوية بإيقاع أسبوعي ومؤشرات أداء", "تقويم محتوى قصير المدى توافق عليه المشرفة", "شعار نظيف بالعنابي والأبيض، وصورة بروفايل وأغلفة فيسبوك", "قوالب بوستات للفعاليات والأخبار", "بانرات فيسبوك لاسم الجمعية ورسالتها وأفكارها", "شعار «ريشة سلام» وأغلفة هايلايت لإنستغرام"],
+        sections: [
+          { t: "التسويق", d: "كل ما يخص التسويق في ملف واحد: مراجعة صفحتي فيسبوك وإنستغرام، ونظرة على لينكدإن، والمنافسون وتحليل SWOT، ودراسة أقرب للمنتدى الاجتماعي التنموي، وأهداف SMART لعام 2027، وخطة المحتوى. كل جزء يشرح ما الذي درستُه، وما الذي خرج منه، وأي مهارة يُظهر. أرقام الجمعية خاصة بها، لذلك يتحدث الملف عن العمل بشكل عام." },
+          { t: "الهوية والتصاميم", d: "الجانب البصري في ملف واحد. نظّفتُ الشعار الأصلي من القصاصات الملونة وأعدتُ رسمه بجودة عالية بالخط نفسه، بالعنابي والأبيض، وصار الشعار الأبيض على العنابي صورة البروفايل. والمربعات التي تحيط بالكلمات صارت العنصر الجرافيكي للنظام كله: تؤطّر أغلفة فيسبوك، وتجلس في زوايا قوالب البوستات، وتمتد في بانرات اسم الجمعية ورسالتها وأفكارها. ولفعالية «ريشة سلام» صممتُ شعار ريشة ومجموعة أغلفة هايلايت لإنستغرام بالألوان نفسها." }
+        ]
+      }
+    },
+    {
       slug: "doki-brand", hero: IMG + "doki-hero.webp", t: "Doki", k: "Identity", m: "Brand identity, kids clothing", feat: true, cover: IMG + "doki-cover.webp",
       grad: "linear-gradient(150deg,#f486aa,#f2472f)",
       short: "A playful brand identity for a kids’ clothing store, built around a curious rabbit.",
@@ -2684,6 +2727,11 @@ var FL = {
     return '<div class="d-files"><div class="d-file"><span class="d-file-n">' + tr("d.liveN") + '</span>' +
       '<a class="pbtn solid" href="' + p.live + '" target="_blank" rel="noopener">' + tr("d.live") + ' <span aria-hidden="true">\u2197</span></a></div></div>';
   }
+  function statusHTML(st) {
+    return '<div class="status-card"><span class="st-l">' + st.l + '</span><ol class="st-steps">' +
+      '<li class="done"><span class="st-dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.8 8.4l2.7 2.7 5.7-5.9"/></svg></span><span><strong>' + st.a + "</strong><small>" + st.aS + "</small></span></li>" +
+      '<li class="now"><span class="st-dot" aria-hidden="true"></span><span><strong>' + st.bS + "</strong><small>" + st.b + "</small></span></li></ol></div>";
+  }
   function secsOf(i) {
     var base = projects[i], t = L(base);
     return (base.sections || []).map(function (sc, k) { return Object.assign({}, sc, (t.sections && t.sections[k]) || {}); });
@@ -2715,12 +2763,12 @@ var FL = {
         '<div class="block"><h2>' + tr("d.overview") + "</h2><p>" + p.overview + "</p></div>" +
         '<div class="block"><h2>' + tr("d.deliver") + '</h2><ul class="dl">' + p.deliver.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>" +
       "</div>" +
-      '<aside class="facts-card"><dl>' +
+      (p.status ? '<aside class="d-side"><div class="facts-card"><dl>' : '<aside class="facts-card"><dl>') +
         "<div><dt>" + tr("d.discipline") + "</dt><dd>" + catLabel(p) + "</dd></div>" +
         "<div><dt>" + tr("d.type") + "</dt><dd>" + p.m + "</dd></div>" +
         "<div><dt>" + tr("d.role") + "</dt><dd>" + p.role + "</dd></div>" +
         "<div><dt>" + p.toolsLabel + '</dt><dd><div class="chips" style="margin-top:6px">' + p.tools.map(function (x) { return '<span class="chip">' + x + "</span>"; }).join("") + "</div></dd></div>" +
-      "</dl></aside></div>" + gal +
+      "</dl>" + (p.status ? "</div>" + statusHTML(p.status) : "") + "</aside></div>" + gal +
       '<nav class="d-nav" aria-label="' + tr("d.more") + '">' +
         '<a href="#p-' + prev.slug + '"><small>' + tr("d.prev") + "</small><strong>" + prev.t + "</strong></a>" +
         '<a class="nx" href="#p-' + next.slug + '"><small>' + tr("d.next") + "</small><strong>" + next.t + "</strong></a>" +
