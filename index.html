@@ -1347,6 +1347,40 @@ b, strong, h1, h2, h3, h4 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .reveal.in .bf-deco img { animation: none; } }
 @media (max-width: 900px) { .bf-work .b { display: none; } .bf-work .a { width: 72px; right: 2%; top: -24px; } }
 @media (max-width: 700px) { .bf-about { top: -64px; } .bf-about .a { width: 92px; } .bf-work { display: none; } }
+/* ---------- new year welcome card (original art, site palette) ---------- */
+.ny { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.ny[hidden] { display: none; }
+.ny-bd { position: absolute; inset: 0; background: rgba(33, 20, 58, .64); opacity: 0; transition: opacity .8s ease; }
+.ny-card { position: relative; container-type: inline-size; width: min(400px, 100%, calc((100dvh - 24px) * .6667)); aspect-ratio: 2 / 3; border-radius: 28px; overflow: hidden; color: #fff; background: #7a5fd1; box-shadow: 0 30px 90px rgba(20, 10, 45, .5); opacity: 0; transform: translate3d(0, 14px, 0) scale(.95); transition: opacity .9s ease .1s, transform 1s cubic-bezier(.2, .8, .2, 1) .1s; }
+.ny.in .ny-bd { opacity: 1; }
+.ny.in .ny-card { opacity: 1; transform: none; }
+.ny.out .ny-bd { opacity: 0; transition: opacity .65s ease; }
+.ny.out .ny-card { opacity: 0; transform: translate3d(0, 10px, 0) scale(.97); transition: opacity .6s ease, transform .65s ease; }
+.ny-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ny-orbit, .ny-star, .ny-burst { transform-box: fill-box; transform-origin: center; }
+.ny-orbit { animation: nySpin 120s linear infinite; }
+.ny-star { animation: nyTw 3.8s ease-in-out infinite; }
+.ny-star.s2 { animation-delay: 1.2s; } .ny-star.s3 { animation-delay: 2.3s; } .ny-star.s4 { animation-delay: .6s; }
+.ny-burst { animation: nyBurst 6s ease-in-out infinite alternate; }
+@keyframes nySpin { to { transform: rotate(360deg); } }
+@keyframes nyTw { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes nyBurst { from { transform: scale(.94); opacity: .78; } to { transform: scale(1.05); opacity: 1; } }
+.ny-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ny-conf i { position: absolute; top: 0; left: var(--x); width: var(--w); height: var(--h); border-radius: var(--r); background: var(--c); opacity: 0; animation: nyFall var(--d) linear var(--dl) infinite; }
+@keyframes nyFall { 0% { transform: translate3d(0, -6cqw, 0) rotate(0); opacity: 0; } 8% { opacity: .95; } 88% { opacity: .9; } 100% { transform: translate3d(var(--dx), 156cqw, 0) rotate(var(--rot)); opacity: 0; } }
+.ny-h { position: absolute; left: 0; right: 0; top: 27cqw; margin: 0; padding: 0 10cqw; text-align: center; font: 600 14.5cqw/.96 var(--f-display); letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 2px 0 rgba(60, 35, 130, .22); }
+.ny-y { position: absolute; left: 0; right: 0; top: 87.5cqw; transform: translateY(-50%); margin: 0; text-align: center; font: 600 24cqw/1 var(--f-display); letter-spacing: -.045em; text-shadow: 0 3px 0 rgba(60, 35, 130, .25); }
+.ny-s { position: absolute; left: 8cqw; right: 8cqw; top: 124.5cqw; margin: 0; text-align: center; font: 500 3.9cqw/1.35 var(--f-body); color: #f1eaff; text-wrap: balance; }
+.ny-go { position: absolute; left: 50%; top: 133cqw; transform: translateX(-50%); min-height: 44px; min-width: 160px; padding: 0 7cqw; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; cursor: pointer; background: #fff; color: #2b1c47; font: 600 4cqw/1 var(--f-body); box-shadow: 0 8px 22px rgba(30, 15, 70, .28); transition: transform .25s var(--ease-out), box-shadow .25s; white-space: nowrap; }
+.ny-go:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 12px 28px rgba(30, 15, 70, .32); }
+.ny-x { position: absolute; top: 4cqw; inset-inline-end: 4cqw; width: max(40px, 9.5cqw); height: max(40px, 9.5cqw); display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .45); transition: background .2s; }
+.ny-x:hover { background: rgba(255, 255, 255, .32); }
+.ny-x svg { width: 40%; height: 40%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.ny-card:focus { outline: none; }
+.ny-go:focus-visible, .ny-x:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+:root[lang="ar"] .ny-h { font-size: 13cqw; line-height: 1.2; letter-spacing: 0; top: 25cqw; }
+@media (prefers-reduced-motion: reduce) { .ny-card, .ny-bd, .ny.out .ny-card, .ny.out .ny-bd { transition-duration: .01s; transition-delay: 0s; } .ny-orbit, .ny-star, .ny-burst { animation: none; } .ny-conf { display: none; } }
+@media print { .ny { display: none; } }
 /* ---------- Iris: the site chat sprout ---------- */
 .iris, .iris * { box-sizing: border-box; }
 .iris { font-family: var(--f-body); direction: ltr; text-align: left; }
@@ -3443,6 +3477,48 @@ var NB = (function () {
     });
   })();
 
+/* ---------- new year welcome card ---------- */
+(function () {
+  var KEY = "ny27", root = document.documentElement, force = /[?&]ny(=|&|$)/.test(location.search);
+  if (!force) {
+    if (Date.now() > Date.UTC(2027, 0, 11)) return;
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+    if (location.hash && location.hash !== "#" && location.hash !== "#about") return;
+  }
+  var T = {
+    en: { h: "Happy New Year", y: "2027", s: "Wishing you a bright, creative year ahead", go: "Enter the site", x: "Close", d: "Happy New Year 2027" },
+    ar: { h: "سنة جديدة سعيدة", y: "2027", s: "أتمنى لكم سنة مليانة أفكار حلوة وإبداع", go: "ادخلوا الموقع", x: "إغلاق", d: "سنة جديدة سعيدة 2027" }
+  };
+  var el = document.createElement("div"); el.className = "ny"; el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = '<div class="ny-bd"></div><div class="ny-card" tabindex="-1"><svg class="ny-art" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="nyBg" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#b9a7ee"/><stop offset=".45" stop-color="#8f75e0"/><stop offset="1" stop-color="#5d41b8"/></linearGradient><radialGradient id="nyGlow" cx=".5" cy=".58" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="nyGlow2" cx=".1" cy=".05" r=".6"><stop offset="0" stop-color="#f4b6d6" stop-opacity=".45"/><stop offset="1" stop-color="#f4b6d6" stop-opacity="0"/></radialGradient><filter id="nyGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.35"/></filter></defs><rect width="400" height="600" fill="url(#nyBg)"/><rect width="400" height="600" fill="url(#nyGlow)"/><rect width="400" height="600" fill="url(#nyGlow2)"/><rect width="400" height="600" filter="url(#nyGrain)" opacity=".22"/><g class="ny-orbit"><circle cx="200" cy="350" r="112" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="200" cy="350" r="134" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/></g><g stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none" class="ny-burst"><line x1="72.0" y1="75.0" x2="72.0" y2="42.0"/><circle cx="72.0" cy="33.0" r="2.1" stroke="none" fill="#ffffff"/><line x1="78.5" y1="76.3" x2="85.4" y2="59.7"/><line x1="84.0" y1="80.0" x2="107.4" y2="56.6"/><circle cx="113.7" cy="50.3" r="2.1" stroke="none" fill="#ffffff"/><line x1="87.7" y1="85.5" x2="104.3" y2="78.6"/><line x1="89.0" y1="92.0" x2="122.0" y2="92.0"/><circle cx="131.0" cy="92.0" r="2.1" stroke="none" fill="#ffffff"/><line x1="87.7" y1="98.5" x2="104.3" y2="105.4"/><line x1="84.0" y1="104.0" x2="107.4" y2="127.4"/><circle cx="113.7" cy="133.7" r="2.1" stroke="none" fill="#ffffff"/><line x1="78.5" y1="107.7" x2="85.4" y2="124.3"/><line x1="72.0" y1="109.0" x2="72.0" y2="142.0"/><circle cx="72.0" cy="151.0" r="2.1" stroke="none" fill="#ffffff"/><line x1="65.5" y1="107.7" x2="58.6" y2="124.3"/><line x1="60.0" y1="104.0" x2="36.6" y2="127.4"/><circle cx="30.3" cy="133.7" r="2.1" stroke="none" fill="#ffffff"/><line x1="56.3" y1="98.5" x2="39.7" y2="105.4"/><line x1="55.0" y1="92.0" x2="22.0" y2="92.0"/><circle cx="13.0" cy="92.0" r="2.1" stroke="none" fill="#ffffff"/><line x1="56.3" y1="85.5" x2="39.7" y2="78.6"/><line x1="60.0" y1="80.0" x2="36.6" y2="56.6"/><circle cx="30.3" cy="50.3" r="2.1" stroke="none" fill="#ffffff"/><line x1="65.5" y1="76.3" x2="58.6" y2="59.7"/></g><g stroke="#e6dcfd" stroke-width="2" stroke-linecap="round" fill="none" class="ny-burst"><line x1="340.0" y1="117.8" x2="340.0" y2="98.0"/><circle cx="340.0" cy="89.0" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="345.1" y1="119.2" x2="350.5" y2="109.8"/><line x1="348.8" y1="122.9" x2="366.0" y2="113.0"/><circle cx="373.8" cy="108.5" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="350.2" y1="128.0" x2="361.0" y2="128.0"/><line x1="348.8" y1="133.1" x2="366.0" y2="143.0"/><circle cx="373.8" cy="147.5" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="345.1" y1="136.8" x2="350.5" y2="146.2"/><line x1="340.0" y1="138.2" x2="340.0" y2="158.0"/><circle cx="340.0" cy="167.0" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="334.9" y1="136.8" x2="329.5" y2="146.2"/><line x1="331.2" y1="133.1" x2="314.0" y2="143.0"/><circle cx="306.2" cy="147.5" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="329.8" y1="128.0" x2="319.0" y2="128.0"/><line x1="331.2" y1="122.9" x2="314.0" y2="113.0"/><circle cx="306.2" cy="108.5" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="334.9" y1="119.2" x2="329.5" y2="109.8"/></g><g stroke="#f4b6d6" stroke-width="2.4" stroke-linecap="round" fill="none" class="ny-burst"><line x1="350.0" y1="424.4" x2="350.0" y2="402.0"/><circle cx="350.0" cy="393.0" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="355.0" y1="425.6" x2="360.3" y2="414.6"/><line x1="359.0" y1="428.8" x2="376.6" y2="414.8"/><circle cx="383.6" cy="409.2" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="361.3" y1="433.4" x2="373.2" y2="430.7"/><line x1="361.3" y1="438.6" x2="383.1" y2="443.6"/><circle cx="391.9" cy="445.6" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="359.0" y1="443.2" x2="368.6" y2="450.8"/><line x1="355.0" y1="446.4" x2="364.8" y2="466.6"/><circle cx="368.7" cy="474.7" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="350.0" y1="447.6" x2="350.0" y2="459.8"/><line x1="345.0" y1="446.4" x2="335.2" y2="466.6"/><circle cx="331.3" cy="474.7" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="341.0" y1="443.2" x2="331.4" y2="450.8"/><line x1="338.7" y1="438.6" x2="316.9" y2="443.6"/><circle cx="308.1" cy="445.6" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="338.7" y1="433.4" x2="326.8" y2="430.7"/><line x1="341.0" y1="428.8" x2="323.4" y2="414.8"/><circle cx="316.4" cy="409.2" r="2.1" stroke="none" fill="#f4b6d6"/><line x1="345.0" y1="425.6" x2="339.7" y2="414.6"/></g><g stroke="#e6dcfd" stroke-width="1.8" stroke-linecap="round" fill="none" class="ny-burst"><line x1="52.0" y1="444.5" x2="52.0" y2="430.0"/><circle cx="52.0" cy="421.0" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="56.4" y1="445.9" x2="61.1" y2="439.5"/><line x1="59.1" y1="449.7" x2="72.9" y2="445.2"/><circle cx="81.5" cy="442.4" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="59.1" y1="454.3" x2="66.6" y2="456.8"/><line x1="56.4" y1="458.1" x2="64.9" y2="469.8"/><circle cx="70.2" cy="477.1" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="52.0" y1="459.5" x2="52.0" y2="467.4"/><line x1="47.6" y1="458.1" x2="39.1" y2="469.8"/><circle cx="33.8" cy="477.1" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="44.9" y1="454.3" x2="37.4" y2="456.8"/><line x1="44.9" y1="449.7" x2="31.1" y2="445.2"/><circle cx="22.5" cy="442.4" r="2.1" stroke="none" fill="#e6dcfd"/><line x1="47.6" y1="445.9" x2="42.9" y2="439.5"/></g><path class="ny-star s1" d="M236 39 Q238.86 49.14 249 52 Q238.86 54.86 236 65 Q233.14 54.86 223 52 Q233.14 49.14 236 39Z" fill="#fff"/><path class="ny-star s2" d="M150 203 Q151.98 210.02 159 212 Q151.98 213.98 150 221 Q148.02 213.98 141 212 Q148.02 210.02 150 203Z" fill="#f4b6d6"/><path class="ny-star s3" d="M364 319 Q366.42 327.58 375 330 Q366.42 332.42 364 341 Q361.58 332.42 353 330 Q361.58 327.58 364 319Z" fill="#fff"/><path class="ny-star s4" d="M36 292 Q37.76 298.24 44 300 Q37.76 301.76 36 308 Q34.24 301.76 28 300 Q34.24 298.24 36 292Z" fill="#e6dcfd"/><path class="ny-star s2" d="M60 560 Q62.2 567.8 70 570 Q62.2 572.2 60 580 Q57.8 572.2 50 570 Q57.8 567.8 60 560Z" fill="#fff"/><path class="ny-star s1" d="M340 565 Q341.54 570.46 347 572 Q341.54 573.54 340 579 Q338.46 573.54 333 572 Q338.46 570.46 340 565Z" fill="#f4b6d6"/><g fill="#fff"><circle cx="300" cy="46" r="3"/><circle cx="26" cy="190" r="2.4"/><circle cx="382" cy="228" r="2.6"/><circle cx="180" cy="26" r="2"/><circle cx="388" cy="440" r="2.4"/><circle cx="22" cy="400" r="3"/></g><g fill="none" stroke="#fff" stroke-width="1.6"><circle cx="306" cy="210" r="5"/><circle cx="96" cy="250" r="4"/><circle cx="260" cy="560" r="5"/></g></svg><div class="ny-conf" aria-hidden="true"></div><button class="ny-x" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 class="ny-h"></h2><p class="ny-y"></p><p class="ny-s"></p><button class="ny-go" type="button"></button></div>';
+  var q = function (s) { return el.querySelector(s); }, card = q(".ny-card"), bd = q(".ny-bd"), bx = q(".ny-x"), go = q(".ny-go"), opener = null, done = false;
+  function fill() { var a = root.getAttribute("lang") === "ar", t = a ? T.ar : T.en; el.setAttribute("dir", a ? "rtl" : "ltr"); el.setAttribute("aria-label", t.d); q(".ny-h").textContent = t.h; q(".ny-y").textContent = t.y; q(".ny-s").textContent = t.s; go.textContent = t.go; bx.setAttribute("aria-label", t.x); }
+  fill(); new MutationObserver(fill).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  var cols = ["#ffffff", "#f4b6d6", "#e6dcfd", "#ffffff"], conf = q(".ny-conf"), i;
+  for (i = 0; i < 22; i++) {
+    var c = document.createElement("i"), round = Math.random() < .45, w = (1 + Math.random() * 1.3).toFixed(2);
+    c.style.cssText = "--x:" + (Math.random() * 100).toFixed(1) + "%;--w:" + w + "cqw;--h:" + (round ? w : (w * .5).toFixed(2)) + "cqw;--r:" + (round ? "50%" : "1px") + ";--c:" + cols[i % cols.length] + ";--d:" + (9 + Math.random() * 7).toFixed(1) + "s;--dl:-" + (Math.random() * 14).toFixed(1) + "s;--dx:" + ((Math.random() - .5) * 18).toFixed(1) + "cqw;--rot:" + Math.round((Math.random() - .5) * 900) + "deg";
+    conf.appendChild(c);
+  }
+  function open() {
+    if (done) return; opener = document.activeElement; document.body.appendChild(el); el.hidden = false; root.style.overflow = "hidden";
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+    void el.offsetWidth; el.classList.add("in"); try { card.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function close() {
+    if (done) return; done = true; el.classList.remove("in"); el.classList.add("out");
+    setTimeout(function () { el.hidden = true; root.style.overflow = ""; if (el.parentNode) el.parentNode.removeChild(el); try { if (opener && opener.focus) opener.focus({ preventScroll: true }); } catch (e) {} }, 700);
+  }
+  bx.addEventListener("click", close); go.addEventListener("click", close);
+  bd.addEventListener("click", close); el.addEventListener("click", function (e) { if (e.target === el) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (el.hidden || done) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "Tab") { var f = [bx, go], k = f.indexOf(document.activeElement); e.preventDefault(); if (k < 0) f[e.shiftKey ? 1 : 0].focus(); else f[(k + (e.shiftKey ? -1 : 1) + 2) % 2].focus(); }
+  });
+  function arm() { setTimeout(open, 900); }
+  if (document.readyState === "complete") arm(); else window.addEventListener("load", arm);
+})();
 /* ---------- Iris: scripted site chat (English only) ---------- */
 (function () {
   if (document.getElementById("iris")) return;
