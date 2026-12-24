@@ -1557,6 +1557,17 @@ html.ny-on body > *:not(.ny) { visibility: hidden; }
 @keyframes irisNudge { 0%, 100% { transform: none; } 50% { transform: translateX(2px); } }
 .iris-send:hover { transform: scale(1.08); }
 .iris-send svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* glass controls: frosted, bright top edge, soft lavender lower edge */
+.iris-box { --gl: linear-gradient(180deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .28)); --glh: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .5)); --glb: rgba(255, 255, 255, .85); --gls: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -6px 10px -6px rgba(122, 95, 209, .3), 0 0 0 .5px rgba(122, 95, 209, .28), 0 3px 10px rgba(91, 63, 176, .13); }
+:root[data-theme="dark"] .iris-box { --gl: linear-gradient(180deg, rgba(214, 202, 247, .24), rgba(150, 125, 225, .12)); --glh: linear-gradient(180deg, rgba(214, 202, 247, .36), rgba(150, 125, 225, .22)); --glb: rgba(230, 222, 251, .26); --gls: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -6px 10px -6px rgba(185, 167, 238, .28), 0 3px 12px rgba(0, 0, 0, .24); }
+.iris-chip, .iris-pill, .iris-row, .iris-x, .iris-compose { background: var(--gl); border-color: var(--glb); box-shadow: var(--gls); -webkit-backdrop-filter: blur(9px) saturate(1.5); backdrop-filter: blur(9px) saturate(1.5); }
+.iris-chip:hover, .iris-pill:hover, .iris-row:hover, .iris-x:hover { background: var(--glh); border-color: var(--glb); }
+.iris-compose:focus-within { background: var(--glh); }
+.iris-chips { padding-top: 6px; padding-bottom: 10px; }
+.iris-in::placeholder { opacity: 1; }
+.iris-stk-btn:hover, .iris-stk-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--lav) 32%, transparent); }
+.iris-send { background: linear-gradient(180deg, color-mix(in srgb, var(--plum) 72%, var(--lav-deep)), var(--plum)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), inset 0 -5px 8px -5px rgba(185, 167, 238, .6), 0 3px 9px rgba(43, 28, 71, .24); }
+@media (prefers-reduced-transparency: reduce) { .iris-chip, .iris-pill, .iris-row, .iris-x, .iris-compose { background: var(--white); border-color: var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 @media (max-width: 560px) {
   .iris-pet { width: 48px; height: 64px; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
