@@ -3608,6 +3608,7 @@ var NB = (function () {
   };
   var PROJ = [
     { s: "from-pain-to-hope", n: "From Pain to Hope", c: "Marketing", re: /from pain|pain to hope|sheleads|she leads|hackathon|sanad|athar/, t: "A women’s mental health campaign for Gaza’s recovery. Won SheLeads." },
+    { s: "women-graduates", n: "Society of Women Graduates", c: "Marketing and identity", re: /society of women|women graduates|graduates (association|society)|\bswg\b/, t: "Marketing and visual identity: page review, SWOT, 2027 goals and content plan, plus a cleaned-up logo and a full social look." },
     { s: "doki-brand", n: "Doki", c: "Identity", re: /doki|rabbit|bunny|kids.? clothing/, t: "Kids’ clothing identity built around a curious rabbit." },
     { s: "lama-caffe", n: "Lama Café", c: "Identity", re: /lama|llama|caf[eé]/, t: "Café identity: a llama in a red scarf, patterns and packaging." },
     { s: "loopie-app", n: "Loopie", c: "UX/UI", re: /loopie|donut/, t: "A donut ordering app with a warm, playful interface." },
@@ -3624,7 +3625,7 @@ var NB = (function () {
   var CATS = {
     ux: ["UX/UI", ["loopie-app", "a-note", "hayah-one", "medipharm"]],
     id: ["Visual identity", ["doki-brand", "lama-caffe", "lumi-bloom", "weirdo", "logo-collection"]],
-    mk: ["Marketing", ["from-pain-to-hope", "forever21", "content-strategy", "dental-clinic"]]
+    mk: ["Marketing", ["from-pain-to-hope", "women-graduates", "forever21", "content-strategy", "dental-clinic"]]
   };
   function proj(slug) { for (var i = 0; i < PROJ.length; i++) if (PROJ[i].s === slug) return PROJ[i]; }
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -3932,6 +3933,8 @@ var NB = (function () {
   }
   var GOSSIP = [
     "allegedly, nada changes her mind about a design ~17 times before she’s happy.",
+    "nada hates waiting. like, at ALL. lol. this site loads fast because she’d never forgive it otherwise.",
+    "she paints her own illustrations, oil painting style. i’m a little jealous of the paintings TvT",
     "rumour: she says “one last game” and then it’s 3 AM. valorant things.",
     "her own site admits she starts ideas at 2 AM she didn’t need to start.",
     "the lama café llama has never taken off its red scarf. committed.",
@@ -4035,6 +4038,22 @@ var NB = (function () {
     { re: /[؀-ۿ]|arabic|arabi\b|\barab\b/, fn: function () { return [{ t: "english only for me TvT but the site speaks arabic, and so does nada!", p: "wow", rows: [{ l: "Switch site to Arabic", fn: switchAr }, { l: "Message Nada", send: "Message Nada" }] }, []]; } },
     { re: /(send|leave|write|pass|drop|give|take).{0,18}(message|note|msg|email)|message (her|nada)|^message nada$|talk to (her|nada)|speak (to|with) (her|nada)|get in touch|contact form/, fn: function () { startFlow(); return null; } },
     { re: /^play (rps|number|spike)$|rock paper|\brps\b|guess (my|the) number|plant the spike/, fn: function (q) { return startGame(/number/.test(q) ? "num" : /spike/.test(q) ? "spike" : "rps"); } },
+    /* straight from her CV, plus things she told us */
+    { re: /patien(t|ce)|(hate|like|love|mind|can|does|does nada|good at).{0,12}\bwait\b|slow internet|loading screen/, fn: function () { return [{ t: pick([
+      "patience?? nada?? lolll no. she does NOT do waiting. at all ^^",
+      "ok so. nada hates waiting. a loading bar is her villain origin story TvT",
+      "she wants it done, and she wants it now. lol. i respect it :3"]), p: pick(["wow", "happy"]), sticker: "hmm" }, ["A secret", "More about her"]]; } },
+    { re: /experience|\bjobs?\b|career|work(ed)? (at|history|before)|where (has|did|does) (she|nada) work|background|intern|train(ed|ing|ee)|volunteer|association|women'?s affairs/, fn: function () { return [{ t: "ok the nada timeline ^^\n**Society of Women Graduates, Gaza** (since oct 2026): social media plan for 2027, monthly content plans and visual identity. she trained there, now she volunteers :3\n**Women’s Affairs Center** (may to oct 2026): media buying and social media.\n**UCAS** (may 2025): mentored student UX/UI projects.", p: "point", rows: [{ l: "Download CV", s: "PDF", href: LINKS.cv, dl: "Nada-Albasyouny-CV.pdf" }] }, ["Her studies", "Her tools", "The hackathon"]]; } },
+    { re: /stud(y|ies|ied)|educat|universit|college|\bucas\b|degree|graduat|school|major\b/, fn: function () { return [{ t: "she studied **digital marketing** at UCAS, class of 2026 ^^\nthen kept collecting certificates like they’re stickers", p: "happy" }, ["Her certificates", "Experience", "Menu"]]; } },
+    { re: /certificat|certified|courses?\b|coursera|\bibm\b|google digital/, fn: function () { return [{ t: "her certificates:\n**IBM** UI/UX Designer\n**IBM** Digital Marketing and Growth Hacking with GenAI\n**Google Digital Garage** Digital Marketing\nAdobe Illustrator basics", p: "point", sticker: "yay" }, ["Her studies", "Her tools"]]; } },
+    { re: /languages?\b|speaks?\b|\benglish\b/, fn: function () { return [{ t: "nada speaks **arabic** (native) and **english** (advanced, C1) ^^\ni only speak english and photosynthesis", p: "happy" }, ["Experience", "Message Nada"]]; } },
+    { re: /(uses?|using|with|has|her|which|what) .{0,14}\bai\b|\bai\b (tools?|skills?|work)|\bn8n\b|automation|gemini|prompt engineer|\bv0\b/, fn: function () { return [{ t: "yep, she works with AI: Claude, Gemini, v0 and n8n ^^\nshe even built an **n8n workflow** that turns a form into Meta Ads content ideas. big brain", p: "wow" }, ["Her tools", "Her work"]]; } },
+    { re: /\btools?\b|software|programs?\b|figma|photoshop|illustrator|indesign|canva|ads manager/, fn: function () { return [{ t: "**design:** Figma, Illustrator, Photoshop, InDesign, Canva\n**marketing:** Meta Ads Manager, Business Suite, Google Workspace\n**AI:** Claude, Gemini, v0, n8n", p: "point" }, ["Services", "Her certificates", "Her work"]]; } },
+    { re: /tell me more about (her|nada)|more about (her|nada)|fun facts? about|what is (she|nada) like|personality|hobb(y|ies)|describe (her|nada)|(what|things?) .{0,10}(she|nada) (likes?|loves?|hates?)/, fn: function () { return [{ t: pick([
+      "designs AND markets, so she makes it pretty and then checks the numbers ^^",
+      "she paints too!! her own illustrations, oil painting style. unfair honestly TvT",
+      "zero patience, full valorant queue, somehow still ships beautiful things :3",
+      "she won a hackathon in dec 2026 and i will never stop bragging about it ^^"]), p: pick(["happy", "wow", "point"]) }, ["More about her", "Experience", "Her studies", "A secret"]]; } },
     { re: /sticker|emoji|emoticon/, fn: function () { trayOpen(true); return [{ t: "tap the sticker button next to the text box ^^", p: "point", sticker: "look" }]; } },
     { re: /^(menu|help|start|options)$|what can you do/, fn: function () { return menu(); } },
     { re: /\b(fuck|shit|bitch|stupid|idiot|dumb|ugly|hate you|suck)\b/, fn: function () { return [{ t: "ouch TvT let’s keep it kind.", p: "sad", sticker: "oops" }]; } },
@@ -4077,7 +4096,7 @@ var NB = (function () {
     { re: /e-?mail|mail\b|contact|reach|hire|hiring|work with|collab|freelance|available|availability|\bbook\b|commission|\bsocial\b|where can i find/, fn: function () { return [{ t: "here you go ^^", p: "point", rows: contactRows(), two: true }, ["Message Nada", "Menu"]]; } },
     { re: /price|pricing|cost|rate|rates|quote|budget|how much|charge|fee|paid|payment|how long|turnaround|deadline|timeline|how fast/, fn: function () { return [{ t: "ooh that’s a nada question! ask her directly ^^", p: "worried", sticker: "hmm", rows: [{ l: "Message Nada", send: "Message Nada" }] }, ["Menu"]]; } },
     { re: /where.*(from|live|based|located)|location|country|city|palestine|gaza/, fn: function () { return [{ t: "nada is based in **palestine** ^^", p: "idle" }]; } },
-    { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|^nada$|about you/, fn: function () { return [{ t: "**nada albasyouny**: UX/UI designer and digital marketer from palestine. also a very serious valorant enjoyer ^^", p: "happy", rows: [{ l: "More about Nada", href: "#me" }] }, ["Services", "Her work", "More valorant"]]; } },
+    { re: /who is nada|about (her|nada)|tell me about nada|tell me about her|who is she|^nada$|about you/, fn: function () { return [{ t: "**nada albasyouny**: UX/UI designer and digital marketer from palestine. also a very serious valorant enjoyer ^^", p: "happy", rows: [{ l: "More about Nada", href: "#me" }] }, ["More about her", "Experience", "Her work"]]; } },
     { re: /ux\/?ui (work|project)|\bapps?\b|mobile|website|web design|interface/, fn: function () { return catReply("ux"); } },
     { re: /identit|logos?\b|brand(ing)? (work|project)|branding projects/, fn: function () { return catReply("id"); } },
     { re: /marketing (work|project|case)|campaigns?|content (plan|calendar)|strategy/, fn: function () { return catReply("mk"); } },
@@ -4085,7 +4104,7 @@ var NB = (function () {
       return [{ t: "**design:** UX/UI, apps and web, brand identity, design systems.\n**marketing:** strategy, content plans, meta ads, SEO.", p: "point", rows: [{ l: "See her work", href: "#work" }] }, ["Her work", "Message Nada"]]; } },
     { re: /favou?rite|best|recommend|top project|most proud|highlight|winner|won\b|award/, fn: function () { return [{ t: "my tour ^^", p: "happy", rows: projRows(["from-pain-to-hope", "doki-brand", "weirdo"]) }, ["Her work", "A secret"]]; } },
     { re: /project|portfolio|work|show me|case stud|examples?|samples?|see (her|more)/, fn: function () {
-      return [{ t: "13 projects! pick a lane ^^", p: "point", rows: [{ l: "UX/UI", s: "Apps and websites", send: "UX/UI apps" }, { l: "Visual identity", s: "Brands and logos", send: "Brand identities" }, { l: "Marketing", s: "Campaigns and plans", send: "Marketing work" }, { l: "See all work", href: "#work" }] }, ["Menu"]]; } },
+      return [{ t: PROJ.length + " projects! pick a lane ^^", p: "point", rows: [{ l: "UX/UI", s: "Apps and websites", send: "UX/UI apps" }, { l: "Visual identity", s: "Brands and logos", send: "Brand identities" }, { l: "Marketing", s: "Campaigns and plans", send: "Marketing work" }, { l: "See all work", href: "#work" }] }, ["Menu"]]; } },
     { re: /gossip|secret|tea\b|spill|rumou?r|drama|fun fact|tell me something|surprise/, fn: function () { gi = (gi + 1) % GOSSIP.length; return [{ t: GOSSIP[gi], p: pick(["happy", "wow", "hello"]), sticker: pick(["wow", "yay", "hmm"]) }, ["More gossip", "A joke", "Menu"]]; } },
     { re: /joke|funny|make me laugh|pun\b|^(another|more)( joke)?s?$/, fn: function () { ji = (ji + 1) % JOKES.length; return [{ t: JOKES[ji], p: "happy" }, ["Another joke", "A secret", "Menu"]]; } },
     { re: /boyfriend|girlfriend|husband|married|single|crush|family|parents|brother|sister|age\b|how old|address|clients?\b.*(like|annoying|bad|worst|difficult)|worst client|salary/, fn: function () { return [{ t: "that tea stays locked TvT i only gossip about projects and games.", p: "sad", sticker: "oops" }, ["A secret", "Menu"]]; } },
@@ -4099,7 +4118,7 @@ var NB = (function () {
     { re: /^(no|nope|nah)$/, fn: function () { return [{ t: "okay! i’m here if you need me :3", p: "idle" }]; } }
   ];
   function chipAlias(q) {
-    return { "her work": "projects", "services": "what does she do", "a secret": "secret", "more gossip": "gossip", "a joke": "joke", "another joke": "another joke", "ux/ui apps": "ux/ui projects", "brand identities": "identity", "marketing work": "marketing project", "message nada": "message nada", "send it": "send it", "play a game": "games", "play again": "games", "play the spike game": "play spike", "more valorant": "valorant", "what time is it": "what time is it" }[q] || q;
+    return { "her work": "projects", "services": "what does she do", "a secret": "secret", "more about her": "more about her", "her studies": "studies", "her tools": "tools", "her certificates": "certificates", "the hackathon": "sheleads", "more gossip": "gossip", "a joke": "joke", "another joke": "another joke", "ux/ui apps": "ux/ui projects", "brand identities": "identity", "marketing work": "marketing project", "message nada": "message nada", "send it": "send it", "play a game": "games", "play again": "games", "play the spike game": "play spike", "more valorant": "valorant", "what time is it": "what time is it" }[q] || q;
   }
   function norm(raw) { return chipAlias(raw.toLowerCase().replace(/[^a-z0-9؀-ۿ'\/@+.\-*×÷ ]/g, " ").replace(/\s+/g, " ").trim()); }
   function matchesAny(q) {
